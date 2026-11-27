@@ -316,6 +316,86 @@
       max-width: 480px;
     }
 
+    .menu-options,
+    .online-panel,
+    .leaderboard-panel {
+      max-width: 480px;
+      margin: 16px auto 0;
+      padding: 14px;
+      border: 1px solid #ffffff20;
+      border-radius: 14px;
+      background: #ffffff08;
+      text-align: left;
+    }
+
+    .menu-options {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .menu-options label,
+    .online-panel label {
+      color: #b8d0dc;
+      font-size: 12px;
+      font-weight: 700;
+    }
+
+    .menu-options input,
+    .menu-options select,
+    .online-panel textarea {
+      border: 1px solid #8ef0ff50;
+      border-radius: 9px;
+      padding: 9px 11px;
+      background: #07131f;
+      color: #effaff;
+      font: inherit;
+    }
+
+    .online-panel[hidden] {
+      display: none;
+    }
+
+    .online-panel textarea {
+      display: block;
+      width: 100%;
+      min-height: 88px;
+      margin-top: 8px;
+      resize: vertical;
+      user-select: text;
+      -webkit-user-select: text;
+    }
+
+    .online-panel p,
+    .online-status {
+      color: #b8d0dc;
+      font-size: 12px;
+      line-height: 1.45;
+    }
+
+    .online-status {
+      min-height: 18px;
+      overflow-wrap: anywhere;
+    }
+
+    .leaderboard-panel h2 {
+      margin: 0 0 8px;
+      font-size: 15px;
+    }
+
+    #leaderboardList {
+      margin: 0;
+      padding-left: 24px;
+      color: #d7ecf6;
+      font-size: 12px;
+    }
+
+    #leaderboardList li {
+      padding: 3px 0;
+    }
+
     .mode-card,
     .action {
       border: 1px solid #8ef0ff50;
@@ -619,24 +699,24 @@
     <div class="topbar">
       <div class="brand-group">
         <div class="brand">✦ Galaxy Siege</div>
-        <div class="best-badge">BEST: <span id="bestValue">0</span></div>
+        <div class="best-badge"><span data-i18n="best">BEST</span>: <span id="bestValue">0</span></div>
       </div>
 
       <div class="stats">
-        <div class="stat"><small>Score</small><strong id="scoreValue">0</strong></div>
-        <div class="stat"><small>Lives</small><strong id="livesValue">5</strong></div>
-        <div class="stat"><small>Wave</small><strong id="waveValue">1</strong></div>
-        <div class="stat"><small>Weapon</small><strong id="weaponValue">Blaster</strong></div>
+        <div class="stat"><small data-i18n="score">Score</small><strong id="scoreValue">0</strong></div>
+        <div class="stat"><small data-i18n="lives">Lives</small><strong id="livesValue">5</strong></div>
+        <div class="stat"><small data-i18n="wave">Wave</small><strong id="waveValue">1</strong></div>
+        <div class="stat"><small data-i18n="weapon">Weapon</small><strong id="weaponValue">Blaster</strong></div>
         <div class="stat">
-          <small>Shield</small><strong id="shieldValue">100%</strong>
+          <small data-i18n="shield">Shield</small><strong id="shieldValue">100%</strong>
           <div id="shieldBar" class="stat-bar"></div>
         </div>
         <div class="stat">
-          <small>Dash</small><strong id="dashValue">READY</strong>
+          <small data-i18n="dash">Dash</small><strong id="dashValue">READY</strong>
           <div id="dashBar" class="stat-bar green"></div>
         </div>
         <div class="stat">
-          <small>Combo</small><strong id="comboValue">x1</strong>
+          <small data-i18n="combo">Combo</small><strong id="comboValue">x1</strong>
           <div id="comboBar" class="stat-bar gold" style="width:0%"></div>
         </div>
       </div>
@@ -673,54 +753,88 @@
 
   <div id="menuOverlay" class="overlay">
     <section class="dialog">
-      <div class="eyebrow">Defend the Sector</div>
-      <h1>Galaxy Siege</h1>
-      <p>Pilot an elite interceptor through a collapsing star sector. Chain kills, upgrade your arsenal, break enemy formations, and outfly the Dreadnought core.</p>
+      <div class="eyebrow" data-i18n="tagline">Defend the Sector</div>
+      <h1 data-i18n="gameTitle">Galaxy Siege</h1>
+      <p data-i18n="intro">Pilot an elite interceptor through a collapsing star sector. Chain kills, upgrade your arsenal, break enemy formations, and outfly the Dreadnought core.</p>
+
+      <div class="menu-options">
+        <label for="languageSelect" data-i18n="language">Language</label>
+        <select id="languageSelect" aria-label="Language">
+          <option value="en">English</option>
+          <option value="es">Español</option>
+          <option value="it">Italiano</option>
+          <option value="fr">Français</option>
+          <option value="de">Deutsch</option>
+        </select>
+        <label for="playerName" data-i18n="pilotName">Pilot name</label>
+        <input id="playerName" maxlength="18" value="Pilot" aria-label="Pilot name" />
+      </div>
 
       <div class="mode-grid">
         <button class="mode-card" id="pcModeBtn">
-          <strong>⌨ PC Mode</strong>
-          <span>WASD / Arrows to fly · Shift / Right-Click to Dash · E for EMP<br>Mouse to aim · Left-Click or Space to fire</span>
+          <strong data-i18n="pcMode">⌨ PC Mode</strong>
+          <span data-i18n="pcHelp" data-i18n-html>WASD / Arrows to fly · Shift / Right-Click to Dash · E for EMP<br>Mouse to aim · Left-Click or Space to fire</span>
         </button>
 
         <button class="mode-card phone" id="phoneModeBtn">
-          <strong>◉ Phone Mode</strong>
-          <span>Left thumbstick to move and aim<br>Hold FIRE to shoot · Tap DASH to evade</span>
+          <strong data-i18n="phoneMode">◉ Phone Mode</strong>
+          <span data-i18n="phoneHelp" data-i18n-html>Left thumbstick to move and aim<br>Hold FIRE to shoot · Tap DASH to evade</span>
         </button>
       </div>
 
       <div class="help">
-        <div><b>Shields & Dash:</b> Shields absorb hits and auto-recharge. Dash grants brief invulnerability.</div>
-        <div><b>Pickups:</b> <span style="color:#7ef29a">+</span> Heal · <span style="color:#ffd166">✦</span> Weapon · <span style="color:#8ef0ff">⚡</span> Overdrive · <span style="color:#e879f9">✹</span> EMP</div>
+        <div data-i18n="helpShields" data-i18n-html><b>Shields & Dash:</b> Shields absorb hits and auto-recharge. Dash grants brief invulnerability.</div>
+        <div data-i18n="helpPickups" data-i18n-html><b>Pickups:</b> <span style="color:#7ef29a">+</span> Heal · <span style="color:#ffd166">✦</span> Weapon · <span style="color:#8ef0ff">⚡</span> Overdrive · <span style="color:#e879f9">✹</span> EMP</div>
+      </div>
+
+      <div class="online-panel">
+        <strong data-i18n="onlineTitle">Online co-op · 2 players</strong>
+        <p data-i18n="onlineHelp">Host creates an invite; the other player joins with it. Exchange the connection text using chat. Both players need an internet connection.</p>
+        <div class="action-row">
+          <button class="action" id="hostOnlineBtn" data-i18n="hostGame">Host game</button>
+          <button class="action secondary" id="joinOnlineBtn" data-i18n="joinGame">Join game</button>
+        </div>
+        <label for="signalText" data-i18n="connectionText">Connection text</label>
+        <textarea id="signalText" spellcheck="false" aria-label="Connection text" data-i18n-placeholder="signalPlaceholder" placeholder="Paste the other player's connection text here"></textarea>
+        <div class="action-row">
+          <button class="action" id="signalActionBtn" data-i18n="createInvite">Create invite</button>
+          <button class="action secondary" id="copySignalBtn" data-i18n="copyText">Copy text</button>
+        </div>
+        <div id="onlineStatus" class="online-status" aria-live="polite"></div>
+      </div>
+
+      <div class="leaderboard-panel">
+        <h2 data-i18n="leaderboard">Leaderboard · this device</h2>
+        <ol id="leaderboardList"></ol>
       </div>
     </section>
   </div>
 
   <div id="pauseOverlay" class="overlay hidden">
     <section class="dialog">
-      <div class="eyebrow">Systems Standby</div>
-      <h1>Paused</h1>
-      <p>Press <b>Esc</b> or tap Resume to re-engage the fleet.</p>
+      <div class="eyebrow" data-i18n="pausedEyebrow">Systems Standby</div>
+      <h1 data-i18n="paused">Paused</h1>
+      <p data-i18n="pausedHelp" data-i18n-html>Press <b>Esc</b> or tap Resume to re-engage the fleet.</p>
       <div class="action-row">
-        <button class="action" id="resumeBtn">Resume</button>
-        <button class="action secondary" id="menuFromPauseBtn">Main Menu</button>
+        <button class="action" id="resumeBtn" data-i18n="resume">Resume</button>
+        <button class="action secondary" id="menuFromPauseBtn" data-i18n="mainMenu">Main Menu</button>
       </div>
     </section>
   </div>
 
   <div id="gameOverOverlay" class="overlay hidden">
     <section class="dialog">
-      <div class="eyebrow">Hull Breached</div>
-      <h1>Game Over</h1>
-      <p id="newBestTag" style="color:var(--gold);font-weight:800;display:none;">★ NEW SECTOR HIGH SCORE! ★</p>
+      <div class="eyebrow" data-i18n="gameOverEyebrow">Hull Breached</div>
+      <h1 data-i18n="gameOver">Game Over</h1>
+      <p id="newBestTag" data-i18n="newBest" style="color:var(--gold);font-weight:800;display:none;">★ NEW SECTOR HIGH SCORE! ★</p>
       <div class="summary-grid">
-        <div class="summary-box"><small>Final Score</small><strong id="finalScore">0</strong></div>
-        <div class="summary-box"><small>Wave Reached</small><strong id="finalWave">1</strong></div>
-        <div class="summary-box"><small>Hostiles Down</small><strong id="finalKills">0</strong></div>
+        <div class="summary-box"><small data-i18n="finalScore">Final Score</small><strong id="finalScore">0</strong></div>
+        <div class="summary-box"><small data-i18n="waveReached">Wave Reached</small><strong id="finalWave">1</strong></div>
+        <div class="summary-box"><small data-i18n="hostilesDown">Hostiles Down</small><strong id="finalKills">0</strong></div>
       </div>
       <div class="action-row">
-        <button class="action" id="restartBtn">Launch Again</button>
-        <button class="action secondary" id="menuFromOverBtn">Change Mode</button>
+        <button class="action" id="restartBtn" data-i18n="launchAgain">Launch Again</button>
+        <button class="action secondary" id="menuFromOverBtn" data-i18n="changeMode">Change Mode</button>
       </div>
     </section>
   </div>
@@ -760,7 +874,12 @@
         dashBtn: $('dashButton'),
         muteBtn: $('muteBtn'),
         pauseBtn: $('pauseBtn'),
-        status: $('statusBar')
+        status: $('statusBar'),
+        language: $('languageSelect'),
+        playerName: $('playerName'),
+        signalText: $('signalText'),
+        signalAction: $('signalActionBtn'),
+        onlineStatus: $('onlineStatus')
       };
 
       // --- Boss soundtrack ---
@@ -1075,11 +1194,262 @@
 
       // --- State & Persistence ---
       const STORAGE_KEY = 'galaxy_siege_best_v2';
+      const LEADERBOARD_KEY = 'galaxy_siege_leaderboard_v1';
+      const NAME_KEY = 'galaxy_siege_pilot_name_v1';
+      const LANGUAGE_KEY = 'galaxy_siege_language_v1';
+      const TRANSLATIONS = {
+        en: {
+          tagline: 'Defend the Sector', gameTitle: 'Galaxy Siege', intro: 'Pilot an elite interceptor through a collapsing star sector. Chain kills, upgrade your arsenal, break enemy formations, and outfly the Dreadnought core.',
+          language: 'Language', pilotName: 'Pilot name', pcMode: '⌨ PC Mode', pcHelp: 'WASD / Arrows to fly · Shift / Right-Click to Dash · E for EMP<br>Mouse to aim · Left-Click or Space to fire',
+          phoneMode: '◉ Phone Mode', phoneHelp: 'Left thumbstick to move and aim<br>Hold FIRE to shoot · Tap DASH to evade',
+          helpShields: '<b>Shields & Dash:</b> Shields absorb hits and auto-recharge. Dash grants brief invulnerability.',
+          helpPickups: '<b>Pickups:</b> <span style="color:#7ef29a">+</span> Heal · <span style="color:#ffd166">✦</span> Weapon · <span style="color:#8ef0ff">⚡</span> Overdrive · <span style="color:#e879f9">✹</span> EMP',
+          onlineTitle: 'Online co-op · 2 players', onlineHelp: 'Host: create and send an invite. Guest: choose Join game, paste the invite, create an answer and send it back. Host pastes the answer and applies it. Both need internet. Guest controls: WASD/arrows, mouse or Space to fire, Shift to dash, E for EMP.',
+          hostGame: 'Host game', joinGame: 'Join game', connectionText: 'Connection text', signalPlaceholder: "Paste the other player's connection text here",
+          createInvite: 'Create invite', copyText: 'Copy text', leaderboard: 'Leaderboard · this device', noScores: 'No scores yet — play a round!',
+          best: 'BEST', score: 'Score', lives: 'Lives', wave: 'Wave', weapon: 'Weapon', shield: 'Shield', dash: 'Dash', combo: 'Combo',
+          pausedEyebrow: 'Systems Standby', paused: 'Paused', pausedHelp: 'Press <b>Esc</b> or tap Resume to re-engage the fleet.',
+          resume: 'Resume', mainMenu: 'Main Menu', gameOverEyebrow: 'Hull Breached', gameOver: 'Game Over',
+          finalScore: 'Final Score', waveReached: 'Wave Reached', hostilesDown: 'Hostiles Down', launchAgain: 'Launch Again', changeMode: 'Change Mode',
+          ready: 'READY', pcActive: 'PC controls active', phoneActive: 'Phone controls active', onlineWaiting: 'Waiting for the other player…',
+          onlineConnected: 'Players connected! Starting co-op…', onlineHostCreated: 'Invite created. Send the text above to the other player.',
+          onlineAnswerReady: 'Answer created. Send it back to the host.', onlineNeedText: 'Paste the connection text first.',
+          onlineCopied: 'Connection text copied.', onlineCopyFailed: 'Could not copy automatically; select and copy the text.',
+          onlineDisconnected: 'Connection lost.', onlineError: 'Online connection error: {message}',
+          bossWarning: '⚠ WARNING: {name} APPROACHING', bossDestroyed: 'Wave {wave} · Dreadnought Destroyed!',
+          waveAnnounce: 'Wave {wave}', empRecharging: 'EMP recharging · {seconds}s', empDeployed: 'EMP SHOCKWAVE DEPLOYED',
+          shieldDepleted: '⚠ SHIELD DEPLETED!', hullDamaged: 'Hull damaged · 1 life lost',
+          hullRestored: 'Hull & shield restored', weaponUpgraded: 'Weapon upgraded: {name}', maxWeaponBonus: 'Max weapon bonus!',
+          overdrive: 'Overdrive: Rapid fire & speed!', newBest: '★ NEW SECTOR HIGH SCORE! ★',
+          empButton: 'EMP', dashReady: 'READY', waveName: 'Wave {wave}', applyAnswer: 'Apply answer',
+          leaderboardSaveError: 'Could not save leaderboard on this device.', answerReady: 'Answer ready', dashButton: 'DASH', fireButton: 'FIRE', shieldHitLabel: 'SHIELD -{amount}%', hullHitLabel: 'HULL HIT!',
+          lifeShieldPickup: '+1 LIFE & SHIELD', weaponUpText: 'WEAPON UP!', maxBonusText: '+{amount} MAX BONUS', overdriveWord: 'OVERDRIVE!',
+          sector: 'SECTOR', blaster: 'Blaster', plasma: 'Plasma', nova: 'Nova', vortex: 'Vortex', apex: 'Apex'
+        },
+        it: {
+          tagline: 'Difendi il settore', gameTitle: 'Galaxy Siege', intro: 'Pilota un intercettore d’élite in un settore stellare in collasso. Combina eliminazioni, potenzia l’arsenale e sconfiggi il nucleo Dreadnought.',
+          language: 'Lingua', pilotName: 'Nome pilota', pcMode: '⌨ Modalità PC', pcHelp: 'WASD / Frecce per volare · Maiusc / clic destro per scattare · E per EMP<br>Mouse per mirare · clic sinistro o Spazio per sparare',
+          phoneMode: '◉ Modalità telefono', phoneHelp: 'Joystick sinistro per muoverti e mirare<br>Tieni FUOCO per sparare · tocca SCATTO per schivare',
+          helpShields: '<b>Scudi e scatto:</b> gli scudi assorbono i colpi e si ricaricano. Lo scatto concede una breve invulnerabilità.',
+          helpPickups: '<b>Bonus:</b> <span style="color:#7ef29a">+</span> Cura · <span style="color:#ffd166">✦</span> Arma · <span style="color:#8ef0ff">⚡</span> Overdrive · <span style="color:#e879f9">✹</span> EMP',
+          onlineTitle: 'Co-op online · 2 giocatori', onlineHelp: 'Host: crea un invito e invialo. L’altro giocatore sceglie Unisciti, incolla l’invito, crea una risposta e te la invia; tu incolli la risposta e la applichi. Serve Internet a entrambi. Il secondo giocatore usa WASD/frecce, mouse o Spazio per sparare, Maiusc per scattare ed E per EMP.',
+          hostGame: 'Crea partita', joinGame: 'Unisciti', connectionText: 'Testo di connessione', signalPlaceholder: 'Incolla qui il testo di connessione dell’altro giocatore',
+          createInvite: 'Crea invito', copyText: 'Copia testo', leaderboard: 'Classifica · questo dispositivo', noScores: 'Nessun punteggio: gioca una partita!',
+          best: 'RECORD', score: 'Punti', lives: 'Vite', wave: 'Ondata', weapon: 'Arma', shield: 'Scudo', dash: 'Scatto', combo: 'Combo',
+          pausedEyebrow: 'Sistemi in standby', paused: 'In pausa', pausedHelp: 'Premi <b>Esc</b> o Riprendi per tornare in battaglia.',
+          resume: 'Riprendi', mainMenu: 'Menu principale', gameOverEyebrow: 'Scafo perforato', gameOver: 'Partita terminata',
+          finalScore: 'Punteggio finale', waveReached: 'Ondata raggiunta', hostilesDown: 'Nemici eliminati', launchAgain: 'Gioca ancora', changeMode: 'Cambia modalità',
+          ready: 'PRONTO', pcActive: 'Comandi PC attivi', phoneActive: 'Comandi telefono attivi', onlineWaiting: 'In attesa dell’altro giocatore…',
+          onlineConnected: 'Giocatori connessi! Avvio co-op…', onlineHostCreated: 'Invito creato. Invia il testo qui sopra all’altro giocatore.',
+          onlineAnswerReady: 'Risposta creata. Inviala a chi ospita la partita.', onlineNeedText: 'Incolla prima il testo di connessione.',
+          onlineCopied: 'Testo di connessione copiato.', onlineCopyFailed: 'Copia automatica non riuscita: seleziona e copia il testo.',
+          onlineDisconnected: 'Connessione interrotta.', onlineError: 'Errore di connessione: {message}',
+          bossWarning: '⚠ ATTENZIONE: {name} IN ARRIVO', bossDestroyed: 'Ondata {wave} · Dreadnought distrutto!',
+          waveAnnounce: 'Ondata {wave}', empRecharging: 'EMP in ricarica · {seconds}s', empDeployed: 'ONDA D’URTO EMP ATTIVATA',
+          shieldDepleted: '⚠ SCUDO ESAURITO!', hullDamaged: 'Scafo danneggiato · 1 vita persa',
+          hullRestored: 'Scafo e scudo ripristinati', weaponUpgraded: 'Arma potenziata: {name}', maxWeaponBonus: 'Bonus arma al massimo!',
+          overdrive: 'Overdrive: fuoco rapido e velocità!', newBest: '★ NUOVO RECORD DEL SETTORE! ★',
+          empButton: 'EMP', dashReady: 'PRONTO', waveName: 'Ondata {wave}', applyAnswer: 'Applica risposta',
+          leaderboardSaveError: 'Impossibile salvare la classifica su questo dispositivo.', answerReady: 'Risposta pronta', dashButton: 'SCATTO', fireButton: 'FUOCO', shieldHitLabel: 'SCUDO -{amount}%', hullHitLabel: 'SCAFO COLPITO!',
+          lifeShieldPickup: '+1 VITA E SCUDO', weaponUpText: 'ARMA POTENZIATA!', maxBonusText: '+{amount} BONUS MASSIMO', overdriveWord: 'OVERDRIVE!',
+          sector: 'SETTORE', blaster: 'Blaster', plasma: 'Plasma', nova: 'Nova', vortex: 'Vortice', apex: 'Apice'
+        },
+        es: {
+          tagline: 'Defiende el sector', gameTitle: 'Galaxy Siege', intro: 'Pilota un interceptor de élite por un sector estelar en colapso. Encadena bajas, mejora tu arsenal y derrota al núcleo Dreadnought.',
+          language: 'Idioma', pilotName: 'Nombre del piloto', pcMode: '⌨ Modo PC', pcHelp: 'WASD / Flechas para volar · Mayús / clic derecho para impulsarte · E para EMP<br>Ratón para apuntar · clic izquierdo o Espacio para disparar',
+          phoneMode: '◉ Modo móvil', phoneHelp: 'Joystick izquierdo para moverte y apuntar<br>Mantén FUEGO para disparar · toca IMPULSO para esquivar',
+          helpShields: '<b>Escudos e impulso:</b> los escudos absorben impactos y se recargan. El impulso concede invulnerabilidad breve.',
+          helpPickups: '<b>Mejoras:</b> <span style="color:#7ef29a">+</span> Curación · <span style="color:#ffd166">✦</span> Arma · <span style="color:#8ef0ff">⚡</span> Sobrecarga · <span style="color:#e879f9">✹</span> EMP',
+          onlineTitle: 'Cooperativo online · 2 jugadores', onlineHelp: 'Anfitrión: crea y envía una invitación. El otro jugador elige Unirse, pega la invitación, crea una respuesta y la envía; el anfitrión pega la respuesta y la aplica. Ambos necesitáis Internet. El segundo jugador usa WASD/flechas, ratón o Espacio para disparar, Mayús para impulsarse y E para EMP.',
+          hostGame: 'Crear partida', joinGame: 'Unirse', connectionText: 'Texto de conexión', signalPlaceholder: 'Pega aquí el texto de conexión del otro jugador',
+          createInvite: 'Crear invitación', copyText: 'Copiar texto', leaderboard: 'Clasificación · este dispositivo', noScores: 'Aún no hay puntuaciones. ¡Juega!',
+          best: 'RÉCORD', score: 'Puntos', lives: 'Vidas', wave: 'Oleada', weapon: 'Arma', shield: 'Escudo', dash: 'Impulso', combo: 'Combo',
+          pausedEyebrow: 'Sistemas en espera', paused: 'En pausa', pausedHelp: 'Pulsa <b>Esc</b> o Reanudar para volver a la batalla.',
+          resume: 'Reanudar', mainMenu: 'Menú principal', gameOverEyebrow: 'Casco dañado', gameOver: 'Fin de la partida',
+          finalScore: 'Puntuación final', waveReached: 'Oleada alcanzada', hostilesDown: 'Enemigos abatidos', launchAgain: 'Jugar otra vez', changeMode: 'Cambiar modo',
+          ready: 'LISTO', pcActive: 'Controles de PC activos', phoneActive: 'Controles móviles activos', onlineWaiting: 'Esperando al otro jugador…',
+          onlineConnected: '¡Jugadores conectados! Iniciando cooperativo…', onlineHostCreated: 'Invitación creada. Envía el texto de arriba al otro jugador.',
+          onlineAnswerReady: 'Respuesta creada. Envíala al anfitrión.', onlineNeedText: 'Pega primero el texto de conexión.',
+          onlineCopied: 'Texto de conexión copiado.', onlineCopyFailed: 'No se pudo copiar; selecciona y copia el texto.',
+          onlineDisconnected: 'Conexión perdida.', onlineError: 'Error de conexión: {message}',
+          bossWarning: '⚠ AVISO: {name} SE ACERCA', bossDestroyed: 'Oleada {wave} · ¡Dreadnought destruido!',
+          waveAnnounce: 'Oleada {wave}', empRecharging: 'EMP recargando · {seconds}s', empDeployed: 'ONDA EMP ACTIVADA',
+          shieldDepleted: '⚠ ¡ESCUDO AGOTADO!', hullDamaged: 'Casco dañado · 1 vida perdida',
+          hullRestored: 'Casco y escudo restaurados', weaponUpgraded: 'Arma mejorada: {name}', maxWeaponBonus: '¡Arma al máximo!',
+          overdrive: 'Sobrecarga: ¡fuego rápido y velocidad!', newBest: '★ ¡NUEVO RÉCORD DEL SECTOR! ★',
+          empButton: 'EMP', dashReady: 'LISTO', waveName: 'Oleada {wave}', applyAnswer: 'Aplicar respuesta',
+          leaderboardSaveError: 'No se pudo guardar la clasificación en este dispositivo.', answerReady: 'Respuesta lista', dashButton: 'IMPULSO', fireButton: 'FUEGO', shieldHitLabel: 'ESCUDO -{amount}%', hullHitLabel: '¡CASCO DAÑADO!',
+          lifeShieldPickup: '+1 VIDA Y ESCUDO', weaponUpText: '¡ARMA MEJORADA!', maxBonusText: '+{amount} BONIFICACIÓN MÁX.', overdriveWord: '¡SOBRECARGA!',
+          sector: 'SECTOR', blaster: 'Bláster', plasma: 'Plasma', nova: 'Nova', vortex: 'Vórtice', apex: 'Ápice'
+        },
+        fr: {
+          tagline: 'Défendez le secteur', gameTitle: 'Galaxy Siege', intro: 'Pilotez un intercepteur d’élite dans un secteur stellaire en effondrement. Enchaînez les éliminations, améliorez votre arsenal et détruisez le cœur Dreadnought.',
+          language: 'Langue', pilotName: 'Nom du pilote', pcMode: '⌨ Mode PC', pcHelp: 'WASD / Flèches pour voler · Maj / clic droit pour foncer · E pour EMP<br>Souris pour viser · clic gauche ou Espace pour tirer',
+          phoneMode: '◉ Mode téléphone', phoneHelp: 'Joystick gauche pour bouger et viser<br>Maintenez TIR pour tirer · touchez FONCER pour esquiver',
+          helpShields: '<b>Boucliers et charge:</b> les boucliers absorbent les coups et se rechargent. La charge rend brièvement invulnérable.',
+          helpPickups: '<b>Bonus:</b> <span style="color:#7ef29a">+</span> Soin · <span style="color:#ffd166">✦</span> Arme · <span style="color:#8ef0ff">⚡</span> Surcharge · <span style="color:#e879f9">✹</span> EMP',
+          onlineTitle: 'Coopération en ligne · 2 joueurs', onlineHelp: 'Hôte : créez et envoyez une invitation. L’autre joueur choisit Rejoindre, colle l’invitation, crée une réponse et vous la renvoie ; l’hôte colle et applique cette réponse. Internet est requis pour les deux. Le second joueur utilise WASD/flèches, souris ou Espace pour tirer, Maj pour foncer et E pour EMP.',
+          hostGame: 'Créer une partie', joinGame: 'Rejoindre', connectionText: 'Texte de connexion', signalPlaceholder: 'Collez ici le texte de connexion de l’autre joueur',
+          createInvite: 'Créer une invitation', copyText: 'Copier le texte', leaderboard: 'Classement · cet appareil', noScores: 'Aucun score pour l’instant — jouez !',
+          best: 'RECORD', score: 'Score', lives: 'Vies', wave: 'Vague', weapon: 'Arme', shield: 'Bouclier', dash: 'Charge', combo: 'Combo',
+          pausedEyebrow: 'Systèmes en veille', paused: 'En pause', pausedHelp: 'Appuyez sur <b>Échap</b> ou Reprendre pour repartir au combat.',
+          resume: 'Reprendre', mainMenu: 'Menu principal', gameOverEyebrow: 'Coque percée', gameOver: 'Partie terminée',
+          finalScore: 'Score final', waveReached: 'Vague atteinte', hostilesDown: 'Ennemis détruits', launchAgain: 'Rejouer', changeMode: 'Changer de mode',
+          ready: 'PRÊT', pcActive: 'Commandes PC activées', phoneActive: 'Commandes téléphone activées', onlineWaiting: 'En attente de l’autre joueur…',
+          onlineConnected: 'Joueurs connectés ! Démarrage de la coop…', onlineHostCreated: 'Invitation créée. Envoyez le texte ci-dessus à l’autre joueur.',
+          onlineAnswerReady: 'Réponse créée. Renvoyez-la à l’hôte.', onlineNeedText: 'Collez d’abord le texte de connexion.',
+          onlineCopied: 'Texte de connexion copié.', onlineCopyFailed: 'Copie automatique impossible ; sélectionnez et copiez le texte.',
+          onlineDisconnected: 'Connexion perdue.', onlineError: 'Erreur de connexion : {message}',
+          bossWarning: '⚠ ALERTE : {name} APPROCHE', bossDestroyed: 'Vague {wave} · Dreadnought détruit !',
+          waveAnnounce: 'Vague {wave}', empRecharging: 'EMP en recharge · {seconds}s', empDeployed: 'ONDE DE CHOC EMP DÉPLOYÉE',
+          shieldDepleted: '⚠ BOUCLIER ÉPUISÉ !', hullDamaged: 'Coque touchée · 1 vie perdue',
+          hullRestored: 'Coque et bouclier restaurés', weaponUpgraded: 'Arme améliorée : {name}', maxWeaponBonus: 'Arme au niveau maximum !',
+          overdrive: 'Surcharge : tir rapide et vitesse !', newBest: '★ NOUVEAU RECORD DU SECTEUR ! ★',
+          empButton: 'EMP', dashReady: 'PRÊT', waveName: 'Vague {wave}', applyAnswer: 'Appliquer la réponse',
+          leaderboardSaveError: 'Impossible d’enregistrer le classement sur cet appareil.', answerReady: 'Réponse prête', dashButton: 'CHARGE', fireButton: 'TIR', shieldHitLabel: 'BOUCLIER -{amount}%', hullHitLabel: 'COQUE TOUCHÉE !',
+          lifeShieldPickup: '+1 VIE ET BOUCLIER', weaponUpText: 'ARME AMÉLIORÉE !', maxBonusText: '+{amount} BONUS MAX.', overdriveWord: 'SURCHARGE !',
+          sector: 'SECTEUR', blaster: 'Blaster', plasma: 'Plasma', nova: 'Nova', vortex: 'Vortex', apex: 'Apex'
+        },
+        de: {
+          tagline: 'Verteidige den Sektor', gameTitle: 'Galaxy Siege', intro: 'Steuere einen Elite-Abfangjäger durch einen kollabierenden Sternensektor. Kombiniere Abschüsse, verbessere dein Arsenal und besiege den Dreadnought-Kern.',
+          language: 'Sprache', pilotName: 'Pilotenname', pcMode: '⌨ PC-Modus', pcHelp: 'WASD / Pfeile zum Fliegen · Umschalt / Rechtsklick zum Ausweichen · E für EMP<br>Maus zum Zielen · Linksklick oder Leertaste zum Schießen',
+          phoneMode: '◉ Handy-Modus', phoneHelp: 'Linker Joystick zum Bewegen und Zielen<br>FEUER halten · AUSWEICHEN antippen',
+          helpShields: '<b>Schilde & Ausweichen:</b> Schilde absorbieren Treffer und laden sich auf. Ausweichen macht kurzzeitig unverwundbar.',
+          helpPickups: '<b>Extras:</b> <span style="color:#7ef29a">+</span> Heilung · <span style="color:#ffd166">✦</span> Waffe · <span style="color:#8ef0ff">⚡</span> Übertaktung · <span style="color:#e879f9">✹</span> EMP',
+          onlineTitle: 'Online-Koop · 2 Spieler', onlineHelp: 'Host: Einladung erstellen und senden. Gast: Beitreten wählen, Einladung einfügen, Antwort erstellen und zurücksenden. Host fügt die Antwort ein und übernimmt sie. Beide benötigen Internet. Spieler zwei nutzt WASD/Pfeile, Maus oder Leertaste zum Schießen, Umschalt zum Ausweichen und E für EMP.',
+          hostGame: 'Partie erstellen', joinGame: 'Beitreten', connectionText: 'Verbindungstext', signalPlaceholder: 'Verbindungstext des anderen Spielers hier einfügen',
+          createInvite: 'Einladung erstellen', copyText: 'Text kopieren', leaderboard: 'Bestenliste · dieses Gerät', noScores: 'Noch keine Punkte — starte eine Runde!',
+          best: 'BESTE', score: 'Punkte', lives: 'Leben', wave: 'Welle', weapon: 'Waffe', shield: 'Schild', dash: 'Schub', combo: 'Combo',
+          pausedEyebrow: 'Systeme im Standby', paused: 'Pausiert', pausedHelp: 'Drücke <b>Esc</b> oder Fortsetzen, um weiterzukämpfen.',
+          resume: 'Fortsetzen', mainMenu: 'Hauptmenü', gameOverEyebrow: 'Hülle beschädigt', gameOver: 'Spiel vorbei',
+          finalScore: 'Endpunktzahl', waveReached: 'Erreichte Welle', hostilesDown: 'Gegner besiegt', launchAgain: 'Nochmal spielen', changeMode: 'Modus ändern',
+          ready: 'BEREIT', pcActive: 'PC-Steuerung aktiv', phoneActive: 'Handy-Steuerung aktiv', onlineWaiting: 'Warte auf den anderen Spieler…',
+          onlineConnected: 'Spieler verbunden! Koop startet…', onlineHostCreated: 'Einladung erstellt. Sende den Text oben an den anderen Spieler.',
+          onlineAnswerReady: 'Antwort erstellt. Sende sie an den Host zurück.', onlineNeedText: 'Füge zuerst den Verbindungstext ein.',
+          onlineCopied: 'Verbindungstext kopiert.', onlineCopyFailed: 'Automatisches Kopieren fehlgeschlagen; Text markieren und kopieren.',
+          onlineDisconnected: 'Verbindung verloren.', onlineError: 'Verbindungsfehler: {message}',
+          bossWarning: '⚠ WARNUNG: {name} NÄHERT SICH', bossDestroyed: 'Welle {wave} · Dreadnought zerstört!',
+          waveAnnounce: 'Welle {wave}', empRecharging: 'EMP lädt · {seconds}s', empDeployed: 'EMP-SCHOCKWELLE AUSGELÖST',
+          shieldDepleted: '⚠ SCHILD ERSCHÖPFT!', hullDamaged: 'Hülle beschädigt · 1 Leben verloren',
+          hullRestored: 'Hülle und Schild wiederhergestellt', weaponUpgraded: 'Waffe verbessert: {name}', maxWeaponBonus: 'Waffe auf Maximum!',
+          overdrive: 'Übertaktung: Schnellfeuer und Tempo!', newBest: '★ NEUER SEKTORREKORD! ★',
+          empButton: 'EMP', dashReady: 'BEREIT', waveName: 'Welle {wave}', applyAnswer: 'Antwort übernehmen',
+          leaderboardSaveError: 'Bestenliste konnte auf diesem Gerät nicht gespeichert werden.', answerReady: 'Antwort bereit', dashButton: 'SCHUB', fireButton: 'FEUER', shieldHitLabel: 'SCHILD -{amount}%', hullHitLabel: 'HÜLLE GETROFFEN!',
+          lifeShieldPickup: '+1 LEBEN UND SCHILD', weaponUpText: 'WAFFE VERBESSERT!', maxBonusText: '+{amount} MAX.-BONUS', overdriveWord: 'ÜBERTAKTUNG!',
+          sector: 'SEKTOR', blaster: 'Blaster', plasma: 'Plasma', nova: 'Nova', vortex: 'Vortex', apex: 'Apex'
+        }
+      };
+      let language = 'en';
+      function t(key, values = {}) {
+        let text = (TRANSLATIONS[language] && TRANSLATIONS[language][key]) || TRANSLATIONS.en[key] || key;
+        for (const [name, value] of Object.entries(values)) {
+          text = text.replaceAll(`{${name}}`, String(value));
+        }
+        return text;
+      }
+
+      function applyLanguage(nextLanguage) {
+        language = Object.prototype.hasOwnProperty.call(TRANSLATIONS, nextLanguage) ? nextLanguage : 'en';
+        document.documentElement.lang = language;
+        document.querySelectorAll('[data-i18n], [data-i18n-placeholder]').forEach((element) => {
+          if (element.dataset.i18n) {
+            const value = t(element.dataset.i18n);
+            if (element.hasAttribute('data-i18n-html')) element.innerHTML = value;
+            else element.textContent = value;
+          }
+          if (element.hasAttribute('data-i18n-placeholder')) {
+            element.setAttribute('placeholder', t(element.dataset.i18nPlaceholder));
+          }
+        });
+        $('dashButton').textContent = t('dashButton');
+        $('fireButton').textContent = t('fireButton');
+        $('dashButton').setAttribute('aria-label', t('dashButton'));
+        $('fireButton').setAttribute('aria-label', t('fireButton'));
+        $('empButton').setAttribute('aria-label', t('empButton'));
+        $('languageSelect').setAttribute('aria-label', t('language'));
+        document.title = t('gameTitle');
+        if (online.signalStep === 'host-answer') ui.signalAction.textContent = t('applyAnswer');
+        else if (online.signalStep === 'join-offer') ui.signalAction.textContent = t('joinGame');
+        else if (online.signalStep === 'guest-answer-created') ui.signalAction.textContent = t('answerReady');
+        else ui.signalAction.textContent = t('createInvite');
+        $('languageSelect').value = language;
+        renderLeaderboard();
+        refreshHud();
+        try {
+          localStorage.setItem(LANGUAGE_KEY, language);
+        } catch (error) {
+          console.warn('Could not save language preference:', error);
+        }
+      }
+
+      function readLeaderboard() {
+        try {
+          const parsed = JSON.parse(localStorage.getItem(LEADERBOARD_KEY) || '[]');
+          if (!Array.isArray(parsed)) throw new TypeError('Leaderboard data is not an array');
+          return parsed
+            .filter((entry) => entry && typeof entry.name === 'string' && Number.isFinite(entry.score))
+            .map((entry) => ({ name: entry.name.slice(0, 18), score: Math.max(0, Math.floor(entry.score)) }))
+            .sort((a, b) => b.score - a.score)
+            .slice(0, 10);
+        } catch (error) {
+          console.warn('Could not read the local leaderboard:', error);
+          return [];
+        }
+      }
+
+      let leaderboard = readLeaderboard();
+      function renderLeaderboard() {
+        const list = $('leaderboardList');
+        if (!list) return;
+        list.replaceChildren();
+        if (leaderboard.length === 0) {
+          const empty = document.createElement('li');
+          empty.textContent = t('noScores');
+          list.appendChild(empty);
+          return;
+        }
+        for (const entry of leaderboard) {
+          const row = document.createElement('li');
+          row.textContent = `${entry.name} — ${entry.score.toLocaleString()}`;
+          list.appendChild(row);
+        }
+      }
+
+      function saveLeaderboardScore(name, value) {
+        const cleanName = (name || '').trim().slice(0, 18) || 'Pilot';
+        const normalized = cleanName.toLocaleLowerCase();
+        const scoreValue = Math.max(0, Math.floor(value));
+        const previous = leaderboard.find((entry) => entry.name.toLocaleLowerCase() === normalized);
+        if (previous) previous.score = Math.max(previous.score, scoreValue);
+        else leaderboard.push({ name: cleanName, score: scoreValue });
+        leaderboard.sort((a, b) => b.score - a.score);
+        leaderboard = leaderboard.slice(0, 10);
+        try {
+          localStorage.setItem(LEADERBOARD_KEY, JSON.stringify(leaderboard));
+        } catch (error) {
+          console.warn('Could not save the local leaderboard:', error);
+          ui.onlineStatus.textContent = t('leaderboardSaveError');
+        }
+        renderLeaderboard();
+      }
+
       let bestScore = 0;
       try {
         bestScore = Number(localStorage.getItem(STORAGE_KEY) || 0);
-      } catch (_) {}
+      } catch (error) {
+        console.warn('Could not read the saved best score:', error);
+      }
       ui.best.textContent = bestScore.toLocaleString();
+
+      function updateBestScore(value) {
+        if (value <= bestScore) return;
+        bestScore = Math.floor(value);
+        try {
+          localStorage.setItem(STORAGE_KEY, String(bestScore));
+        } catch (error) {
+          console.warn('Could not save the best score:', error);
+        }
+      }
 
       const keys = new Set();
       const pointer = { x: 0, y: 0, down: false, seen: false };
@@ -1117,9 +1487,24 @@
       let shieldRegenDelay = 0;
       let empCooldown = 0;
       let player = null;
+      let remotePlayer = null;
       let runStartBest = 0;
       let toastTimer = 0;
       let shake = 0;
+      const online = {
+        peer: null,
+        channel: null,
+        role: null,
+        connected: false,
+        signalStep: '',
+        snapshotTimer: 0,
+        sceneWidth: 0,
+        sceneHeight: 0,
+        hostName: '',
+        guestName: '',
+        remoteInput: { x: 0, y: 0, angle: -Math.PI / 2, fire: false, dash: false, emp: false },
+        lastInputAt: 0
+      };
 
       const colors = {
         cyan: '#8ef0ff',
@@ -1200,6 +1585,7 @@
         shield = 100;
         shieldRegenDelay = 0;
         empCooldown = 0;
+        online.remoteInput = { x: 0, y: 0, angle: -Math.PI / 2, fire: false, dash: false, emp: false };
         spawnTimer = 0.45;
         elapsed = 0;
 
@@ -1225,6 +1611,22 @@
           dashVy: 0,
           angle: -Math.PI / 2
         };
+        remotePlayer = online.connected && online.role === 'host'
+          ? {
+              x: W / 2,
+              y: H * 0.84,
+              r: 14,
+              speed: 315,
+              lives: 5,
+              invuln: 0,
+              cool: 0,
+              dashCool: 0,
+              dashTime: 0,
+              dashVx: 0,
+              dashVy: 0,
+              angle: -Math.PI / 2
+            }
+          : null;
 
         ui.bossHud.classList.remove('show');
         refreshHud();
@@ -1235,14 +1637,14 @@
         ui.best.textContent = Math.max(bestScore, Math.floor(score)).toLocaleString();
         ui.lives.textContent = player ? Math.max(0, player.lives) : 5;
         ui.wave.textContent = wave;
-        ui.weapon.textContent = ['Blaster', 'Plasma', 'Nova', 'Vortex', 'Apex'][weapon - 1] + (overdriveTimer > 0 ? ' ⚡' : '');
+        ui.weapon.textContent = [t('blaster'), t('plasma'), t('nova'), t('vortex'), t('apex')][weapon - 1] + (overdriveTimer > 0 ? ' ⚡' : '');
         ui.shield.textContent = `${Math.round(shield)}%`;
         ui.shieldBar.style.width = `${clamp(shield, 0, 100)}%`;
-        ui.empBtn.textContent = empCooldown > 0 ? `${Math.ceil(empCooldown)}s` : 'EMP';
+        ui.empBtn.textContent = empCooldown > 0 ? `${Math.ceil(empCooldown)}s` : t('empButton');
         ui.empBtn.classList.toggle('cooldown', empCooldown > 0);
 
         if (player && player.dashCool <= 0) {
-          ui.dash.textContent = 'READY';
+          ui.dash.textContent = t('ready');
           ui.dashBar.style.width = '100%';
           ui.dashBtn.classList.remove('cooldown');
         } else if (player) {
@@ -1250,6 +1652,8 @@
           ui.dash.textContent = `${player.dashCool.toFixed(1)}s`;
           ui.dashBar.style.width = `${pct}%`;
           ui.dashBtn.classList.add('cooldown');
+        } else {
+          ui.dash.textContent = t('ready');
         }
 
         ui.combo.textContent = `x${combo}`;
@@ -1260,6 +1664,251 @@
         ui.status.textContent = text;
         ui.status.classList.add('show');
         toastTimer = 1.7;
+      }
+
+      function pilotName() {
+        return (ui.playerName.value || '').trim().slice(0, 18) || 'Pilot';
+      }
+
+      function updateOnlineStatus(text) {
+        ui.onlineStatus.textContent = text;
+      }
+
+      function sendOnlineMessage(message) {
+        if (!online.channel || online.channel.readyState !== 'open') return false;
+        try {
+          online.channel.send(JSON.stringify(message));
+          return true;
+        } catch (error) {
+          console.error('Could not send online message:', error);
+          updateOnlineStatus(t('onlineError', { message: error.message }));
+          return false;
+        }
+      }
+
+      function waitForIceGathering(peer) {
+        if (peer.iceGatheringState === 'complete') return Promise.resolve();
+        return new Promise((resolve, reject) => {
+          const timeout = window.setTimeout(() => {
+            peer.removeEventListener('icegatheringstatechange', onStateChange);
+            reject(new Error('Timed out while gathering network candidates'));
+          }, 15000);
+          const onStateChange = () => {
+            if (peer.iceGatheringState !== 'complete') return;
+            window.clearTimeout(timeout);
+            peer.removeEventListener('icegatheringstatechange', onStateChange);
+            resolve();
+          };
+          peer.addEventListener('icegatheringstatechange', onStateChange);
+        });
+      }
+
+      function setupDataChannel(channel) {
+        online.channel = channel;
+        channel.addEventListener('open', () => {
+          online.connected = true;
+          online.hostName = online.role === 'host' ? pilotName() : '';
+          online.guestName = online.role === 'guest' ? pilotName() : '';
+          updateOnlineStatus(t('onlineConnected'));
+          start('pc');
+          if (online.role === 'guest') {
+            sendOnlineMessage({ type: 'hello', name: pilotName() });
+          } else {
+            online.snapshotTimer = window.setInterval(sendOnlineSnapshot, 80);
+          }
+        });
+        channel.addEventListener('close', () => {
+          online.connected = false;
+          if (online.snapshotTimer) window.clearInterval(online.snapshotTimer);
+          online.snapshotTimer = 0;
+          if (online.role === 'host') remotePlayer = null;
+          if (online.role === 'guest' && state !== 'menu') {
+            state = 'menu';
+            BossTrack.stop();
+            Music.start('menu');
+            ui.menu.classList.remove('hidden');
+            ui.pause.classList.add('hidden');
+            ui.over.classList.add('hidden');
+            ui.phone.classList.add('hidden');
+            ui.bossHud.classList.remove('show');
+          }
+          updateOnlineStatus(t('onlineDisconnected'));
+        });
+        channel.addEventListener('error', (event) => {
+          console.error('Online data channel failed:', event);
+          updateOnlineStatus(t('onlineError', { message: 'data channel failed' }));
+        });
+        channel.addEventListener('message', (event) => {
+          let message;
+          try {
+            message = JSON.parse(event.data);
+          } catch (error) {
+            console.warn('Ignoring invalid online game message:', error);
+            return;
+          }
+          if (!message || typeof message !== 'object') return;
+          if (message.type === 'hello' && online.role === 'host') {
+            online.guestName = String(message.name || 'Pilot').slice(0, 18);
+          } else if (message.type === 'input' && online.role === 'host') {
+            online.remoteInput = {
+              x: clamp(Number(message.x) || 0, -1, 1),
+              y: clamp(Number(message.y) || 0, -1, 1),
+              angle: Number(message.angle) || 0,
+              fire: Boolean(message.fire),
+              dash: Boolean(message.dash),
+              emp: Boolean(message.emp)
+            };
+          } else if (message.type === 'snapshot' && online.role === 'guest') {
+            applyOnlineSnapshot(message);
+          } else if (message.type === 'pause' && online.role === 'host') {
+            if (state === 'playing' || state === 'paused') togglePause();
+          } else if (message.type === 'restart' && online.role === 'host' && state === 'over') {
+            start('pc');
+          }
+        });
+      }
+
+      function createOnlinePeer(role) {
+        if (!('RTCPeerConnection' in window)) {
+          throw new Error('This browser does not support WebRTC');
+        }
+        if (online.peer) online.peer.close();
+        if (online.snapshotTimer) window.clearInterval(online.snapshotTimer);
+        online.role = role;
+        online.connected = false;
+        ui.signalAction.disabled = false;
+        online.peer = new RTCPeerConnection({
+          iceServers: [{ urls: 'stun:stun.l.google.com:19302' }]
+        });
+        online.peer.addEventListener('connectionstatechange', () => {
+          if (online.peer && ['failed', 'disconnected'].includes(online.peer.connectionState)) {
+            updateOnlineStatus(t('onlineDisconnected'));
+          }
+        });
+        online.peer.addEventListener('datachannel', (event) => {
+          if (online.role === 'guest') setupDataChannel(event.channel);
+        });
+        if (role === 'host') setupDataChannel(online.peer.createDataChannel('galaxy-siege'));
+      }
+
+      async function createOffer() {
+        try {
+          createOnlinePeer('host');
+          const offer = await online.peer.createOffer();
+          await online.peer.setLocalDescription(offer);
+          await waitForIceGathering(online.peer);
+          ui.signalText.value = JSON.stringify(online.peer.localDescription);
+          online.signalStep = 'host-answer';
+          ui.signalAction.textContent = t('applyAnswer');
+          updateOnlineStatus(t('onlineHostCreated'));
+        } catch (error) {
+          console.error('Could not create online invite:', error);
+          updateOnlineStatus(t('onlineError', { message: error.message }));
+        }
+      }
+
+      async function handleSignalAction() {
+        const raw = ui.signalText.value.trim();
+        if (!raw) {
+          updateOnlineStatus(t('onlineNeedText'));
+          return;
+        }
+        try {
+          const description = JSON.parse(raw);
+          if (!description || typeof description.sdp !== 'string' || !['offer', 'answer'].includes(description.type)) {
+            throw new TypeError('Invalid connection text');
+          }
+          if (online.signalStep === 'join-offer') {
+            await online.peer.setRemoteDescription(description);
+            const answer = await online.peer.createAnswer();
+            await online.peer.setLocalDescription(answer);
+            await waitForIceGathering(online.peer);
+            ui.signalText.value = JSON.stringify(online.peer.localDescription);
+            online.signalStep = 'guest-answer-created';
+            ui.signalAction.textContent = t('answerReady');
+            updateOnlineStatus(t('onlineAnswerReady'));
+          } else if (online.signalStep === 'host-answer') {
+            await online.peer.setRemoteDescription(description);
+            online.signalStep = 'connected';
+            ui.signalAction.disabled = true;
+            updateOnlineStatus(t('onlineWaiting'));
+          } else if (online.signalStep === 'guest-answer-created') {
+            updateOnlineStatus(t('onlineAnswerReady'));
+          }
+        } catch (error) {
+          console.error('Could not process online connection text:', error);
+          updateOnlineStatus(t('onlineError', { message: error.message }));
+        }
+      }
+
+      function sendOnlineSnapshot() {
+        if (!online.channel || online.channel.readyState !== 'open' || online.role !== 'host') return;
+        const snapshot = {
+          type: 'snapshot', state, score, wave, kills, combo, comboTimer, elapsed, shield, weapon, overdriveTimer,
+          player, remotePlayer, enemies, bullets, particles, pickups, shockwaves, floatTexts, afterimages,
+          sceneWidth: W, sceneHeight: H, hostName: online.hostName || pilotName(), guestName: online.guestName || 'Pilot',
+          bossName: ui.bossName.textContent, bossHp: ui.bossFill.style.width
+        };
+        if (online.channel.bufferedAmount < 500000) sendOnlineMessage(snapshot);
+      }
+
+      function applyOnlineSnapshot(snapshot) {
+        const previousState = state;
+        state = ['playing', 'paused', 'over'].includes(snapshot.state) ? snapshot.state : state;
+        score = Number(snapshot.score) || 0;
+        wave = Number(snapshot.wave) || 1;
+        kills = Number(snapshot.kills) || 0;
+        combo = Number(snapshot.combo) || 1;
+        comboTimer = Number(snapshot.comboTimer) || 0;
+        elapsed = Number(snapshot.elapsed) || 0;
+        shield = Number(snapshot.shield) || 0;
+        weapon = Number(snapshot.weapon) || 1;
+        overdriveTimer = Number(snapshot.overdriveTimer) || 0;
+        player = snapshot.player || player;
+        remotePlayer = snapshot.remotePlayer || null;
+        enemies = Array.isArray(snapshot.enemies) ? snapshot.enemies : [];
+        bullets = Array.isArray(snapshot.bullets) ? snapshot.bullets : [];
+        particles = Array.isArray(snapshot.particles) ? snapshot.particles : [];
+        pickups = Array.isArray(snapshot.pickups) ? snapshot.pickups : [];
+        shockwaves = Array.isArray(snapshot.shockwaves) ? snapshot.shockwaves : [];
+        floatTexts = Array.isArray(snapshot.floatTexts) ? snapshot.floatTexts : [];
+        afterimages = Array.isArray(snapshot.afterimages) ? snapshot.afterimages : [];
+        online.sceneWidth = Number(snapshot.sceneWidth) || W;
+        online.sceneHeight = Number(snapshot.sceneHeight) || H;
+        online.hostName = String(snapshot.hostName || 'Pilot').slice(0, 18);
+        online.guestName = String(snapshot.guestName || 'Pilot').slice(0, 18);
+        updateBestScore(score);
+        ui.bossName.textContent = snapshot.bossName || '';
+        ui.bossFill.style.width = snapshot.bossHp || '100%';
+        ui.bossHud.classList.toggle('show', enemies.some((enemy) => enemy.type === 'boss'));
+        ui.menu.classList.add('hidden');
+        ui.pause.classList.toggle('hidden', state !== 'paused');
+        ui.over.classList.toggle('hidden', state !== 'over');
+        ui.phone.classList.add('hidden');
+        refreshHud();
+        if (state === 'over' && previousState !== 'over') {
+          const finalScore = Math.floor(score);
+          $('finalScore').textContent = finalScore.toLocaleString();
+          $('finalWave').textContent = wave;
+          $('finalKills').textContent = kills;
+          saveLeaderboardScore(pilotName(), finalScore);
+          saveLeaderboardScore(online.hostName, finalScore);
+          saveLeaderboardScore(online.guestName, finalScore);
+        }
+      }
+
+      function disconnectOnline() {
+        if (online.snapshotTimer) window.clearInterval(online.snapshotTimer);
+        online.snapshotTimer = 0;
+        if (online.peer) online.peer.close();
+        online.peer = null;
+        online.channel = null;
+        online.connected = false;
+        online.role = null;
+        online.signalStep = '';
+        remotePlayer = null;
+        ui.signalAction.disabled = false;
+        ui.signalAction.textContent = t('createInvite');
       }
 
       function start(nextMode) {
@@ -1275,7 +1924,7 @@
         ui.phone.classList.toggle('hidden', mode !== 'phone');
         pointer.down = false;
         resetJoy();
-        announce(mode === 'phone' ? 'Phone controls active' : 'PC controls active');
+        announce(mode === 'phone' ? t('phoneActive') : t('pcActive'));
       }
 
       function togglePause() {
@@ -1294,8 +1943,17 @@
         }
       }
 
+      function requestPauseToggle() {
+        if (online.role === 'guest' && online.connected && online.channel && online.channel.readyState === 'open') {
+          sendOnlineMessage({ type: 'pause' });
+        } else {
+          togglePause();
+        }
+      }
+
       function returnToMenu() {
         state = 'menu';
+        disconnectOnline();
         BossTrack.stop();
         Music.start('menu');
         pointer.down = false;
@@ -1315,9 +1973,9 @@
         ui.knob.style.top = '50%';
       }
 
-      function aim() {
+      function aim(target = player) {
         if (mode === 'pc' && pointer.seen) {
-          return Math.atan2(pointer.y - player.y, pointer.x - player.x);
+          return Math.atan2(pointer.y - target.y, pointer.x - target.x);
         }
         if (mode === 'phone') {
           if (Math.hypot(joy.x, joy.y) > 0.12) {
@@ -1327,44 +1985,45 @@
           let nearest = null;
           let minD = 380;
           for (const e of enemies) {
-            const d = Math.hypot(e.x - player.x, e.y - player.y);
+            const d = Math.hypot(e.x - target.x, e.y - target.y);
             if (d < minD) {
               minD = d;
               nearest = e;
             }
           }
-          if (nearest) return Math.atan2(nearest.y - player.y, nearest.x - player.x);
+          if (nearest) return Math.atan2(nearest.y - target.y, nearest.x - target.x);
         }
-        return player.angle;
+        return target.angle;
+      }
+
+      function dashPilot(ship, dx, dy) {
+        if (!ship || ship.dashCool > 0) return;
+        if (Math.hypot(dx, dy) < 0.1) {
+          dx = Math.cos(ship.angle);
+          dy = Math.sin(ship.angle);
+        } else {
+          const length = Math.hypot(dx, dy);
+          dx /= length;
+          dy /= length;
+        }
+        ship.dashTime = 0.18;
+        ship.dashCool = 2.2;
+        ship.invuln = Math.max(ship.invuln, 0.28);
+        ship.dashVx = dx * 860;
+        ship.dashVy = dy * 860;
+        burst(ship.x, ship.y, colors.cyan, 14, 140);
       }
 
       function triggerDash() {
         if (state !== 'playing' || !player || player.dashCool > 0) return;
-
         let dx = mode === 'phone'
           ? joy.x
           : (Number(keys.has('d') || keys.has('arrowright')) - Number(keys.has('a') || keys.has('arrowleft')));
         let dy = mode === 'phone'
           ? joy.y
           : (Number(keys.has('s') || keys.has('arrowdown')) - Number(keys.has('w') || keys.has('arrowup')));
-
-        if (Math.hypot(dx, dy) < 0.1) {
-          dx = Math.cos(player.angle);
-          dy = Math.sin(player.angle);
-        } else {
-          const l = Math.hypot(dx, dy);
-          dx /= l;
-          dy /= l;
-        }
-
-        player.dashTime = 0.18;
-        player.dashCool = 2.2;
-        player.invuln = Math.max(player.invuln, 0.28);
-        player.dashVx = dx * 860;
-        player.dashVy = dy * 860;
-
+        dashPilot(player, dx, dy);
         Sound.dash();
-        burst(player.x, player.y, colors.cyan, 14, 140);
         refreshHud();
       }
 
@@ -1397,16 +2056,16 @@
         const bossRadius = bossArchetype ? bossArchetype.radius : r;
         const bossColor = bossArchetype ? bossArchetype.color : color;
         const hp = bossArchetype
-          ? Math.round(baseHp * bossArchetype.health * (1 + (wave - 4) * 0.025))
-          : Math.round(baseHp * (1 + (wave - 1) * 0.08) * 10) / 10;
+          ? Math.round(baseHp * bossArchetype.health * (1 + (wave - 4) * 0.08))
+          : Math.round(baseHp * (1 + (wave - 1) * 0.12) * 10) / 10;
 
         if (kind === 'boss') {
           Sound.bossAlert();
           Music.stop();
           BossTrack.start();
           Music.setTheme('boss');
-          announce(`⚠ WARNING: ${bossArchetype.name} APPROACHING`);
-          ui.bossName.textContent = `SECTOR ${wave} ${bossArchetype.name}`;
+          announce(t('bossWarning', { name: bossArchetype.name }));
+          ui.bossName.textContent = `${t('sector')} ${wave} ${bossArchetype.name}`;
           ui.bossHud.classList.add('show');
         }
 
@@ -1442,9 +2101,9 @@
         }
       }
 
-      function shoot() {
-        const a = aim();
-        player.angle = a;
+      function shoot(ship = player, owner = 1, angle = null) {
+        const a = angle === null ? aim(ship) : angle;
+        ship.angle = a;
         const count = Math.min(5, weapon);
         const speed = overdriveTimer > 0 ? 780 : 680;
         const spread = count === 1 ? 0 : 0.095;
@@ -1453,12 +2112,13 @@
           const offset = (i - (count - 1) / 2) * spread;
           const ang = a + offset;
           bullets.push({
-            x: player.x + Math.cos(ang) * 20,
-            y: player.y + Math.sin(ang) * 20,
+            x: ship.x + Math.cos(ang) * 20,
+            y: ship.y + Math.sin(ang) * 20,
             vx: Math.cos(ang) * speed,
             vy: Math.sin(ang) * speed,
             r: weapon >= 4 ? 4.5 : 3.8,
             team: 'p',
+            owner,
             homing: weapon >= 5 && (i === 0 || i === count - 1),
             damage: 1 + (weapon - 1) * 0.42,
             color: overdriveTimer > 0 ? colors.gold : (weapon >= 4 ? colors.green : colors.cyan)
@@ -1466,21 +2126,21 @@
         }
 
         const baseCool = Math.max(0.085, 0.21 - (weapon - 1) * 0.022);
-        player.cool = overdriveTimer > 0 ? baseCool * 0.62 : baseCool;
+        ship.cool = overdriveTimer > 0 ? baseCool * 0.62 : baseCool;
         Sound.shoot(weapon);
-        burst(player.x + Math.cos(a) * 18, player.y + Math.sin(a) * 18, colors.cyan, 3, 45);
+        burst(ship.x + Math.cos(a) * 18, ship.y + Math.sin(a) * 18, colors.cyan, 3, 45);
       }
 
-      function triggerEmp() {
+      function triggerEmp(source = player) {
         if (empCooldown > 0) {
-          announce(`EMP recharging · ${empCooldown.toFixed(1)}s`);
+          announce(t('empRecharging', { seconds: empCooldown.toFixed(1) }));
           return;
         }
         Sound.emp();
         empCooldown = 15;
         shake = 14;
-        addShockwave(player.x, player.y, Math.max(W, H) * 0.65, colors.magenta);
-        announce('EMP SHOCKWAVE DEPLOYED');
+        addShockwave(source.x, source.y, Math.max(W, H) * 0.65, colors.magenta);
+        announce(t('empDeployed'));
 
         // Vaporize enemy projectiles
         for (let i = bullets.length - 1; i >= 0; i--) {
@@ -1546,45 +2206,40 @@
           ui.bossHud.classList.remove('show');
           wave += 1;
           shake = 16;
-          announce(`Wave ${wave} · Dreadnought Destroyed!`);
+          announce(t('bossDestroyed', { wave }));
         }
 
-        if (score > bestScore) {
-          bestScore = Math.floor(score);
-          try {
-            localStorage.setItem(STORAGE_KEY, String(bestScore));
-          } catch (_) {}
-        }
+        updateBestScore(score);
 
         refreshHud();
       }
 
-      function damagePlayer() {
-        if (player.invuln > 0 || state !== 'playing') return;
+      function damagePlayer(target = player) {
+        if (target.invuln > 0 || state !== 'playing') return;
 
         shieldRegenDelay = 3.2;
 
         if (shield > 0) {
           const absorbed = Math.min(shield, 34);
           shield = Math.max(0, shield - 34);
-          player.invuln = 0.85;
+          target.invuln = 0.85;
           shake = 7;
           Sound.shieldHit();
-          burst(player.x, player.y, colors.cyan, 16, 150);
-          addShockwave(player.x, player.y, 48, colors.cyan);
-          addFloatText(player.x, player.y - 22, `SHIELD -${absorbed}%`, colors.cyan);
-          if (shield === 0) announce('⚠ SHIELD DEPLETED!');
+          burst(target.x, target.y, colors.cyan, 16, 150);
+          addShockwave(target.x, target.y, 48, colors.cyan);
+          addFloatText(target.x, target.y - 22, t('shieldHitLabel', { amount: absorbed }), colors.cyan);
+          if (shield === 0) announce(t('shieldDepleted'));
         } else {
           player.lives -= 1;
-          player.invuln = 1.35;
+          target.invuln = 1.35;
           combo = 1;
           comboTimer = 0;
           shake = 12;
           Sound.explode(true);
-          burst(player.x, player.y, colors.red, 26, 210);
-          addShockwave(player.x, player.y, 64, colors.red);
-          addFloatText(player.x, player.y - 22, 'HULL HIT!', colors.red);
-          announce('Hull damaged · 1 life lost');
+          burst(target.x, target.y, colors.red, 26, 210);
+          addShockwave(target.x, target.y, 64, colors.red);
+          addFloatText(target.x, target.y - 22, t('hullHitLabel'), colors.red);
+          announce(t('hullDamaged'));
         }
 
         refreshHud();
@@ -1598,7 +2253,12 @@
           $('finalScore').textContent = finalInt.toLocaleString();
           $('finalWave').textContent = wave;
           $('finalKills').textContent = kills;
+          $('newBestTag').textContent = t('newBest');
           $('newBestTag').style.display = finalInt > runStartBest ? 'block' : 'none';
+          saveLeaderboardScore(pilotName(), finalInt);
+          if (online.connected && online.role === 'host') {
+            saveLeaderboardScore(online.guestName, finalInt);
+          }
           ui.over.classList.remove('hidden');
           ui.phone.classList.add('hidden');
           ui.bossHud.classList.remove('show');
@@ -1619,6 +2279,20 @@
         }
 
         if (state !== 'playing') return;
+        if (online.role === 'guest' && online.connected) {
+          if (online.channel && online.channel.readyState === 'open' && performance.now() - online.lastInputAt > 45) {
+            const moveX = Number(keys.has('d') || keys.has('arrowright')) - Number(keys.has('a') || keys.has('arrowleft'));
+            const moveY = Number(keys.has('s') || keys.has('arrowdown')) - Number(keys.has('w') || keys.has('arrowup'));
+            sendOnlineMessage({
+              type: 'input', x: moveX, y: moveY, angle: aim(remotePlayer || player), fire: pointer.down || keys.has(' ') || keys.has('space'),
+              dash: online.pendingDash, emp: online.pendingEmp
+            });
+            online.pendingDash = false;
+            online.pendingEmp = false;
+            online.lastInputAt = performance.now();
+          }
+          return;
+        }
 
         // Timers
         if (combo > 1) {
@@ -1666,7 +2340,38 @@
         player.dashCool = Math.max(0, player.dashCool - dt);
         player.invuln = Math.max(0, player.invuln - dt);
         player.cool = Math.max(0, player.cool - dt);
-
+        if (remotePlayer) {
+          remotePlayer.dashCool = Math.max(0, remotePlayer.dashCool - dt);
+          remotePlayer.invuln = Math.max(0, remotePlayer.invuln - dt);
+          remotePlayer.cool = Math.max(0, remotePlayer.cool - dt);
+          if (online.remoteInput.dash) {
+            dashPilot(remotePlayer, online.remoteInput.x, online.remoteInput.y);
+            online.remoteInput.dash = false;
+            Sound.dash();
+          }
+          if (online.remoteInput.emp) {
+            triggerEmp(remotePlayer);
+            online.remoteInput.emp = false;
+          }
+          remotePlayer.angle = online.remoteInput.angle;
+          if (remotePlayer.dashTime > 0) {
+            remotePlayer.dashTime -= dt;
+            remotePlayer.x = clamp(remotePlayer.x + remotePlayer.dashVx * dt, 22, W - 22);
+            remotePlayer.y = clamp(remotePlayer.y + remotePlayer.dashVy * dt, 22, H - 22);
+            afterimages.push({ x: remotePlayer.x, y: remotePlayer.y, angle: remotePlayer.angle, life: 0.18, max: 0.18 });
+          } else {
+            const moveLength = Math.hypot(online.remoteInput.x, online.remoteInput.y);
+            if (moveLength > 0.01) {
+              const normalized = Math.min(1, moveLength);
+              const speed = overdriveTimer > 0 ? remotePlayer.speed * 1.24 : remotePlayer.speed;
+              remotePlayer.x = clamp(remotePlayer.x + (online.remoteInput.x / moveLength) * normalized * speed * dt, 22, W - 22);
+              remotePlayer.y = clamp(remotePlayer.y + (online.remoteInput.y / moveLength) * normalized * speed * dt, 22, H - 22);
+            }
+          }
+          if (online.remoteInput.fire && remotePlayer.cool <= 0) {
+            shoot(remotePlayer, 2, remotePlayer.angle);
+          }
+        }
         if (player.dashTime > 0) {
           player.dashTime -= dt;
           player.x = clamp(player.x + player.dashVx * dt, 22, W - 22);
@@ -1750,9 +2455,15 @@
               }
             }
             if (hit) bullets.splice(i, 1);
-          } else if (Math.hypot(player.x - b.x, player.y - b.y) < player.r + b.r - 2) {
-            bullets.splice(i, 1);
-            damagePlayer();
+          } else {
+            const hitPilot = remotePlayer
+              && Math.hypot(remotePlayer.x - b.x, remotePlayer.y - b.y) < remotePlayer.r + b.r - 2
+              ? remotePlayer
+              : player;
+            if (Math.hypot(hitPilot.x - b.x, hitPilot.y - b.y) < hitPilot.r + b.r - 2) {
+              bullets.splice(i, 1);
+              damagePlayer(hitPilot);
+            }
           }
         }
 
@@ -1762,8 +2473,12 @@
           e.phase += dt * 3;
           e.flash = Math.max(0, e.flash - dt);
 
-          const dx = player.x - e.x;
-          const dy = player.y - e.y;
+          const targetPlayer = remotePlayer
+            && Math.hypot(remotePlayer.x - e.x, remotePlayer.y - e.y) < Math.hypot(player.x - e.x, player.y - e.y)
+            ? remotePlayer
+            : player;
+          const dx = targetPlayer.x - e.x;
+          const dy = targetPlayer.y - e.y;
           const d = Math.hypot(dx, dy) || 1;
           const toPlayer = Math.atan2(dy, dx);
 
@@ -1857,12 +2572,16 @@
             e.y += (dy / d) * e.speed * dt + Math.sin(e.phase * 2.2) * weave * dt;
           }
 
-          if (Math.hypot(player.x - e.x, player.y - e.y) < player.r + e.r - 3) {
+          const collisionTarget = remotePlayer
+            && Math.hypot(remotePlayer.x - e.x, remotePlayer.y - e.y) < remotePlayer.r + e.r - 3
+            ? remotePlayer
+            : player;
+          if (Math.hypot(collisionTarget.x - e.x, collisionTarget.y - e.y) < collisionTarget.r + e.r - 3) {
             if (e.type !== 'boss') {
               enemies.splice(i, 1);
               burst(e.x, e.y, e.color, 14, 150);
             }
-            damagePlayer();
+            damagePlayer(collisionTarget);
           }
         }
 
@@ -1872,8 +2591,12 @@
           p.phase += dt * 5;
           p.life -= dt;
 
-          const dx = player.x - p.x;
-          const dy = player.y - p.y;
+          const pickupTarget = remotePlayer
+            && Math.hypot(remotePlayer.x - p.x, remotePlayer.y - p.y) < Math.hypot(player.x - p.x, player.y - p.y)
+            ? remotePlayer
+            : player;
+          const dx = pickupTarget.x - p.x;
+          const dy = pickupTarget.y - p.y;
           const d = Math.hypot(dx, dy) || 1;
 
           if (d < 170) {
@@ -1883,27 +2606,27 @@
             p.y += Math.sin(p.phase) * dt * 10;
           }
 
-          if (d < player.r + 16) {
+          if (d < pickupTarget.r + 16) {
             Sound.pickup();
             if (p.type === 'heal') {
               player.lives = Math.min(8, player.lives + 1);
               shield = Math.min(100, shield + 35);
-              addFloatText(p.x, p.y, '+1 LIFE & SHIELD', colors.green);
-              announce('Hull & shield restored');
+              addFloatText(p.x, p.y, t('lifeShieldPickup'), colors.green);
+              announce(t('hullRestored'));
             } else if (p.type === 'weapon') {
               if (weapon < 5) {
                 weapon += 1;
-                addFloatText(p.x, p.y, 'WEAPON UP!', colors.gold);
-                announce(`Weapon upgraded: ${['Blaster', 'Plasma', 'Nova', 'Vortex', 'Apex'][weapon - 1]}`);
+                addFloatText(p.x, p.y, t('weaponUpText'), colors.gold);
+                announce(t('weaponUpgraded', { name: [t('blaster'), t('plasma'), t('nova'), t('vortex'), t('apex')][weapon - 1] }));
               } else {
                 score += 500 * combo;
-                addFloatText(p.x, p.y, `+${500 * combo} MAX BONUS`, colors.gold);
-                announce('Max weapon bonus!');
+                addFloatText(p.x, p.y, t('maxBonusText', { amount: 500 * combo }), colors.gold);
+                announce(t('maxWeaponBonus'));
               }
             } else if (p.type === 'overdrive') {
               overdriveTimer = 7.5;
-              addFloatText(p.x, p.y, 'OVERDRIVE!', colors.cyan);
-              announce('Overdrive: Rapid fire & speed!');
+              addFloatText(p.x, p.y, t('overdriveWord'), colors.cyan);
+              announce(t('overdrive'));
             } else if (p.type === 'emp') {
               triggerEmp();
             }
@@ -1956,7 +2679,7 @@
         // Wave progression (non-boss waves advance by score threshold)
         if (!hasBoss && score >= 320 * wave * (1 + wave * 0.15)) {
           wave += 1;
-          announce(`Wave ${wave}`);
+          announce(t('waveAnnounce', { wave }));
         }
 
         refreshHud();
@@ -2003,30 +2726,38 @@
       }
 
       function render() {
-        ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
+        const remoteView = online.role === 'guest' && online.connected;
+        const sceneW = remoteView ? online.sceneWidth || W : W;
+        const sceneH = remoteView ? online.sceneHeight || H : H;
+        ctx.setTransform(DPR * W / sceneW, 0, 0, DPR * H / sceneH, 0, 0);
 
-        const bg = ctx.createRadialGradient(W * 0.5, H * 0.35, 0, W * 0.5, H * 0.35, Math.max(W, H) * 0.85);
+        const bg = ctx.createRadialGradient(sceneW * 0.5, sceneH * 0.35, 0, sceneW * 0.5, sceneH * 0.35, Math.max(sceneW, sceneH) * 0.85);
         bg.addColorStop(0, '#0f2238');
         bg.addColorStop(0.55, '#061120');
         bg.addColorStop(1, '#02060f');
         ctx.fillStyle = bg;
-        ctx.fillRect(0, 0, W, H);
+        ctx.fillRect(0, 0, sceneW, sceneH);
 
         // Soft background nebulae
         for (const n of nebulae) {
-          const ng = ctx.createRadialGradient(n.x, n.y, 0, n.x, n.y, n.r);
+          const x = remoteView ? n.x * sceneW / W : n.x;
+          const y = remoteView ? n.y * sceneH / H : n.y;
+          const radius = remoteView ? n.r * Math.max(sceneW / W, sceneH / H) : n.r;
+          const ng = ctx.createRadialGradient(x, y, 0, x, y, radius);
           ng.addColorStop(0, n.color);
           ng.addColorStop(1, 'transparent');
           ctx.fillStyle = ng;
-          ctx.fillRect(0, 0, W, H);
+          ctx.fillRect(0, 0, sceneW, sceneH);
         }
 
         // Parallax stars
         for (const s of stars) {
+          const x = remoteView ? s.x * sceneW / W : s.x;
+          const y = remoteView ? s.y * sceneH / H : s.y;
           ctx.globalAlpha = s.a;
           ctx.fillStyle = s.tint;
           ctx.beginPath();
-          ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
+          ctx.arc(x, y, s.r, 0, Math.PI * 2);
           ctx.fill();
         }
         ctx.globalAlpha = 1;
@@ -2185,6 +2916,13 @@
             );
           }
         }
+        if (remotePlayer) {
+          drawShip(remotePlayer.x, remotePlayer.y, remotePlayer.angle, remotePlayer.r, colors.magenta);
+          ctx.fillStyle = '#f5d0fe';
+          ctx.font = '700 10px Inter, sans-serif';
+          ctx.textAlign = 'center';
+          ctx.fillText(online.guestName || 'P2', remotePlayer.x, remotePlayer.y - remotePlayer.r - 10);
+        }
 
         // Floating combat text
         for (const ft of floatTexts) {
@@ -2229,14 +2967,16 @@
           e.preventDefault();
         }
         if (k === 'escape' || k === 'p') {
-          if (state === 'playing' || state === 'paused') togglePause();
+          if (state === 'playing' || state === 'paused') requestPauseToggle();
           return;
         }
         if (k === 'shift') {
-          triggerDash();
+          if (online.role === 'guest' && online.connected) online.pendingDash = true;
+          else triggerDash();
         }
         if (k === 'e') {
-          triggerEmp();
+          if (online.role === 'guest' && online.connected) online.pendingEmp = true;
+          else triggerEmp();
           return;
         }
         keys.add(k);
@@ -2248,8 +2988,10 @@
 
       canvas.addEventListener('pointermove', (e) => {
         if (mode !== 'pc') return;
-        pointer.x = e.clientX;
-        pointer.y = e.clientY;
+        const sceneW = online.role === 'guest' && online.connected ? online.sceneWidth : W;
+        const sceneH = online.role === 'guest' && online.connected ? online.sceneHeight : H;
+        pointer.x = e.clientX * sceneW / W;
+        pointer.y = e.clientY * sceneH / H;
         pointer.seen = true;
       });
 
@@ -2258,11 +3000,14 @@
         if (enemies.some((enemy) => enemy.type === 'boss')) {
           BossTrack.resume();
         }
-        pointer.x = e.clientX;
-        pointer.y = e.clientY;
+        const sceneW = online.role === 'guest' && online.connected ? online.sceneWidth : W;
+        const sceneH = online.role === 'guest' && online.connected ? online.sceneHeight : H;
+        pointer.x = e.clientX * sceneW / W;
+        pointer.y = e.clientY * sceneH / H;
         pointer.seen = true;
         if (e.button === 2) {
-          triggerDash();
+          if (online.role === 'guest' && online.connected) online.pendingDash = true;
+          else triggerDash();
         } else if (e.button === 0) {
           pointer.down = true;
         }
@@ -2348,11 +3093,56 @@
       // Menu & HUD Buttons
       $('pcModeBtn').addEventListener('click', () => start('pc'));
       $('phoneModeBtn').addEventListener('click', () => start('phone'));
-      $('resumeBtn').addEventListener('click', togglePause);
+      $('hostOnlineBtn').addEventListener('click', createOffer);
+      $('joinOnlineBtn').addEventListener('click', () => {
+        try {
+          createOnlinePeer('guest');
+          online.signalStep = 'join-offer';
+          online.pendingDash = false;
+          online.pendingEmp = false;
+          ui.signalText.value = '';
+          ui.signalAction.disabled = false;
+          ui.signalAction.textContent = t('joinGame');
+          updateOnlineStatus(t('onlineNeedText'));
+        } catch (error) {
+          console.error('Could not start online join:', error);
+          updateOnlineStatus(t('onlineError', { message: error.message }));
+        }
+      });
+      ui.signalAction.addEventListener('click', handleSignalAction);
+      $('copySignalBtn').addEventListener('click', async () => {
+        try {
+          await navigator.clipboard.writeText(ui.signalText.value);
+          updateOnlineStatus(t('onlineCopied'));
+        } catch (error) {
+          console.warn('Clipboard access was unavailable:', error);
+          updateOnlineStatus(t('onlineCopyFailed'));
+          ui.signalText.focus();
+          ui.signalText.select();
+        }
+      });
+      ui.language.addEventListener('change', () => applyLanguage(ui.language.value));
+      ui.playerName.addEventListener('change', () => {
+        const name = pilotName();
+        ui.playerName.value = name;
+        try {
+          localStorage.setItem(NAME_KEY, name);
+        } catch (error) {
+          console.warn('Could not save pilot name:', error);
+        }
+      });
+      $('resumeBtn').addEventListener('click', requestPauseToggle);
       $('menuFromPauseBtn').addEventListener('click', returnToMenu);
-      $('restartBtn').addEventListener('click', () => start(mode));
+      $('restartBtn').addEventListener('click', () => {
+        if (online.role === 'guest' && online.connected && online.channel && online.channel.readyState === 'open') {
+          sendOnlineMessage({ type: 'restart' });
+          updateOnlineStatus(t('onlineWaiting'));
+        } else {
+          start(mode);
+        }
+      });
       $('menuFromOverBtn').addEventListener('click', returnToMenu);
-      ui.pauseBtn.addEventListener('click', togglePause);
+      ui.pauseBtn.addEventListener('click', requestPauseToggle);
       ui.muteBtn.addEventListener('click', () => {
         Sound.toggleMute();
         BossTrack.setMuted(Sound.isMuted());
@@ -2368,11 +3158,21 @@
 
       document.addEventListener('visibilitychange', () => {
         if (document.hidden && state === 'playing') {
-          togglePause();
+          requestPauseToggle();
         }
       });
 
       // Initialize
+      let savedLanguage = 'en';
+      let savedPilotName = 'Pilot';
+      try {
+        savedLanguage = localStorage.getItem(LANGUAGE_KEY) || 'en';
+        savedPilotName = localStorage.getItem(NAME_KEY) || 'Pilot';
+      } catch (error) {
+        console.warn('Could not read saved game preferences:', error);
+      }
+      ui.playerName.value = String(savedPilotName).slice(0, 18);
+      applyLanguage(savedLanguage);
       Music.start('menu');
       resize();
       last = performance.now();
