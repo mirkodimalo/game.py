@@ -205,6 +205,46 @@
       opacity: 1;
     }
 
+    #bossDialogue {
+      position: absolute;
+      left: 50%;
+      top: calc(140px + env(safe-area-inset-top));
+      transform: translateX(-50%) translateY(8px);
+      width: min(660px, calc(100vw - 32px));
+      padding: 12px 18px;
+      border: 1px solid rgba(239, 68, 68, 0.62);
+      border-radius: 14px;
+      background: rgba(8, 4, 12, 0.9);
+      box-shadow: 0 0 32px rgba(239, 68, 68, 0.25);
+      text-align: center;
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+      transition: opacity 0.25s ease, transform 0.25s ease, visibility 0.25s;
+    }
+
+    #bossDialogue.show {
+      opacity: 1;
+      visibility: visible;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    #bossDialogue strong {
+      display: block;
+      color: #ff7185;
+      font-size: 10px;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+    }
+
+    #bossDialogue p {
+      margin: 6px 0 0;
+      color: #fff1f2;
+      font-size: clamp(13px, 2vw, 18px);
+      font-style: italic;
+      line-height: 1.4;
+    }
+
     .boss-header {
       display: flex;
       justify-content: space-between;
@@ -314,6 +354,94 @@
       gap: 12px;
       margin: 22px auto 0;
       max-width: 480px;
+    }
+
+    .boost-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+      margin: 22px auto;
+      max-width: 520px;
+    }
+
+    .boost-card {
+      min-height: 88px;
+      border: 1px solid #8ef0ff38;
+      border-radius: 14px;
+      padding: 12px;
+      background: linear-gradient(150deg, #123145, #07131f);
+      color: #effaff;
+      text-align: left;
+      cursor: pointer;
+    }
+
+    .boost-card:hover,
+    .boost-card.selected {
+      border-color: var(--cyan);
+      box-shadow: inset 0 0 20px #43c9ff1c, 0 0 16px #43c9ff20;
+    }
+
+    .boost-card b,
+    .boost-card small {
+      display: block;
+    }
+
+    .boost-card b {
+      color: var(--cyan);
+      margin-bottom: 6px;
+    }
+
+    .boost-card small {
+      color: #b8d0dc;
+      line-height: 1.35;
+    }
+
+    #sandboxModeBtn {
+      grid-column: 1 / -1;
+    }
+
+    .sandbox-controls {
+      position: fixed;
+      left: max(12px, env(safe-area-inset-left));
+      bottom: max(12px, env(safe-area-inset-bottom));
+      z-index: 4;
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      max-width: calc(100vw - 24px);
+      padding: 10px;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      background: rgba(5, 11, 22, 0.92);
+      box-shadow: 0 8px 25px #0006;
+      pointer-events: auto;
+    }
+
+    .sandbox-controls.hidden {
+      display: none;
+    }
+
+    .sandbox-controls label {
+      color: #b8d0dc;
+      font-size: 11px;
+      font-weight: 700;
+    }
+
+    .sandbox-controls input,
+    .sandbox-controls select,
+    .sandbox-controls button {
+      min-height: 36px;
+      border: 1px solid #8ef0ff50;
+      border-radius: 8px;
+      padding: 7px 9px;
+      background: #07131f;
+      color: #effaff;
+      font: inherit;
+    }
+
+    .sandbox-controls button {
+      cursor: pointer;
     }
 
     .menu-options,
@@ -445,6 +573,128 @@
       color: var(--green);
     }
 
+    .battle-pass-panel {
+      max-width: 480px;
+      margin: 16px auto 0;
+      padding: 14px;
+      border: 1px solid rgba(142, 240, 255, 0.28);
+      border-radius: 14px;
+      background: linear-gradient(135deg, rgba(14, 36, 57, 0.92), rgba(38, 21, 64, 0.76));
+      text-align: left;
+    }
+
+    .battle-pass-heading,
+    .battle-pass-summary,
+    .battle-pass-progress-label {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .battle-pass-heading h2 {
+      margin: 0;
+      color: var(--cyan);
+      font-size: 15px;
+      letter-spacing: .06em;
+    }
+
+    #battlePassLevel {
+      color: var(--gold);
+      font-size: 11px;
+      font-weight: 800;
+    }
+
+    .battle-pass-copy,
+    .battle-pass-summary {
+      color: #bfeaff;
+      font-size: 11px;
+    }
+
+    .battle-pass-copy {
+      margin: 7px 0 10px;
+    }
+
+    .battle-pass-summary {
+      margin-bottom: 6px;
+    }
+
+    .battle-pass-progress-track {
+      height: 8px;
+      overflow: hidden;
+      border-radius: 99px;
+      background: rgba(3, 10, 20, 0.8);
+    }
+
+    #battlePassProgressBar {
+      width: 0;
+      height: 100%;
+      border-radius: inherit;
+      background: linear-gradient(90deg, #38bdf8, #a78bfa, #ffd166);
+      transition: width .25s ease;
+    }
+
+    .battle-pass-progress-label {
+      margin: 5px 0 10px;
+      color: #91a8ba;
+      font-size: 10px;
+    }
+
+    #battlePassEquippedTitle {
+      color: #f0abfc;
+      font-weight: 800;
+    }
+
+    #battlePassGrid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 7px;
+    }
+
+    .battle-pass-tier {
+      display: grid;
+      gap: 5px;
+      min-height: 83px;
+      padding: 8px;
+      border: 1px solid rgba(142, 240, 255, 0.18);
+      border-radius: 10px;
+      background: rgba(3, 10, 20, 0.56);
+    }
+
+    .battle-pass-tier.unlocked {
+      border-color: rgba(126, 242, 154, 0.48);
+    }
+
+    .battle-pass-tier.claimed {
+      background: rgba(34, 100, 62, 0.2);
+    }
+
+    .battle-pass-tier span {
+      color: #91a8ba;
+      font-size: 9px;
+    }
+
+    .battle-pass-tier strong {
+      color: #f0abfc;
+      font-size: 11px;
+    }
+
+    .battle-pass-tier button {
+      justify-self: start;
+      padding: 4px 8px;
+      border: 1px solid rgba(142, 240, 255, 0.36);
+      border-radius: 7px;
+      background: rgba(14, 116, 144, 0.22);
+      color: #dffaff;
+      font-size: 9px;
+      font-weight: 800;
+    }
+
+    .battle-pass-tier button:disabled {
+      cursor: default;
+      opacity: .58;
+    }
+
     #arsenalGrid {
       display: grid;
       grid-template-columns: repeat(4, 1fr);
@@ -532,6 +782,7 @@
 
     @media (max-width: 620px) {
       #arsenalGrid { grid-template-columns: repeat(2, 1fr); }
+      .boost-grid { grid-template-columns: 1fr; }
     }
 
     .leaderboard-panel h2 {
@@ -836,6 +1087,11 @@
         font-size: 10px;
       }
 
+      #bossDialogue {
+        top: calc(136px + env(safe-area-inset-top));
+        padding: 9px 12px;
+      }
+
       .help {
         grid-template-columns: 1fr;
       }
@@ -854,6 +1110,22 @@
       <div class="brand-group">
         <div class="brand">✦ Galaxy Siege</div>
         <div class="best-badge"><span data-i18n="best">BEST</span>: <span id="bestValue">0</span></div>
+      </div>
+
+      <div id="sandboxControls" class="sandbox-controls hidden">
+        <label for="sandboxWaveInput" data-i18n="sandboxWaveLabel">Wave</label>
+        <input id="sandboxWaveInput" type="number" min="1" max="25" value="1" />
+        <button id="sandboxSetWaveBtn" type="button" data-i18n="sandboxSetWave">Set wave</button>
+        <label for="sandboxEnemySelect" data-i18n="sandboxEnemyLabel">Enemy</label>
+        <select id="sandboxEnemySelect">
+          <option value="scout" data-i18n="sandboxScout">Scout</option>
+          <option value="zig" data-i18n="sandboxZig">Zigzag</option>
+          <option value="sniper" data-i18n="sandboxSniper">Sniper</option>
+          <option value="brute" data-i18n="sandboxBrute">Brute</option>
+        </select>
+        <button id="sandboxSpawnEnemyBtn" type="button" data-i18n="sandboxSpawnEnemy">Spawn enemy</button>
+        <button id="sandboxSpawnBossBtn" type="button" data-i18n="sandboxSpawnBoss">Spawn boss</button>
+        <button id="sandboxHealBtn" type="button" data-i18n="sandboxHeal">Restore ship</button>
       </div>
 
       <div class="stats">
@@ -889,6 +1161,11 @@
       <div class="boss-track">
         <div id="bossFill"></div>
       </div>
+    </div>
+
+    <div id="bossDialogue" aria-live="polite" role="status">
+      <strong id="bossDialogueName"></strong>
+      <p id="bossDialogueText"></p>
     </div>
 
     <div id="statusBar" aria-live="polite"></div>
@@ -934,6 +1211,11 @@
           <strong data-i18n="phoneMode">◉ Phone Mode</strong>
           <span data-i18n="phoneHelp" data-i18n-html>Left thumbstick to move and aim<br>Hold FIRE to shoot · Tap DASH to evade</span>
         </button>
+
+        <button class="mode-card" id="sandboxModeBtn">
+          <strong data-i18n="sandboxMode">Sandbox Mode</strong>
+          <span data-i18n="sandboxHelp">Practice freely: choose a wave, spawn enemies or bosses, and restore your ship. Progress and scores are not saved.</span>
+        </button>
       </div>
 
       <div class="help">
@@ -959,23 +1241,56 @@
       </div>
 
       <div class="arsenal-panel">
-        <h2>Galaxy Arsenal · 20 upgrades</h2>
+        <h2 id="arsenalTitle">Galaxy Arsenal · 20 upgrades</h2>
         <div id="arsenalGrid"></div>
       </div>
 
       <div class="classes-panel">
-        <h2>Interceptor Classes</h2>
+        <h2 id="classesTitle">Interceptor Classes</h2>
         <div id="classGrid"></div>
       </div>
 
       <div class="challenges-panel">
-        <h2>Challenge Grid · 20 missions</h2>
+        <h2 id="challengesTitle">Challenge Grid · 20 missions</h2>
         <div id="challengeGrid"></div>
+      </div>
+
+      <div class="battle-pass-panel">
+        <div class="battle-pass-heading">
+          <h2 id="battlePassTitle">Battle Pass</h2>
+          <span id="battlePassLevel"></span>
+        </div>
+        <p id="battlePassDescription" class="battle-pass-copy">Earn XP in regular games and unlock free pilot titles.</p>
+        <div class="battle-pass-summary">
+          <span id="battlePassCurrentLabel">Equipped title</span>
+          <strong id="battlePassEquippedTitle"></strong>
+        </div>
+        <div id="battlePassProgress" class="battle-pass-progress-track" role="progressbar" aria-valuemin="0" aria-valuemax="100">
+          <div id="battlePassProgressBar"></div>
+        </div>
+        <div class="battle-pass-progress-label">
+          <span id="battlePassProgressLabel">Progress</span>
+          <span id="battlePassXp"></span>
+        </div>
+        <div id="battlePassGrid"></div>
       </div>
 
       <div class="leaderboard-panel">
         <h2 data-i18n="leaderboard">Leaderboard · this device</h2>
         <ol id="leaderboardList"></ol>
+      </div>
+    </section>
+  </div>
+
+  <div id="boostOverlay" class="overlay hidden">
+    <section class="dialog">
+      <div class="eyebrow" data-i18n="boostEyebrow">Run modifier</div>
+      <h1 data-i18n="boostTitle">Choose Your Permanent Boost</h1>
+      <p data-i18n="boostPrompt">Choose exactly one boost. It stays active for the whole run.</p>
+      <div id="boostGrid" class="boost-grid"></div>
+      <div class="action-row">
+        <button class="action" id="boostConfirmBtn" type="button" data-i18n="boostConfirm" disabled>Start with boost</button>
+        <button class="action secondary" id="boostCancelBtn" type="button" data-i18n="boostCancel">Back</button>
       </div>
     </section>
   </div>
@@ -1033,10 +1348,14 @@
         bossName: $('bossName'),
         bossHpText: $('bossHpText'),
         bossFill: $('bossFill'),
+        bossDialogue: $('bossDialogue'),
+        bossDialogueName: $('bossDialogueName'),
+        bossDialogueText: $('bossDialogueText'),
         menu: $('menuOverlay'),
         pause: $('pauseOverlay'),
         over: $('gameOverOverlay'),
         phone: $('phoneControls'),
+        sandboxControls: $('sandboxControls'),
         joy: $('joyBase'),
         knob: $('joyKnob'),
         fire: $('fireButton'),
@@ -1052,7 +1371,20 @@
         onlineStatus: $('onlineStatus'),
         arsenalGrid: $('arsenalGrid'),
         challengeGrid: $('challengeGrid'),
-        classGrid: $('classGrid')
+        battlePassGrid: $('battlePassGrid'),
+        battlePassLevel: $('battlePassLevel'),
+        battlePassDescription: $('battlePassDescription'),
+        battlePassCurrentLabel: $('battlePassCurrentLabel'),
+        battlePassEquippedTitle: $('battlePassEquippedTitle'),
+        battlePassProgress: $('battlePassProgress'),
+        battlePassProgressBar: $('battlePassProgressBar'),
+        battlePassProgressLabel: $('battlePassProgressLabel'),
+        battlePassXp: $('battlePassXp'),
+        classGrid: $('classGrid'),
+        boostOverlay: $('boostOverlay'),
+        boostGrid: $('boostGrid'),
+        boostConfirm: $('boostConfirmBtn'),
+        boostCancel: $('boostCancelBtn')
       };
 
       // --- Boss soundtrack ---
@@ -1369,6 +1701,7 @@
       const STORAGE_KEY = 'galaxy_siege_best_v2';
       const LEADERBOARD_KEY = 'galaxy_siege_leaderboard_v1';
       const CHALLENGE_KEY = 'galaxy_siege_challenges_v1';
+      const BATTLE_PASS_KEY = 'galaxy_siege_battle_pass_v1';
       const CLASS_KEY = 'galaxy_siege_class_v1';
       const NAME_KEY = 'galaxy_siege_pilot_name_v1';
       const LANGUAGE_KEY = 'galaxy_siege_language_v1';
@@ -1377,6 +1710,13 @@
           tagline: 'Defend the Sector', gameTitle: 'Galaxy Siege', intro: 'Pilot an elite interceptor through a collapsing star sector. Chain kills, upgrade your arsenal, break enemy formations, and outfly the Dreadnought core.',
           language: 'Language', pilotName: 'Pilot name', pcMode: '⌨ PC Mode', pcHelp: 'WASD / Arrows to fly · Shift / Right-Click to Dash · E for EMP<br>Mouse to aim · Left-Click or Space to fire',
           phoneMode: '◉ Phone Mode', phoneHelp: 'Left thumbstick to move and aim<br>Hold FIRE to shoot · Tap DASH to evade',
+          sandboxMode: 'Sandbox Mode', sandboxHelp: 'Practice freely: choose a wave, spawn enemies or bosses, and restore your ship. Progress and scores are not saved.',
+          sandboxWaveLabel: 'Wave', sandboxSetWave: 'Set wave', sandboxEnemyLabel: 'Enemy', sandboxScout: 'Scout', sandboxZig: 'Zigzag', sandboxSniper: 'Sniper', sandboxBrute: 'Brute',
+          sandboxSpawnEnemy: 'Spawn enemy', sandboxSpawnBoss: 'Spawn boss', sandboxHeal: 'Restore ship', sandboxRestored: 'Ship restored.', sandboxActive: 'Sandbox ready — progress and scores are not saved.', sandboxBossExists: 'A boss is already active.',
+          finalBossWarning: '⚠ THE CRIMSON SINGULARITY HAS EMERGED · FINAL WAVE', finalBossDefeated: 'The Singularity collapsed! Wave 25 complete.',
+          bossGravity: '⚠ SINGULARITY PULL · DASH TO RESIST', bossRiftBurst: '⚠ RIFT BURST INCOMING',
+          bossLaserCharge: '⚠ CRIMSON LASER LOCKING ON · MOVE TO DODGE', bossLaserFire: '⚠ CRIMSON LASER FIRED',
+          bossAbilityWarning: '⚠ {name} IS CHARGING A UNIQUE ATTACK',
           helpShields: '<b>Shields & Dash:</b> Shields absorb hits and auto-recharge. Dash grants brief invulnerability.',
           helpPickups: '<b>Pickups:</b> <span style="color:#7ef29a">+</span> Heal · <span style="color:#ffd166">✦</span> Weapon · <span style="color:#8ef0ff">⚡</span> Overdrive · <span style="color:#e879f9">✹</span> EMP',
           onlineTitle: 'Online co-op · 2 players', onlineHelp: 'Host: create and send an invite. Guest: choose Join game, paste the invite, create an answer and send it back. Host pastes the answer and applies it. Both need internet. Guest controls: WASD/arrows, mouse or Space to fire, Shift to dash, E for EMP.',
@@ -1391,9 +1731,10 @@
           onlineAnswerReady: 'Answer created. Send it back to the host.', onlineNeedText: 'Paste the connection text first.',
           onlineCopied: 'Connection text copied.', onlineCopyFailed: 'Could not copy automatically; select and copy the text.',
           onlineDisconnected: 'Connection lost.', onlineError: 'Online connection error: {message}',
-          bossWarning: '⚠ WARNING: {name} APPROACHING', bossDestroyed: 'Wave {wave} · Dreadnought Destroyed!',
+          bossWarning: '⚠ WARNING: {name} APPROACHING', bossDestroyed: 'Wave {wave} · {name} defeated!',
+          boostEyebrow: 'Run modifier', boostTitle: 'Choose Your Permanent Boost', boostPrompt: 'Choose exactly one boost. It stays active for the whole run.', boostConfirm: 'Start with boost', boostCancel: 'Back', boostSelected: 'Permanent boost: {name}',
           waveAnnounce: 'Wave {wave}', empRecharging: 'EMP recharging · {seconds}s', empDeployed: 'EMP SHOCKWAVE DEPLOYED',
-          shieldDepleted: '⚠ SHIELD DEPLETED!', hullDamaged: 'Hull damaged · 1 life lost',
+          shieldDepleted: '⚠ SHIELD DEPLETED!', hullDamaged: 'Hull damaged · 1 life lost', bossLaserHullHit: '⚠ HULL HIT · 80% DAMAGE',
           hullRestored: 'Hull & shield restored', weaponUpgraded: 'Weapon upgraded: {name}', maxWeaponBonus: 'Max weapon bonus!',
           overdrive: 'Overdrive: Rapid fire & speed!', newBest: '★ NEW SECTOR HIGH SCORE! ★',
           empButton: 'EMP', dashReady: 'READY', waveName: 'Wave {wave}', applyAnswer: 'Apply answer',
@@ -1405,6 +1746,13 @@
           tagline: 'Difendi il settore', gameTitle: 'Galaxy Siege', intro: 'Pilota un intercettore d’élite in un settore stellare in collasso. Combina eliminazioni, potenzia l’arsenale e sconfiggi il nucleo Dreadnought.',
           language: 'Lingua', pilotName: 'Nome pilota', pcMode: '⌨ Modalità PC', pcHelp: 'WASD / Frecce per volare · Maiusc / clic destro per scattare · E per EMP<br>Mouse per mirare · clic sinistro o Spazio per sparare',
           phoneMode: '◉ Modalità telefono', phoneHelp: 'Joystick sinistro per muoverti e mirare<br>Tieni FUOCO per sparare · tocca SCATTO per schivare',
+          sandboxMode: 'Modalità sandbox', sandboxHelp: 'Allenati liberamente: scegli un’ondata, genera nemici o boss e ripara la nave. Progressi e punteggi non vengono salvati.',
+          sandboxWaveLabel: 'Ondata', sandboxSetWave: 'Imposta ondata', sandboxEnemyLabel: 'Nemico', sandboxScout: 'Ricognitore', sandboxZig: 'Zigzag', sandboxSniper: 'Cecchino', sandboxBrute: 'Bruto',
+          sandboxSpawnEnemy: 'Genera nemico', sandboxSpawnBoss: 'Genera boss', sandboxHeal: 'Ripara nave', sandboxRestored: 'Nave riparata.', sandboxActive: 'Sandbox pronta: progressi e punteggi non vengono salvati.', sandboxBossExists: 'C’è già un boss in campo.',
+          finalBossWarning: '⚠ È APPARSA LA SINGOLARITÀ CREMISI · ONDATA FINALE', finalBossDefeated: 'La Singolarità è collassata! Ondata 25 completata.',
+          bossGravity: '⚠ ATTRAZIONE DELLA SINGOLARITÀ · SCATTA PER RESISTERE', bossRiftBurst: '⚠ IN ARRIVO UN’ESPLOSIONE DIMENSIONALE',
+          bossLaserCharge: '⚠ LASER CREMISI IN CARICA · MUOVITI PER SCHIVARE', bossLaserFire: '⚠ LASER CREMISI SPARATO',
+          bossAbilityWarning: '⚠ {name} STA CARICANDO UN ATTACCO UNICO',
           helpShields: '<b>Scudi e scatto:</b> gli scudi assorbono i colpi e si ricaricano. Lo scatto concede una breve invulnerabilità.',
           helpPickups: '<b>Bonus:</b> <span style="color:#7ef29a">+</span> Cura · <span style="color:#ffd166">✦</span> Arma · <span style="color:#8ef0ff">⚡</span> Overdrive · <span style="color:#e879f9">✹</span> EMP',
           onlineTitle: 'Co-op online · 2 giocatori', onlineHelp: 'Host: crea un invito e invialo. L’altro giocatore sceglie Unisciti, incolla l’invito, crea una risposta e te la invia; tu incolli la risposta e la applichi. Serve Internet a entrambi. Il secondo giocatore usa WASD/frecce, mouse o Spazio per sparare, Maiusc per scattare ed E per EMP.',
@@ -1419,9 +1767,10 @@
           onlineAnswerReady: 'Risposta creata. Inviala a chi ospita la partita.', onlineNeedText: 'Incolla prima il testo di connessione.',
           onlineCopied: 'Testo di connessione copiato.', onlineCopyFailed: 'Copia automatica non riuscita: seleziona e copia il testo.',
           onlineDisconnected: 'Connessione interrotta.', onlineError: 'Errore di connessione: {message}',
-          bossWarning: '⚠ ATTENZIONE: {name} IN ARRIVO', bossDestroyed: 'Ondata {wave} · Dreadnought distrutto!',
+          bossWarning: '⚠ ATTENZIONE: {name} IN ARRIVO', bossDestroyed: 'Ondata {wave} · {name} sconfitto!',
+          boostEyebrow: 'Bonus partita', boostTitle: 'Scegli il potenziamento permanente', boostPrompt: 'Scegli un solo potenziamento: resterà attivo per tutta la partita.', boostConfirm: 'Inizia con il potenziamento', boostCancel: 'Indietro', boostSelected: 'Potenziamento permanente: {name}',
           waveAnnounce: 'Ondata {wave}', empRecharging: 'EMP in ricarica · {seconds}s', empDeployed: 'ONDA D’URTO EMP ATTIVATA',
-          shieldDepleted: '⚠ SCUDO ESAURITO!', hullDamaged: 'Scafo danneggiato · 1 vita persa',
+          shieldDepleted: '⚠ SCUDO ESAURITO!', hullDamaged: 'Scafo danneggiato · 1 vita persa', bossLaserHullHit: '⚠ SCAFO COLPITO · 80% DI DANNI',
           hullRestored: 'Scafo e scudo ripristinati', weaponUpgraded: 'Arma potenziata: {name}', maxWeaponBonus: 'Bonus arma al massimo!',
           overdrive: 'Overdrive: fuoco rapido e velocità!', newBest: '★ NUOVO RECORD DEL SETTORE! ★',
           empButton: 'EMP', dashReady: 'PRONTO', waveName: 'Ondata {wave}', applyAnswer: 'Applica risposta',
@@ -1433,6 +1782,13 @@
           tagline: 'Defiende el sector', gameTitle: 'Galaxy Siege', intro: 'Pilota un interceptor de élite por un sector estelar en colapso. Encadena bajas, mejora tu arsenal y derrota al núcleo Dreadnought.',
           language: 'Idioma', pilotName: 'Nombre del piloto', pcMode: '⌨ Modo PC', pcHelp: 'WASD / Flechas para volar · Mayús / clic derecho para impulsarte · E para EMP<br>Ratón para apuntar · clic izquierdo o Espacio para disparar',
           phoneMode: '◉ Modo móvil', phoneHelp: 'Joystick izquierdo para moverte y apuntar<br>Mantén FUEGO para disparar · toca IMPULSO para esquivar',
+          sandboxMode: 'Modo sandbox', sandboxHelp: 'Entrena libremente: elige una oleada, genera enemigos o jefes y repara tu nave. El progreso y las puntuaciones no se guardan.',
+          sandboxWaveLabel: 'Oleada', sandboxSetWave: 'Fijar oleada', sandboxEnemyLabel: 'Enemigo', sandboxScout: 'Explorador', sandboxZig: 'Serpenteante', sandboxSniper: 'Francotirador', sandboxBrute: 'Bruto',
+          sandboxSpawnEnemy: 'Generar enemigo', sandboxSpawnBoss: 'Generar jefe', sandboxHeal: 'Reparar nave', sandboxRestored: 'Nave reparada.', sandboxActive: 'Sandbox lista: el progreso y las puntuaciones no se guardan.', sandboxBossExists: 'Ya hay un jefe activo.',
+          finalBossWarning: '⚠ HA APARECIDO LA SINGULARIDAD CARMESÍ · OLEADA FINAL', finalBossDefeated: '¡La Singularidad colapsó! Oleada 25 completada.',
+          bossGravity: '⚠ ATRACCIÓN DE LA SINGULARIDAD · USA EL IMPULSO PARA RESISTIR', bossRiftBurst: '⚠ SE ACERCA UNA EXPLOSIÓN DIMENSIONAL',
+          bossLaserCharge: '⚠ LÁSER CARMESÍ FIJANDO EL BLANCO · MUÉVETE PARA ESQUIVAR', bossLaserFire: '⚠ LÁSER CARMESÍ DISPARADO',
+          bossAbilityWarning: '⚠ {name} ESTÁ CARGANDO UN ATAQUE ÚNICO',
           helpShields: '<b>Escudos e impulso:</b> los escudos absorben impactos y se recargan. El impulso concede invulnerabilidad breve.',
           helpPickups: '<b>Mejoras:</b> <span style="color:#7ef29a">+</span> Curación · <span style="color:#ffd166">✦</span> Arma · <span style="color:#8ef0ff">⚡</span> Sobrecarga · <span style="color:#e879f9">✹</span> EMP',
           onlineTitle: 'Cooperativo online · 2 jugadores', onlineHelp: 'Anfitrión: crea y envía una invitación. El otro jugador elige Unirse, pega la invitación, crea una respuesta y la envía; el anfitrión pega la respuesta y la aplica. Ambos necesitáis Internet. El segundo jugador usa WASD/flechas, ratón o Espacio para disparar, Mayús para impulsarse y E para EMP.',
@@ -1447,9 +1803,10 @@
           onlineAnswerReady: 'Respuesta creada. Envíala al anfitrión.', onlineNeedText: 'Pega primero el texto de conexión.',
           onlineCopied: 'Texto de conexión copiado.', onlineCopyFailed: 'No se pudo copiar; selecciona y copia el texto.',
           onlineDisconnected: 'Conexión perdida.', onlineError: 'Error de conexión: {message}',
-          bossWarning: '⚠ AVISO: {name} SE ACERCA', bossDestroyed: 'Oleada {wave} · ¡Dreadnought destruido!',
+          bossWarning: '⚠ AVISO: {name} SE ACERCA', bossDestroyed: 'Oleada {wave} · ¡{name} derrotado!',
+          boostEyebrow: 'Bonus de partida', boostTitle: 'Elige tu mejora permanente', boostPrompt: 'Elige una sola mejora. Estará activa durante toda la partida.', boostConfirm: 'Empezar con la mejora', boostCancel: 'Volver', boostSelected: 'Mejora permanente: {name}',
           waveAnnounce: 'Oleada {wave}', empRecharging: 'EMP recargando · {seconds}s', empDeployed: 'ONDA EMP ACTIVADA',
-          shieldDepleted: '⚠ ¡ESCUDO AGOTADO!', hullDamaged: 'Casco dañado · 1 vida perdida',
+          shieldDepleted: '⚠ ¡ESCUDO AGOTADO!', hullDamaged: 'Casco dañado · 1 vida perdida', bossLaserHullHit: '⚠ CASCO DAÑADO · 80% DE DAÑO',
           hullRestored: 'Casco y escudo restaurados', weaponUpgraded: 'Arma mejorada: {name}', maxWeaponBonus: '¡Arma al máximo!',
           overdrive: 'Sobrecarga: ¡fuego rápido y velocidad!', newBest: '★ ¡NUEVO RÉCORD DEL SECTOR! ★',
           empButton: 'EMP', dashReady: 'LISTO', waveName: 'Oleada {wave}', applyAnswer: 'Aplicar respuesta',
@@ -1461,6 +1818,13 @@
           tagline: 'Défendez le secteur', gameTitle: 'Galaxy Siege', intro: 'Pilotez un intercepteur d’élite dans un secteur stellaire en effondrement. Enchaînez les éliminations, améliorez votre arsenal et détruisez le cœur Dreadnought.',
           language: 'Langue', pilotName: 'Nom du pilote', pcMode: '⌨ Mode PC', pcHelp: 'WASD / Flèches pour voler · Maj / clic droit pour foncer · E pour EMP<br>Souris pour viser · clic gauche ou Espace pour tirer',
           phoneMode: '◉ Mode téléphone', phoneHelp: 'Joystick gauche pour bouger et viser<br>Maintenez TIR pour tirer · touchez FONCER pour esquiver',
+          sandboxMode: 'Mode bac à sable', sandboxHelp: 'Entraînez-vous librement : choisissez une vague, faites apparaître des ennemis ou des boss et réparez votre vaisseau. Progression et scores ne sont pas enregistrés.',
+          sandboxWaveLabel: 'Vague', sandboxSetWave: 'Choisir la vague', sandboxEnemyLabel: 'Ennemi', sandboxScout: 'Éclaireur', sandboxZig: 'Zigzag', sandboxSniper: 'Franc-tireur', sandboxBrute: 'Brute',
+          sandboxSpawnEnemy: 'Créer un ennemi', sandboxSpawnBoss: 'Créer un boss', sandboxHeal: 'Réparer le vaisseau', sandboxRestored: 'Vaisseau réparé.', sandboxActive: 'Mode bac à sable prêt : progression et scores non enregistrés.', sandboxBossExists: 'Un boss est déjà présent.',
+          finalBossWarning: '⚠ LA SINGULARITÉ ÉCARLATE EST APPARUE · VAGUE FINALE', finalBossDefeated: 'La Singularité s’est effondrée ! Vague 25 terminée.',
+          bossGravity: '⚠ ATTRACTION DE LA SINGULARITÉ · ESQUIVEZ POUR RÉSISTER', bossRiftBurst: '⚠ EXPLOSION DE FAILLE IMMINENTE',
+          bossLaserCharge: '⚠ LASER ÉCARLATE VERROUILLÉ · BOUGEZ POUR ESQUIVER', bossLaserFire: '⚠ LASER ÉCARLATE TIRÉ',
+          bossAbilityWarning: '⚠ {name} CHARGE UNE ATTAQUE UNIQUE',
           helpShields: '<b>Boucliers et charge:</b> les boucliers absorbent les coups et se rechargent. La charge rend brièvement invulnérable.',
           helpPickups: '<b>Bonus:</b> <span style="color:#7ef29a">+</span> Soin · <span style="color:#ffd166">✦</span> Arme · <span style="color:#8ef0ff">⚡</span> Surcharge · <span style="color:#e879f9">✹</span> EMP',
           onlineTitle: 'Coopération en ligne · 2 joueurs', onlineHelp: 'Hôte : créez et envoyez une invitation. L’autre joueur choisit Rejoindre, colle l’invitation, crée une réponse et vous la renvoie ; l’hôte colle et applique cette réponse. Internet est requis pour les deux. Le second joueur utilise WASD/flèches, souris ou Espace pour tirer, Maj pour foncer et E pour EMP.',
@@ -1475,9 +1839,10 @@
           onlineAnswerReady: 'Réponse créée. Renvoyez-la à l’hôte.', onlineNeedText: 'Collez d’abord le texte de connexion.',
           onlineCopied: 'Texte de connexion copié.', onlineCopyFailed: 'Copie automatique impossible ; sélectionnez et copiez le texte.',
           onlineDisconnected: 'Connexion perdue.', onlineError: 'Erreur de connexion : {message}',
-          bossWarning: '⚠ ALERTE : {name} APPROCHE', bossDestroyed: 'Vague {wave} · Dreadnought détruit !',
+          bossWarning: '⚠ ALERTE : {name} APPROCHE', bossDestroyed: 'Vague {wave} · {name} vaincu !',
+          boostEyebrow: 'Bonus de partie', boostTitle: 'Choisissez votre bonus permanent', boostPrompt: 'Choisissez un seul bonus. Il restera actif pendant toute la partie.', boostConfirm: 'Commencer avec ce bonus', boostCancel: 'Retour', boostSelected: 'Bonus permanent : {name}',
           waveAnnounce: 'Vague {wave}', empRecharging: 'EMP en recharge · {seconds}s', empDeployed: 'ONDE DE CHOC EMP DÉPLOYÉE',
-          shieldDepleted: '⚠ BOUCLIER ÉPUISÉ !', hullDamaged: 'Coque touchée · 1 vie perdue',
+          shieldDepleted: '⚠ BOUCLIER ÉPUISÉ !', hullDamaged: 'Coque touchée · 1 vie perdue', bossLaserHullHit: '⚠ COQUE TOUCHÉE · 80 % DE DÉGÂTS',
           hullRestored: 'Coque et bouclier restaurés', weaponUpgraded: 'Arme améliorée : {name}', maxWeaponBonus: 'Arme au niveau maximum !',
           overdrive: 'Surcharge : tir rapide et vitesse !', newBest: '★ NOUVEAU RECORD DU SECTEUR ! ★',
           empButton: 'EMP', dashReady: 'PRÊT', waveName: 'Vague {wave}', applyAnswer: 'Appliquer la réponse',
@@ -1489,6 +1854,13 @@
           tagline: 'Verteidige den Sektor', gameTitle: 'Galaxy Siege', intro: 'Steuere einen Elite-Abfangjäger durch einen kollabierenden Sternensektor. Kombiniere Abschüsse, verbessere dein Arsenal und besiege den Dreadnought-Kern.',
           language: 'Sprache', pilotName: 'Pilotenname', pcMode: '⌨ PC-Modus', pcHelp: 'WASD / Pfeile zum Fliegen · Umschalt / Rechtsklick zum Ausweichen · E für EMP<br>Maus zum Zielen · Linksklick oder Leertaste zum Schießen',
           phoneMode: '◉ Handy-Modus', phoneHelp: 'Linker Joystick zum Bewegen und Zielen<br>FEUER halten · AUSWEICHEN antippen',
+          sandboxMode: 'Sandbox-Modus', sandboxHelp: 'Trainiere frei: Wähle eine Welle, lasse Gegner oder Bosse erscheinen und repariere dein Schiff. Fortschritt und Punkte werden nicht gespeichert.',
+          sandboxWaveLabel: 'Welle', sandboxSetWave: 'Welle festlegen', sandboxEnemyLabel: 'Gegner', sandboxScout: 'Späher', sandboxZig: 'Zickzack', sandboxSniper: 'Scharfschütze', sandboxBrute: 'Koloss',
+          sandboxSpawnEnemy: 'Gegner erzeugen', sandboxSpawnBoss: 'Boss erzeugen', sandboxHeal: 'Schiff reparieren', sandboxRestored: 'Schiff repariert.', sandboxActive: 'Sandbox bereit – Fortschritt und Punkte werden nicht gespeichert.', sandboxBossExists: 'Ein Boss ist bereits aktiv.',
+          finalBossWarning: '⚠ DIE KARMINROTE SINGULARITÄT IST ERSCHIENEN · LETZTE WELLE', finalBossDefeated: 'Die Singularität ist kollabiert! Welle 25 abgeschlossen.',
+          bossGravity: '⚠ SINGULARITÄTSZUG · MIT SCHUB GEGENSTEUERN', bossRiftBurst: '⚠ RISS-EXPLOSION IM ANFLUG',
+          bossLaserCharge: '⚠ KARMINROTER LASER ERFASST ZIEL · ZUM AUSWEICHEN BEWEGEN', bossLaserFire: '⚠ KARMINROTER LASER ABGEFEUERT',
+          bossAbilityWarning: '⚠ {name} LÄDT EINEN EINZIGARTIGEN ANGRIFF AUF',
           helpShields: '<b>Schilde & Ausweichen:</b> Schilde absorbieren Treffer und laden sich auf. Ausweichen macht kurzzeitig unverwundbar.',
           helpPickups: '<b>Extras:</b> <span style="color:#7ef29a">+</span> Heilung · <span style="color:#ffd166">✦</span> Waffe · <span style="color:#8ef0ff">⚡</span> Übertaktung · <span style="color:#e879f9">✹</span> EMP',
           onlineTitle: 'Online-Koop · 2 Spieler', onlineHelp: 'Host: Einladung erstellen und senden. Gast: Beitreten wählen, Einladung einfügen, Antwort erstellen und zurücksenden. Host fügt die Antwort ein und übernimmt sie. Beide benötigen Internet. Spieler zwei nutzt WASD/Pfeile, Maus oder Leertaste zum Schießen, Umschalt zum Ausweichen und E für EMP.',
@@ -1503,9 +1875,10 @@
           onlineAnswerReady: 'Antwort erstellt. Sende sie an den Host zurück.', onlineNeedText: 'Füge zuerst den Verbindungstext ein.',
           onlineCopied: 'Verbindungstext kopiert.', onlineCopyFailed: 'Automatisches Kopieren fehlgeschlagen; Text markieren und kopieren.',
           onlineDisconnected: 'Verbindung verloren.', onlineError: 'Verbindungsfehler: {message}',
-          bossWarning: '⚠ WARNUNG: {name} NÄHERT SICH', bossDestroyed: 'Welle {wave} · Dreadnought zerstört!',
+          bossWarning: '⚠ WARNUNG: {name} NÄHERT SICH', bossDestroyed: 'Welle {wave} · {name} besiegt!',
+          boostEyebrow: 'Partiebonus', boostTitle: 'Wähle deinen permanenten Bonus', boostPrompt: 'Wähle genau einen Bonus. Er bleibt während der gesamten Partie aktiv.', boostConfirm: 'Mit Bonus starten', boostCancel: 'Zurück', boostSelected: 'Permanenter Bonus: {name}',
           waveAnnounce: 'Welle {wave}', empRecharging: 'EMP lädt · {seconds}s', empDeployed: 'EMP-SCHOCKWELLE AUSGELÖST',
-          shieldDepleted: '⚠ SCHILD ERSCHÖPFT!', hullDamaged: 'Hülle beschädigt · 1 Leben verloren',
+          shieldDepleted: '⚠ SCHILD ERSCHÖPFT!', hullDamaged: 'Hülle beschädigt · 1 Leben verloren', bossLaserHullHit: '⚠ HÜLLE GETROFFEN · 80 % SCHADEN',
           hullRestored: 'Hülle und Schild wiederhergestellt', weaponUpgraded: 'Waffe verbessert: {name}', maxWeaponBonus: 'Waffe auf Maximum!',
           overdrive: 'Übertaktung: Schnellfeuer und Tempo!', newBest: '★ NEUER SEKTORREKORD! ★',
           empButton: 'EMP', dashReady: 'BEREIT', waveName: 'Welle {wave}', applyAnswer: 'Antwort übernehmen',
@@ -1514,7 +1887,125 @@
           sector: 'SEKTOR', blaster: 'Blaster', plasma: 'Plasma', nova: 'Nova', vortex: 'Vortex', apex: 'Apex'
         }
       };
+      const PAGE_TRANSLATIONS = {
+        en: {
+          arsenalTitle: 'Galaxy Arsenal · 20 upgrades', classesTitle: 'Interceptor Classes', challengesTitle: 'Challenge Grid · 20 missions', reconnect: 'Reconnect', pilotDefault: 'Pilot', bossCore: 'DREADNOUGHT CORE',
+          battlePassTitle: 'Free Battle Pass', battlePassDescription: 'Earn XP from kills, bosses and completed challenges. Claim free pilot titles.', battlePassCurrentLabel: 'Equipped title', battlePassNoTitle: 'No title equipped', battlePassProgressLabel: 'Progress', battlePassTierLabel: 'Tier', battlePassClaim: 'Claim', battlePassEquip: 'Equip', battlePassEquipped: 'Equipped', battlePassLocked: 'Locked', battlePassTierUp: 'Battle Pass tier unlocked',
+          battlePassRewardNames: ['Rookie', 'Scout', 'Ace', 'Vanguard', 'Sentinel', 'Warden', 'Starforged', 'Riftwalker', 'Voidbreaker', 'Galactic Legend'],
+          soundLabel: 'Toggle sound', pauseLabel: 'Pause game', canvasLabel: 'Galaxy Siege game', joystickLabel: 'Move joystick',
+          classSelected: 'selected', available: 'Available', unlocked: 'Unlocked', locked: 'Locked',
+          challengeNames: ['Scout Hunter', 'Ace Pilot', 'Void Hunter', 'Sector Veteran', 'Galaxy Legend', 'Score Seeker', 'Millionaire', 'Boss Breaker', 'Dreadnought Fleet', 'Combo Cadet', 'Combo Master', 'EMP Specialist', 'Dash Ace', 'Collector', 'Full Arsenal', 'Shield Bearer', 'Overdrive Elite', 'Survivor', 'Perfect Run', 'Co-op Hero'],
+          upgradeNames: ['Ion Surge', 'Titan Hull', 'Nova Core', 'Phase Dash', 'Plasma Edge', 'EMP Echo', 'Shield Matrix', 'Critical Lens', 'Gravity Well', 'Vortex Drive', 'Apex Barrel', 'Time Warp', 'Rift Magnet', 'Bounty Scan', 'Stasis Round', 'Solar Armor', 'Phoenix Wing', 'Combo Amplifier', 'Quantum Shot', 'Omega Reactor'],
+          upgradeEffects: ['Faster blaster cooldown', 'Extra starting armor', 'Larger blast radius', 'Shorter dash recharge', 'Homing plasma bolts', 'Faster EMP recharge', 'Auto shield recovery', 'Higher critical chance', 'Pickup attraction range', 'Boosted movement speed', 'Expanded projectile spread', 'Longer overdrive', 'More score from pickups', 'More points per enemy', 'Enemy slow on impact', 'Reduced hull damage', 'One emergency revive', 'Slower combo decay', 'Chance to ricochet', 'Stronger elite rewards'],
+          classNames: ['Nova Vanguard', 'Solar Wraith', 'Aegis Titan', 'Void Hunter', 'Dreadnought Slayer', 'Combo Ronin', 'Rift Stalker', 'Aegis Anchor', 'EMP Oracle'],
+          classDescriptions: ['+10% shield · balanced weapons', '+25% damage · 1 less life', '+2 lives · -12% movement', 'Fast firing · -20% shield', '+35% boss damage · slower EMP', 'Combo bonus · less starting shield', '+18% speed · +10% damage · -1 life', '+35% shield · -15% speed', 'Faster EMP recharge · +10% damage'],
+          classUnlocks: ['Available', 'Available', 'Available', 'Complete 100 kills', 'Defeat 5 bosses', 'Reach combo x25', 'Complete 250 kills', 'Defeat 8 bosses', 'Use EMP 10 times'],
+          boostNames: ['Assault Core', 'Rapid Fire', 'Afterburner', 'Aegis Shield', 'Extra Life'],
+          boostEffects: ['+20% damage for the entire run', '+25% faster firing for the entire run', '+20% movement speed for the entire run', '+35% maximum shield for the entire run', '+1 starting life for the entire run'],
+          finalBossDialogue: ['You made it this far, pilot. How persistent.', 'The stars are already fading. Your courage changes nothing.', 'Witness the end of everything.'],
+          bossNames: ['DREADNOUGHT', 'VOID REAPER', 'IRON LEVIATHAN', 'STORM EMPRESS', 'NOVA COLOSSUS', 'PHANTOM WARDEN', 'RIFT DEVOURER', 'CRIMSON WYRM', 'STAR EATER', 'OMEGA SOVEREIGN', 'OBLIVION PRIME', 'RIFT PHANTOM', 'EMBER TYRANT', 'CRIMSON SINGULARITY']
+        },
+        it: {
+          arsenalTitle: 'Arsenale galattico · 20 potenziamenti', classesTitle: 'Classi intercettore', challengesTitle: 'Sfide · 20 missioni', reconnect: 'Riconnetti', pilotDefault: 'Pilota', bossCore: 'NUCLEO DREADNOUGHT',
+          battlePassTitle: 'Battle Pass gratuito', battlePassDescription: 'Ottieni PE con eliminazioni, boss e sfide completate. Riscatta titoli pilota gratuiti.', battlePassCurrentLabel: 'Titolo equipaggiato', battlePassNoTitle: 'Nessun titolo equipaggiato', battlePassProgressLabel: 'Progressi', battlePassTierLabel: 'Livello', battlePassClaim: 'Riscatta', battlePassEquip: 'Equipaggia', battlePassEquipped: 'Equipaggiato', battlePassLocked: 'Bloccato', battlePassTierUp: 'Livello Battle Pass sbloccato',
+          battlePassRewardNames: ['Recluta', 'Ricognitore', 'Asso', 'Avanguardia', 'Sentinella', 'Custode', 'Forgiato dalle stelle', 'Viandante della fenditura', 'Spezzavuoto', 'Leggenda galattica'],
+          soundLabel: 'Attiva/disattiva audio', pauseLabel: 'Metti in pausa', canvasLabel: 'Gioco Galaxy Siege', joystickLabel: 'Joystick di movimento',
+          classSelected: 'selezionata', available: 'Disponibile', unlocked: 'Sbloccata', locked: 'Bloccata',
+          challengeNames: ['Cacciatore di ricognitori', 'Pilota asso', 'Cacciatore del Vuoto', 'Veterano del settore', 'Leggenda galattica', 'A caccia di punti', 'Milionario', 'Spezza-boss', 'Flotta Dreadnought', 'Cadetto combo', 'Maestro combo', 'Specialista EMP', 'Asso dello scatto', 'Collezionista', 'Arsenale completo', 'Guardiano dello scudo', 'Élite Overdrive', 'Sopravvissuto', 'Partita perfetta', 'Eroe cooperativo'],
+          upgradeNames: ['Impulso ionico', 'Scafo Titano', 'Nucleo Nova', 'Scatto di fase', 'Lama al plasma', 'Eco EMP', 'Matrice scudo', 'Lente critica', 'Pozzo gravitazionale', 'Motore vortice', 'Canna Apex', 'Distorsione temporale', 'Magnete dimensionale', 'Scanner taglie', 'Proiettile stasi', 'Armatura solare', 'Ala della fenice', 'Amplificatore combo', 'Colpo quantico', 'Reattore Omega'],
+          upgradeEffects: ['Ricarica più rapida del blaster', 'Armatura iniziale aggiuntiva', 'Raggio dell’esplosione maggiore', 'Ricarica dello scatto più breve', 'Proiettili al plasma guidati', 'Ricarica EMP più rapida', 'Recupero automatico dello scudo', 'Probabilità di critico maggiore', 'Raggio di attrazione dei bonus', 'Velocità di movimento aumentata', 'Raffica di proiettili più ampia', 'Overdrive più duraturo', 'Più punti dai bonus raccolti', 'Più punti per nemico', 'Rallenta i nemici all’impatto', 'Danni allo scafo ridotti', 'Una rianimazione d’emergenza', 'La combo si riduce più lentamente', 'Probabilità di rimbalzo', 'Ricompense élite più ricche'],
+          classNames: ['Avanguardia Nova', 'Spettro Solare', 'Titano Aegis', 'Cacciatore del Vuoto', 'Sterminatore Dreadnought', 'Ronin della combo', 'Predatore di Fenditure', 'Ancora Aegis', 'Oracolo EMP'],
+          classDescriptions: ['+10% scudo · armi bilanciate', '+25% danni · 1 vita in meno', '+2 vite · -12% movimento', 'Fuoco rapido · -20% scudo', '+35% danni ai boss · EMP più lenta', 'Bonus combo · meno scudo iniziale', '+18% velocità · +10% danni · -1 vita', '+35% scudo · -15% velocità', 'EMP più rapida · +10% danni'],
+          classUnlocks: ['Disponibile', 'Disponibile', 'Disponibile', 'Elimina 100 nemici', 'Sconfiggi 5 boss', 'Raggiungi combo x25', 'Elimina 250 nemici', 'Sconfiggi 8 boss', 'Usa EMP 10 volte'],
+          boostNames: ['Nucleo d’assalto', 'Fuoco rapido', 'Propulsori turbo', 'Scudo Aegis', 'Vita extra'],
+          boostEffects: ['+20% danni per tutta la partita', '+25% velocità di fuoco per tutta la partita', '+20% velocità per tutta la partita', '+35% scudo massimo per tutta la partita', '+1 vita iniziale per tutta la partita'],
+          finalBossDialogue: ['Sei arrivato fin qui, pilota. Notevole.', 'Le stelle si stanno spegnendo. Il tuo coraggio non cambierà nulla.', 'Assisti alla fine di ogni cosa.'],
+          bossNames: ['CORAZZATA', 'Mietitore del Vuoto', 'Leviatano d’Acciaio', 'Imperatrice della Tempesta', 'Colosso Nova', 'Custode Fantasma', 'Divoratore di Fenditure', 'Drago Cremisi', 'Divoratore di Stelle', 'Sovrano Omega', 'Oblio Primo', 'Fantasma della Fenditura', 'Tiranno di Brace', 'Singolarità Cremisi']
+        },
+        es: {
+          arsenalTitle: 'Arsenal galáctico · 20 mejoras', classesTitle: 'Clases de interceptor', challengesTitle: 'Desafíos · 20 misiones', reconnect: 'Reconectar', pilotDefault: 'Piloto', bossCore: 'NÚCLEO DREADNOUGHT',
+          battlePassTitle: 'Pase de batalla gratis', battlePassDescription: 'Gana PE al eliminar enemigos, derrotar jefes y completar desafíos. Canjea títulos de piloto gratis.', battlePassCurrentLabel: 'Título equipado', battlePassNoTitle: 'No hay título equipado', battlePassProgressLabel: 'Progreso', battlePassTierLabel: 'Nivel', battlePassClaim: 'Canjear', battlePassEquip: 'Equipar', battlePassEquipped: 'Equipado', battlePassLocked: 'Bloqueado', battlePassTierUp: 'Nivel del pase desbloqueado',
+          battlePassRewardNames: ['Recluta', 'Explorador', 'As', 'Vanguardia', 'Centinela', 'Guardián', 'Forjado por estrellas', 'Caminante de grietas', 'Rompevacíos', 'Leyenda galáctica'],
+          soundLabel: 'Activar o desactivar sonido', pauseLabel: 'Pausar partida', canvasLabel: 'Juego Galaxy Siege', joystickLabel: 'Joystick de movimiento',
+          classSelected: 'seleccionada', available: 'Disponible', unlocked: 'Desbloqueada', locked: 'Bloqueada',
+          challengeNames: ['Cazador de exploradores', 'Piloto as', 'Cazador del Vacío', 'Veterano del sector', 'Leyenda galáctica', 'Buscador de puntos', 'Millonario', 'Rompejefes', 'Flota Dreadnought', 'Cadete de combos', 'Maestro de combos', 'Especialista EMP', 'As del impulso', 'Coleccionista', 'Arsenal completo', 'Guardián del escudo', 'Élite Overdrive', 'Superviviente', 'Partida perfecta', 'Héroe cooperativo'],
+          upgradeNames: ['Impulso iónico', 'Casco Titán', 'Núcleo Nova', 'Impulso de fase', 'Filo de plasma', 'Eco EMP', 'Matriz de escudo', 'Lente crítica', 'Pozo gravitatorio', 'Motor de vórtice', 'Cañón Apex', 'Distorsión temporal', 'Imán de grietas', 'Escáner de recompensas', 'Proyectil de estasis', 'Armadura solar', 'Ala del fénix', 'Amplificador de combos', 'Disparo cuántico', 'Reactor Omega'],
+          upgradeEffects: ['Recarga del bláster más rápida', 'Armadura inicial adicional', 'Mayor radio de explosión', 'Recarga del impulso más breve', 'Proyectiles de plasma teledirigidos', 'Recarga EMP más rápida', 'Recuperación automática del escudo', 'Mayor probabilidad de crítico', 'Radio de atracción de mejoras', 'Más velocidad de movimiento', 'Dispersión de proyectiles ampliada', 'Sobrecarga más duradera', 'Más puntos por mejoras recogidas', 'Más puntos por enemigo', 'Ralentiza al enemigo al impactar', 'Menos daño al casco', 'Una resurrección de emergencia', 'El combo disminuye más despacio', 'Posibilidad de rebote', 'Mejores recompensas de élite'],
+          classNames: ['Vanguardia Nova', 'Espectro Solar', 'Titán Aegis', 'Cazador del Vacío', 'Asesino Dreadnought', 'Ronin de combos', 'Acechador de Grietas', 'Ancla Aegis', 'Oráculo EMP'],
+          classDescriptions: ['+10% escudo · armas equilibradas', '+25% daño · 1 vida menos', '+2 vidas · -12% movimiento', 'Disparo rápido · -20% escudo', '+35% daño a jefes · EMP más lenta', 'Bonificación de combo · menos escudo inicial', '+18% velocidad · +10% daño · -1 vida', '+35% escudo · -15% velocidad', 'EMP más rápida · +10% daño'],
+          classUnlocks: ['Disponible', 'Disponible', 'Disponible', 'Elimina 100 enemigos', 'Derrota a 5 jefes', 'Alcanza combo x25', 'Elimina 250 enemigos', 'Derrota a 8 jefes', 'Usa EMP 10 veces'],
+          boostNames: ['Núcleo de asalto', 'Fuego rápido', 'Postcombustión', 'Escudo Aegis', 'Vida extra'],
+          boostEffects: ['+20% de daño durante toda la partida', '+25% de velocidad de disparo durante toda la partida', '+20% de velocidad durante toda la partida', '+35% de escudo máximo durante toda la partida', '+1 vida inicial durante toda la partida'],
+          finalBossDialogue: ['Has llegado hasta aquí, piloto. Qué persistente.', 'Las estrellas ya se apagan. Tu valor no cambiará nada.', 'Contempla el fin de todas las cosas.'],
+          bossNames: ['ACORAZADO', 'Segador del Vacío', 'Leviatán de Hierro', 'Emperatriz de la Tormenta', 'Coloso Nova', 'Guardián Fantasma', 'Devorador de Grietas', 'Wyrm Carmesí', 'Devorador de Estrellas', 'Soberano Omega', 'Oblivion Prime', 'Espectro de la Grieta', 'Tirano de Brasas', 'Singularidad Carmesí']
+        },
+        fr: {
+          arsenalTitle: 'Arsenal galactique · 20 améliorations', classesTitle: 'Classes d’intercepteurs', challengesTitle: 'Défis · 20 missions', reconnect: 'Reconnecter', pilotDefault: 'Pilote', bossCore: 'CŒUR DU DREADNOUGHT',
+          battlePassTitle: 'Passe de combat gratuit', battlePassDescription: 'Gagnez de l’EXP en éliminant des ennemis, en battant des boss et en terminant des défis. Débloquez des titres gratuits.', battlePassCurrentLabel: 'Titre équipé', battlePassNoTitle: 'Aucun titre équipé', battlePassProgressLabel: 'Progression', battlePassTierLabel: 'Palier', battlePassClaim: 'Récupérer', battlePassEquip: 'Équiper', battlePassEquipped: 'Équipé', battlePassLocked: 'Verrouillé', battlePassTierUp: 'Palier du passe débloqué',
+          battlePassRewardNames: ['Recrue', 'Éclaireur', 'As', 'Avant-garde', 'Sentinelle', 'Gardien', 'Forgé par les étoiles', 'Marche-faille', 'Briseur du Vide', 'Légende galactique'],
+          soundLabel: 'Activer ou couper le son', pauseLabel: 'Mettre en pause', canvasLabel: 'Jeu Galaxy Siege', joystickLabel: 'Joystick de déplacement',
+          classSelected: 'sélectionnée', available: 'Disponible', unlocked: 'Débloquée', locked: 'Verrouillée',
+          challengeNames: ['Chasseur d’éclaireurs', 'Pilote as', 'Chasseur du Vide', 'Vétéran du secteur', 'Légende galactique', 'Chasseur de score', 'Millionnaire', 'Briseur de boss', 'Flotte Dreadnought', 'Cadet du combo', 'Maître du combo', 'Spécialiste EMP', 'As de la charge', 'Collectionneur', 'Arsenal complet', 'Gardien du bouclier', 'Élite Overdrive', 'Survivant', 'Parcours parfait', 'Héros coopératif'],
+          upgradeNames: ['Impulsion ionique', 'Coque Titan', 'Cœur Nova', 'Charge de phase', 'Lame plasma', 'Écho EMP', 'Matrice de bouclier', 'Lentille critique', 'Puits gravitationnel', 'Moteur vortex', 'Canon Apex', 'Distorsion temporelle', 'Aimant de faille', 'Scanner de primes', 'Tir de stase', 'Armure solaire', 'Aile du phénix', 'Amplificateur de combo', 'Tir quantique', 'Réacteur Omega'],
+          upgradeEffects: ['Recharge du blaster accélérée', 'Armure initiale supplémentaire', 'Rayon d’explosion augmenté', 'Recharge de charge réduite', 'Projectiles plasma à tête chercheuse', 'Recharge EMP accélérée', 'Récupération automatique du bouclier', 'Probabilité critique accrue', 'Portée d’attraction des bonus', 'Vitesse de déplacement accrue', 'Dispersion des projectiles élargie', 'Overdrive prolongé', 'Plus de points pour les bonus', 'Plus de points par ennemi', 'Ralentit l’ennemi à l’impact', 'Dégâts à la coque réduits', 'Une réanimation d’urgence', 'Le combo diminue plus lentement', 'Chance de ricochet', 'Meilleures récompenses d’élite'],
+          classNames: ['Avant-garde Nova', 'Spectre solaire', 'Titan Égide', 'Chasseur du Vide', 'Tueur de Dreadnought', 'Ronin du combo', 'Traqueur de faille', 'Ancre Égide', 'Oracle EMP'],
+          classDescriptions: ['+10 % bouclier · armes équilibrées', '+25 % dégâts · 1 vie en moins', '+2 vies · -12 % déplacement', 'Tir rapide · -20 % bouclier', '+35 % dégâts aux boss · EMP ralentie', 'Bonus de combo · moins de bouclier initial', '+18 % vitesse · +10 % dégâts · -1 vie', '+35 % bouclier · -15 % vitesse', 'EMP plus rapide · +10 % dégâts'],
+          classUnlocks: ['Disponible', 'Disponible', 'Disponible', 'Éliminer 100 ennemis', 'Vaincre 5 boss', 'Atteindre le combo x25', 'Éliminer 250 ennemis', 'Vaincre 8 boss', 'Utiliser EMP 10 fois'],
+          boostNames: ['Noyau d’assaut', 'Tir rapide', 'Postcombustion', 'Bouclier Aegis', 'Vie supplémentaire'],
+          boostEffects: ['+20 % de dégâts pendant toute la partie', '+25 % de cadence de tir pendant toute la partie', '+20 % de vitesse pendant toute la partie', '+35 % de bouclier maximal pendant toute la partie', '+1 vie au départ pendant toute la partie'],
+          finalBossDialogue: ['Tu es arrivé jusqu’ici, pilote. Quelle persévérance.', 'Les étoiles s’éteignent déjà. Ton courage n’y changera rien.', 'Contemple la fin de toute chose.'],
+          bossNames: ['DREADNOUGHT', 'Faucheur du Vide', 'Léviathan de fer', 'Impératrice de la tempête', 'Colosse Nova', 'Gardien fantôme', 'Dévoreur de failles', 'Wyrm cramoisi', 'Dévoreur d’étoiles', 'Souverain Omega', 'Oblivion Prime', 'Spectre de faille', 'Tyran des braises', 'Singularité écarlate']
+        },
+        de: {
+          arsenalTitle: 'Galaktisches Arsenal · 20 Verbesserungen', classesTitle: 'Abfangjäger-Klassen', challengesTitle: 'Herausforderungen · 20 Missionen', reconnect: 'Erneut verbinden', pilotDefault: 'Pilot', bossCore: 'DREADNOUGHT-KERN',
+          battlePassTitle: 'Kostenloser Battle Pass', battlePassDescription: 'Sammle EP durch Abschüsse, Bosskämpfe und abgeschlossene Herausforderungen. Schalte kostenlose Piloten-Titel frei.', battlePassCurrentLabel: 'Ausgerüsteter Titel', battlePassNoTitle: 'Kein Titel ausgerüstet', battlePassProgressLabel: 'Fortschritt', battlePassTierLabel: 'Stufe', battlePassClaim: 'Abholen', battlePassEquip: 'Ausrüsten', battlePassEquipped: 'Ausgerüstet', battlePassLocked: 'Gesperrt', battlePassTierUp: 'Battle-Pass-Stufe freigeschaltet',
+          battlePassRewardNames: ['Rekrut', 'Aufklärer', 'Ass', 'Vorhut', 'Wächter', 'Hüter', 'Sternengeschmiedet', 'Risswanderer', 'Leerenbrecher', 'Galaktische Legende'],
+          soundLabel: 'Ton ein-/ausschalten', pauseLabel: 'Spiel pausieren', canvasLabel: 'Galaxy Siege Spiel', joystickLabel: 'Steuer-Joystick',
+          classSelected: 'ausgewählt', available: 'Verfügbar', unlocked: 'Freigeschaltet', locked: 'Gesperrt',
+          challengeNames: ['Jäger der Späher', 'Ass-Pilot', 'Jäger der Leere', 'Sektor-Veteran', 'Galaxis-Legende', 'Punktejagd', 'Millionär', 'Bossbrecher', 'Dreadnought-Flotte', 'Combo-Kadett', 'Combo-Meister', 'EMP-Spezialist', 'Schub-Ass', 'Sammler', 'Volles Arsenal', 'Schildträger', 'Overdrive-Elite', 'Überlebender', 'Perfekter Lauf', 'Koop-Held'],
+          upgradeNames: ['Ionenstoß', 'Titanrumpf', 'Nova-Kern', 'Phasenschub', 'Plasmaklinge', 'EMP-Echo', 'Schildmatrix', 'Kritische Linse', 'Gravitationsbrunnen', 'Wirbelantrieb', 'Apex-Lauf', 'Zeitverzerrung', 'Dimensionsmagnet', 'Kopfgeldscanner', 'Stasisgeschoss', 'Solarpanzerung', 'Phönixflügel', 'Combo-Verstärker', 'Quantenschuss', 'Omega-Reaktor'],
+          upgradeEffects: ['Blaster lädt schneller nach', 'Zusätzliche Startpanzerung', 'Größerer Explosionsradius', 'Kürzere Schub-Aufladezeit', 'Zielsuchende Plasmageschosse', 'EMP lädt schneller nach', 'Schild regeneriert automatisch', 'Höhere kritische Trefferchance', 'Größere Anziehung für Extras', 'Höhere Bewegungsgeschwindigkeit', 'Breitere Geschossstreuung', 'Längerer Overdrive', 'Mehr Punkte für Extras', 'Mehr Punkte pro Gegner', 'Verlangsamt Gegner beim Treffer', 'Weniger Rumpfschaden', 'Eine Notfall-Wiederbelebung', 'Combo klingt langsamer ab', 'Chance auf Abpraller', 'Bessere Elite-Belohnungen'],
+          classNames: ['Nova-Vorhut', 'Solargeist', 'Aegis-Titan', 'Leerenjäger', 'Dreadnought-Jäger', 'Combo-Ronin', 'Risspirscher', 'Aegis-Anker', 'EMP-Orakel'],
+          classDescriptions: ['+10 % Schild · ausgewogene Waffen', '+25 % Schaden · 1 Leben weniger', '+2 Leben · -12 % Bewegung', 'Schnellfeuer · -20 % Schild', '+35 % Boss-Schaden · EMP langsamer', 'Combo-Bonus · weniger Start-Schild', '+18 % Tempo · +10 % Schaden · -1 Leben', '+35 % Schild · -15 % Tempo', 'Schnellere EMP · +10 % Schaden'],
+          classUnlocks: ['Verfügbar', 'Verfügbar', 'Verfügbar', '100 Gegner besiegen', '5 Bosse besiegen', 'Combo x25 erreichen', '250 Gegner besiegen', '8 Bosse besiegen', 'EMP 10-mal einsetzen'],
+          boostNames: ['Angriffskern', 'Schnellfeuer', 'Nachbrenner', 'Aegis-Schild', 'Zusatzleben'],
+          boostEffects: ['+20 % Schaden für die gesamte Partie', '+25 % höhere Feuerrate für die gesamte Partie', '+20 % Bewegungstempo für die gesamte Partie', '+35 % maximales Schild für die gesamte Partie', '+1 Startleben für die gesamte Partie'],
+          finalBossDialogue: ['Du bist so weit gekommen, Pilot. Wie hartnäckig.', 'Die Sterne verblassen bereits. Dein Mut ändert nichts daran.', 'Erlebe das Ende von allem.'],
+          bossNames: ['DREADNOUGHT', 'Leeren-Schnitter', 'Eisen-Leviathan', 'Sturmkaiserin', 'Nova-Koloss', 'Phantomwächter', 'Rissverschlinger', 'Purpurwyrm', 'Sternenfresser', 'Omega-Souverän', 'Oblivion Prime', 'Rissphantom', 'Aschentyrann', 'Karminrote Singularität']
+        }
+      };
       let language = 'en';
+      function pageText(key, index) {
+        const selected = PAGE_TRANSLATIONS[language] || PAGE_TRANSLATIONS.en;
+        const value = selected[key];
+        return Array.isArray(value) ? (value[index] || PAGE_TRANSLATIONS.en[key][index]) : (value || PAGE_TRANSLATIONS.en[key] || key);
+      }
+
+      function speakFinalBossLine(text) {
+        if (!window.speechSynthesis || typeof window.SpeechSynthesisUtterance !== 'function') return;
+        const utterance = new window.SpeechSynthesisUtterance(text);
+        utterance.lang = { en: 'en-US', it: 'it-IT', es: 'es-ES', fr: 'fr-FR', de: 'de-DE' }[language] || 'en-US';
+        utterance.rate = 0.88;
+        utterance.pitch = 0.72;
+        utterance.volume = 0.85;
+        window.speechSynthesis.cancel();
+        window.speechSynthesis.speak(utterance);
+      }
+
+      function showFinalBossDialogue(lineIndex) {
+        ui.bossDialogueName.textContent = pageText('bossNames', FINAL_BOSS_INDEX);
+        ui.bossDialogueText.textContent = pageText('finalBossDialogue', lineIndex);
+        ui.bossDialogue.classList.add('show');
+        speakFinalBossLine(ui.bossDialogueText.textContent);
+      }
+
+      function clearFinalBossDialogue() {
+        ui.bossDialogue.classList.remove('show');
+        ui.bossDialogueName.textContent = '';
+        ui.bossDialogueText.textContent = '';
+        if (window.speechSynthesis) window.speechSynthesis.cancel();
+      }
+
       function t(key, values = {}) {
         let text = (TRANSLATIONS[language] && TRANSLATIONS[language][key]) || TRANSLATIONS.en[key] || key;
         for (const [name, value] of Object.entries(values)) {
@@ -1524,7 +2015,9 @@
       }
 
       function applyLanguage(nextLanguage) {
+        const defaultPilotName = ['Pilot', 'Pilota', 'Piloto', 'Pilote'].includes(ui.playerName.value);
         language = Object.prototype.hasOwnProperty.call(TRANSLATIONS, nextLanguage) ? nextLanguage : 'en';
+        if (defaultPilotName) ui.playerName.value = pageText('pilotDefault');
         document.documentElement.lang = language;
         document.querySelectorAll('[data-i18n], [data-i18n-placeholder]').forEach((element) => {
           if (element.dataset.i18n) {
@@ -1542,13 +2035,36 @@
         $('fireButton').setAttribute('aria-label', t('fireButton'));
         $('empButton').setAttribute('aria-label', t('empButton'));
         $('languageSelect').setAttribute('aria-label', t('language'));
+        ui.playerName.setAttribute('aria-label', t('pilotName'));
+        ui.signalText.setAttribute('aria-label', t('connectionText'));
         document.title = t('gameTitle');
+        $('arsenalTitle').textContent = pageText('arsenalTitle');
+        $('classesTitle').textContent = pageText('classesTitle');
+        $('challengesTitle').textContent = pageText('challengesTitle');
+        $('battlePassTitle').textContent = pageText('battlePassTitle');
+        $('reconnectOnlineBtn').textContent = pageText('reconnect');
+        ui.muteBtn.setAttribute('aria-label', pageText('soundLabel'));
+        ui.pauseBtn.setAttribute('aria-label', pageText('pauseLabel'));
+        canvas.setAttribute('aria-label', pageText('canvasLabel'));
+        $('joyBase').setAttribute('aria-label', pageText('joystickLabel'));
+        const activeBoss = enemies.find((enemy) => enemy.type === 'boss');
+        ui.bossName.textContent = activeBoss
+          ? `${t('sector')} ${wave} ${pageText('bossNames', activeBoss.bossIndex)}`
+          : pageText('bossCore');
+        if (activeBoss && activeBoss.bossIndex === FINAL_BOSS_INDEX && activeBoss.dialogueLine >= 0) {
+          ui.bossDialogueName.textContent = pageText('bossNames', FINAL_BOSS_INDEX);
+          ui.bossDialogueText.textContent = pageText('finalBossDialogue', activeBoss.dialogueLine);
+        }
         if (online.signalStep === 'host-answer') ui.signalAction.textContent = t('applyAnswer');
         else if (online.signalStep === 'join-offer') ui.signalAction.textContent = t('joinGame');
         else if (online.signalStep === 'guest-answer-created') ui.signalAction.textContent = t('answerReady');
         else ui.signalAction.textContent = t('createInvite');
         $('languageSelect').value = language;
         renderLeaderboard();
+        renderChallenges();
+        renderBattlePass();
+        renderGalaxyArsenal();
+        renderClasses();
         refreshHud();
         try {
           localStorage.setItem(LANGUAGE_KEY, language);
@@ -1591,7 +2107,7 @@
       }
 
       function saveLeaderboardScore(name, value) {
-        const cleanName = (name || '').trim().slice(0, 18) || 'Pilot';
+        const cleanName = (name || '').trim().slice(0, 18) || pageText('pilotDefault');
         const normalized = cleanName.toLocaleLowerCase();
         const scoreValue = Math.max(0, Math.floor(value));
         const previous = leaderboard.find((entry) => entry.name.toLocaleLowerCase() === normalized);
@@ -1626,6 +2142,124 @@
         ['Perfect Run', 1, 'perfectRuns'], ['Co-op Hero', 1, 'coopRuns']
       ];
 
+      const BATTLE_PASS_XP_PER_TIER = 250;
+      const BATTLE_PASS_TIER_COUNT = PAGE_TRANSLATIONS.en.battlePassRewardNames.length;
+      const BATTLE_PASS_MAX_XP = BATTLE_PASS_XP_PER_TIER * BATTLE_PASS_TIER_COUNT;
+      function loadBattlePassProgress() {
+        try {
+          const parsed = JSON.parse(localStorage.getItem(BATTLE_PASS_KEY) || '{}');
+          if (!parsed || typeof parsed !== 'object' || Array.isArray(parsed)) {
+            throw new TypeError('Battle Pass data must be an object');
+          }
+          const claimed = Array.isArray(parsed.claimed)
+            ? [...new Set(parsed.claimed.filter((tier) => Number.isInteger(tier) && tier >= 0 && tier < BATTLE_PASS_TIER_COUNT))]
+            : [];
+          const equippedTitle = Number.isInteger(parsed.equippedTitle) && claimed.includes(parsed.equippedTitle)
+            ? parsed.equippedTitle
+            : -1;
+          return {
+            xp: Math.min(BATTLE_PASS_MAX_XP, Math.max(0, Math.floor(Number(parsed.xp) || 0))),
+            claimed,
+            equippedTitle
+          };
+        } catch (error) {
+          console.warn('Could not read Battle Pass progress:', error);
+          return { xp: 0, claimed: [], equippedTitle: -1 };
+        }
+      }
+
+      let battlePassProgress = loadBattlePassProgress();
+
+      function saveBattlePassProgress() {
+        try {
+          localStorage.setItem(BATTLE_PASS_KEY, JSON.stringify(battlePassProgress));
+        } catch (error) {
+          console.warn('Could not save Battle Pass progress:', error);
+        }
+      }
+
+      function battlePassTier() {
+        return Math.min(BATTLE_PASS_TIER_COUNT, Math.floor(battlePassProgress.xp / BATTLE_PASS_XP_PER_TIER));
+      }
+
+      function awardBattlePassXp(amount) {
+        if (sandboxMode || state !== 'playing' || !Number.isFinite(amount) || amount <= 0 || battlePassProgress.xp >= BATTLE_PASS_MAX_XP) return;
+        const previousTier = battlePassTier();
+        battlePassProgress.xp = Math.min(BATTLE_PASS_MAX_XP, battlePassProgress.xp + Math.floor(amount));
+        const nextTier = battlePassTier();
+        saveBattlePassProgress();
+        renderBattlePass();
+        if (nextTier > previousTier) announce(`${pageText('battlePassTierUp')} ${nextTier}`);
+      }
+
+      function awardBattlePassChallengeXp(key, previousValue, nextValue) {
+        const completed = challengeDefinitions.filter(([, target, challengeKey]) =>
+          challengeKey === key && previousValue < target && nextValue >= target).length;
+        if (completed > 0) awardBattlePassXp(completed * 35);
+      }
+
+      function claimBattlePassTier(tierIndex) {
+        if (tierIndex < 0 || tierIndex >= battlePassTier()) return;
+        if (!battlePassProgress.claimed.includes(tierIndex)) {
+          battlePassProgress.claimed.push(tierIndex);
+          battlePassProgress.equippedTitle = tierIndex;
+        } else {
+          battlePassProgress.equippedTitle = tierIndex;
+        }
+        saveBattlePassProgress();
+        renderBattlePass();
+      }
+
+      function renderBattlePass() {
+        if (!ui.battlePassGrid) return;
+        ui.battlePassDescription.textContent = pageText('battlePassDescription');
+        const tier = battlePassTier();
+        const currentXp = battlePassProgress.xp;
+        const progressWithinTier = currentXp >= BATTLE_PASS_MAX_XP
+          ? BATTLE_PASS_XP_PER_TIER
+          : currentXp % BATTLE_PASS_XP_PER_TIER;
+        const progressPercent = Math.round(progressWithinTier / BATTLE_PASS_XP_PER_TIER * 100);
+        ui.battlePassLevel.textContent = `${pageText('battlePassTierLabel')} ${tier} / ${BATTLE_PASS_TIER_COUNT}`;
+        ui.battlePassCurrentLabel.textContent = pageText('battlePassCurrentLabel');
+        ui.battlePassEquippedTitle.textContent = battlePassProgress.equippedTitle >= 0
+          ? pageText('battlePassRewardNames', battlePassProgress.equippedTitle)
+          : pageText('battlePassNoTitle');
+        ui.battlePassProgressLabel.textContent = pageText('battlePassProgressLabel');
+        ui.battlePassXp.textContent = currentXp >= BATTLE_PASS_MAX_XP
+          ? `${BATTLE_PASS_MAX_XP} / ${BATTLE_PASS_MAX_XP} XP`
+          : `${progressWithinTier} / ${BATTLE_PASS_XP_PER_TIER} XP`;
+        ui.battlePassProgress.setAttribute('aria-valuenow', progressPercent);
+        ui.battlePassProgress.setAttribute('aria-valuetext', `${progressWithinTier} / ${BATTLE_PASS_XP_PER_TIER} XP`);
+        ui.battlePassProgressBar.style.width = `${progressPercent}%`;
+        ui.battlePassGrid.replaceChildren();
+
+        for (let i = 0; i < BATTLE_PASS_TIER_COUNT; i++) {
+          const isUnlocked = i < tier;
+          const isClaimed = battlePassProgress.claimed.includes(i);
+          const isEquipped = battlePassProgress.equippedTitle === i;
+          const card = document.createElement('div');
+          card.className = `battle-pass-tier${isUnlocked ? ' unlocked' : ''}${isClaimed ? ' claimed' : ''}`;
+
+          const tierLabel = document.createElement('span');
+          tierLabel.textContent = `${pageText('battlePassTierLabel')} ${i + 1} · ${(i + 1) * BATTLE_PASS_XP_PER_TIER} XP`;
+          const reward = document.createElement('strong');
+          reward.textContent = pageText('battlePassRewardNames', i);
+          const button = document.createElement('button');
+          button.type = 'button';
+          button.textContent = !isUnlocked
+            ? pageText('battlePassLocked')
+            : isEquipped
+              ? pageText('battlePassEquipped')
+              : isClaimed
+                ? pageText('battlePassEquip')
+                : pageText('battlePassClaim');
+          button.disabled = !isUnlocked || isEquipped;
+          button.addEventListener('click', () => claimBattlePassTier(i));
+          card.append(tierLabel, reward, button);
+          ui.battlePassGrid.appendChild(card);
+        }
+      }
+
       let challengeProgress = {};
       let runChallenges = {};
       try {
@@ -1644,8 +2278,10 @@
       }
 
       function updateChallenge(key, value) {
+        if (sandboxMode) return;
         const nextValue = Math.max(Number(challengeProgress[key]) || 0, Math.floor(Number(value) || 0));
         if (nextValue !== challengeProgress[key]) {
+          awardBattlePassChallengeXp(key, Number(challengeProgress[key]) || 0, nextValue);
           challengeProgress[key] = nextValue;
           saveChallengeProgress();
           renderChallenges();
@@ -1654,7 +2290,10 @@
       }
 
       function addChallenge(key, amount = 1) {
+        if (sandboxMode) return;
+        const previousValue = Number(challengeProgress[key]) || 0;
         challengeProgress[key] = (Number(challengeProgress[key]) || 0) + amount;
+        awardBattlePassChallengeXp(key, previousValue, challengeProgress[key]);
         saveChallengeProgress();
         renderChallenges();
         renderClasses();
@@ -1664,15 +2303,16 @@
         if (!ui.challengeGrid) return;
         ui.challengeGrid.replaceChildren();
         for (let i = 0; i < challengeDefinitions.length; i++) {
-          const [name, target, key] = challengeDefinitions[i];
+          const [, target, key] = challengeDefinitions[i];
           const value = Math.min(Number(challengeProgress[key]) || 0, target);
           const chip = document.createElement('div');
           chip.className = `challenge-chip${value >= target ? ' done' : ''}`;
-          chip.innerHTML = `<b>${String(i + 1).padStart(2, '0')} · ${name}${value >= target ? ' ✓' : ''}</b><span>${value.toLocaleString()} / ${target.toLocaleString()}</span>`;
+          chip.innerHTML = `<b>${String(i + 1).padStart(2, '0')} · ${pageText('challengeNames', i)}${value >= target ? ' ✓' : ''}</b><span>${value.toLocaleString()} / ${target.toLocaleString()}</span>`;
           ui.challengeGrid.appendChild(chip);
         }
       }
       renderChallenges();
+      renderBattlePass();
 
       const galaxyArsenal = [
         ['01', 'Ion Surge', 'Faster blaster cooldown'],
@@ -1700,10 +2340,11 @@
       function renderGalaxyArsenal() {
         if (!ui.arsenalGrid) return;
         ui.arsenalGrid.replaceChildren();
-        for (const [number, name, effect] of galaxyArsenal) {
+        for (let i = 0; i < galaxyArsenal.length; i++) {
+          const [number] = galaxyArsenal[i];
           const chip = document.createElement('div');
           chip.className = 'arsenal-chip';
-          chip.innerHTML = `<b>${number} · ${name}</b><span>${effect}</span>`;
+          chip.innerHTML = `<b>${number} · ${pageText('upgradeNames', i)}</b><span>${pageText('upgradeEffects', i)}</span>`;
           ui.arsenalGrid.appendChild(chip);
         }
       }
@@ -1757,6 +2398,33 @@
           key: 'maxCombo',
           target: 25,
           stat: { speed: 1.08, shield: 70, damage: 1.05, cooldown: 0.9, dash: 2.0, lives: 5, comboDuration: 6.2 }
+        },
+        {
+          id: 'rift',
+          name: 'Rift Stalker',
+          description: '+18% speed · +10% damage · -1 life',
+          unlock: 'Complete 250 kills',
+          key: 'kills',
+          target: 250,
+          stat: { speed: 1.18, shield: 95, damage: 1.1, cooldown: 0.96, dash: 1.8, lives: 4 }
+        },
+        {
+          id: 'bulwark',
+          name: 'Aegis Anchor',
+          description: '+35% shield · -15% speed',
+          unlock: 'Defeat 8 bosses',
+          key: 'bosses',
+          target: 8,
+          stat: { speed: 0.85, shield: 135, damage: 1, cooldown: 1.05, dash: 2.4, lives: 6 }
+        },
+        {
+          id: 'oracle',
+          name: 'EMP Oracle',
+          description: 'Faster EMP recharge · +10% damage',
+          unlock: 'Use EMP 10 times',
+          key: 'emps',
+          target: 10,
+          stat: { speed: 1.02, shield: 100, damage: 1.1, cooldown: 0.98, dash: 2, lives: 5, empCooldown: 9 }
         }
       ];
 
@@ -1776,16 +2444,38 @@
         return interceptorClasses.find((item) => item.id === selectedClassId) || interceptorClasses[0];
       }
 
+      const STARTING_BOOSTS = [
+        { id: 'assault', damage: 1.2 },
+        { id: 'rapid', cooldown: 0.75 },
+        { id: 'thrusters', speed: 1.2 },
+        { id: 'aegis', shield: 1.35 },
+        { id: 'extraLife', lives: 1 }
+      ];
+      let activeBoost = null;
+      let pendingStartMode = null;
+      let pendingBoostId = null;
+
+      function boostStat(key, fallback) {
+        return activeBoost && typeof activeBoost[key] === 'number' ? activeBoost[key] : fallback;
+      }
+
+      function getMaxShield() {
+        const multiplier = boostStat('shield', 1);
+        return multiplier === 1 ? 100 : Math.round(Math.max(100, getSelectedClass().stat.shield) * multiplier);
+      }
+
       function renderClasses() {
         if (!ui.classGrid) return;
         ui.classGrid.replaceChildren();
-        for (const interceptorClass of interceptorClasses) {
+        for (let i = 0; i < interceptorClasses.length; i++) {
+          const interceptorClass = interceptorClasses[i];
           const unlocked = isClassUnlocked(interceptorClass);
+          const className = pageText('classNames', i);
           const card = document.createElement('button');
           card.type = 'button';
           card.className = `class-card${selectedClassId === interceptorClass.id ? ' selected' : ''}${unlocked ? '' : ' locked'}`;
           card.disabled = !unlocked;
-          card.innerHTML = `<b>${selectedClassId === interceptorClass.id ? '● ' : ''}${interceptorClass.name}</b><small>${interceptorClass.description}<br>${unlocked ? 'Unlocked' : `Locked · ${interceptorClass.unlock}`}</small>`;
+          card.innerHTML = `<b>${selectedClassId === interceptorClass.id ? '● ' : ''}${className}</b><small>${pageText('classDescriptions', i)}<br>${unlocked ? pageText('unlocked') : `${pageText('locked')} · ${pageText('classUnlocks', i)}`}</small>`;
           card.addEventListener('click', () => {
             if (!isClassUnlocked(interceptorClass)) return;
             selectedClassId = interceptorClass.id;
@@ -1793,7 +2483,7 @@
               console.warn('Could not save selected class:', error);
             }
             renderClasses();
-            announce(`${interceptorClass.name} selected`);
+            announce(`${className} ${pageText('classSelected')}`);
           });
           ui.classGrid.appendChild(card);
         }
@@ -1801,6 +2491,7 @@
       renderClasses();
 
       function updateBestScore(value) {
+        if (sandboxMode) return;
         if (value <= bestScore) return;
         bestScore = Math.floor(value);
         try {
@@ -1818,6 +2509,8 @@
       let H = innerHeight;
       let DPR = 1;
       let mode = 'pc';
+      let sandboxMode = false;
+      let finalBossDefeated = false;
       let state = 'menu';
       let last = 0;
       let elapsed = 0;
@@ -1887,8 +2580,125 @@
         { name: 'CRIMSON WYRM', color: '#fb7185', radius: 48, health: 1.18, points: 8, spokes: 5, aimed: 5, spread: 0.16, rotation: 0.9, speed: 270 },
         { name: 'STAR EATER', color: '#34d399', radius: 58, health: 1.4, points: 14, spokes: 14, aimed: 2, spread: 0.55, rotation: -0.7, speed: 210 },
         { name: 'OMEGA SOVEREIGN', color: '#f43f5e', radius: 56, health: 1.5, points: 12, spokes: 10, aimed: 7, spread: 0.7, rotation: 1.2, speed: 245 },
-        { name: 'OBLIVION PRIME', color: '#f8fafc', radius: 62, health: 1.65, points: 16, spokes: 18, aimed: 9, spread: 1.1, rotation: 2.4, speed: 260 }
+        { name: 'OBLIVION PRIME', color: '#f8fafc', radius: 62, health: 1.65, points: 16, spokes: 18, aimed: 9, spread: 1.1, rotation: 2.4, speed: 260 },
+        { name: 'RIFT PHANTOM', color: '#a855f7', radius: 54, health: 1.45, points: 10, spokes: 10, aimed: 5, spread: 0.45, rotation: -1.2, speed: 235 },
+        { name: 'EMBER TYRANT', color: '#f97316', radius: 66, health: 1.7, points: 14, spokes: 14, aimed: 4, spread: 0.62, rotation: 1.7, speed: 195 },
+        { name: 'CRIMSON SINGULARITY', color: '#ef4444', radius: 68, health: 2.1, points: 16, spokes: 16, aimed: 7, spread: 0.8, rotation: 2.2, speed: 175 }
       ];
+
+      const MAX_WAVE = 25;
+      const FINAL_BOSS_INDEX = BOSS_ARCHETYPES.length - 1;
+      function isBossWave(value) {
+        return value % 4 === 0 || value === 14 || value === 22;
+      }
+
+      function bossIndexForWave(value) {
+        if (value === MAX_WAVE) return FINAL_BOSS_INDEX;
+        if (value === 14) return FINAL_BOSS_INDEX - 2;
+        if (value === 22) return FINAL_BOSS_INDEX - 1;
+        return Math.max(0, Math.floor(value / 4) - 1) % FINAL_BOSS_INDEX;
+      }
+
+      const BOSS_ABILITY_COOLDOWNS = [14, 13, 12, 11, 10, 9.5, 9, 8.5, 8, 7.5, 7, 6.5, 6];
+
+      function fireBossProjectile(boss, angle, speed, radius = 5, color = boss.color, x = boss.x, y = boss.y) {
+        bullets.push({
+          x, y,
+          vx: Math.cos(angle) * speed,
+          vy: Math.sin(angle) * speed,
+          r: radius,
+          team: 'e',
+          color
+        });
+      }
+
+      function performBossAbility(boss, target, enraged) {
+        const aimed = Math.atan2(target.y - boss.y, target.x - boss.x);
+        const speedScale = 1 + (wave - 4) * 0.008;
+        const ring = (count, speed, radius, offset = boss.phase) => {
+          for (let i = 0; i < count; i++) {
+            fireBossProjectile(boss, offset + i * Math.PI * 2 / count, speed * speedScale, radius);
+          }
+        };
+
+        switch (boss.bossIndex) {
+          case 0:
+            fireBossProjectile(boss, aimed, 285 * speedScale, 9, '#ffd166');
+            break;
+          case 1:
+            ring(enraged ? 10 : 7, 165, 5.5);
+            break;
+          case 2: {
+            const count = enraged ? 7 : 5;
+            const perpendicular = aimed + Math.PI / 2;
+            for (let i = 0; i < count; i++) {
+              const offset = (i - (count - 1) / 2) * 34;
+              fireBossProjectile(boss, aimed, 230 * speedScale, 6.5, '#94a3b8',
+                boss.x + Math.cos(perpendicular) * offset,
+                boss.y + Math.sin(perpendicular) * offset);
+            }
+            break;
+          }
+          case 3: {
+            const count = enraged ? 5 : 3;
+            for (let i = 0; i < count; i++) {
+              fireBossProjectile(boss, aimed + (i - (count - 1) / 2) * 0.22, 330 * speedScale, 4.5, '#7dd3fc');
+            }
+            break;
+          }
+          case 4:
+            ring(enraged ? 14 : 10, 155, 6);
+            ring(enraged ? 14 : 10, 265, 5, boss.phase + Math.PI / 10);
+            break;
+          case 5:
+            ring(enraged ? 12 : 8, 205, 5, -boss.phase);
+            break;
+          case 6:
+            boss.abilityPull = enraged ? 2.4 : 1.8;
+            addShockwave(boss.x, boss.y, Math.max(W, H) * 0.42, '#22d3ee');
+            ring(enraged ? 10 : 7, 185, 5);
+            break;
+          case 7: {
+            const count = enraged ? 11 : 7;
+            for (let i = 0; i < count; i++) {
+              fireBossProjectile(boss, aimed + (i - (count - 1) / 2) * 0.15, 265 * speedScale, 6, '#fb7185');
+            }
+            break;
+          }
+          case 8:
+            for (let i = 0; i < (enraged ? 18 : 12); i++) {
+              fireBossProjectile(boss, boss.phase + i * Math.PI / 6, i % 2 ? 270 : 175, i % 2 ? 5 : 7, '#34d399');
+            }
+            break;
+          case 9:
+            ring(4, 285 * speedScale, 8, Math.PI / 4);
+            for (let i = -1; i <= 1; i++) {
+              fireBossProjectile(boss, aimed + i * 0.16, 345 * speedScale, 5.5, '#f43f5e');
+            }
+            break;
+          case 10:
+            ring(enraged ? 26 : 20, 300, 6, boss.phase * 1.7);
+            break;
+          case 11: {
+            const direction = target.x < boss.x ? 1 : -1;
+            boss.x = clamp(target.x + direction * 250, boss.r + 24, W - boss.r - 24);
+            boss.y = clamp(target.y - 150, boss.r + 24, H * 0.62);
+            addShockwave(boss.x, boss.y, boss.r * 3.2, '#c084fc');
+            ring(enraged ? 16 : 12, 245, 5.5);
+            break;
+          }
+          case 12: {
+            const count = enraged ? 11 : 8;
+            for (let i = 0; i < count; i++) {
+              const x = clamp(target.x + (i - (count - 1) / 2) * 68, 18, W - 18);
+              fireBossProjectile(boss, Math.PI / 2 + (i % 2 ? 0.08 : -0.08), 310 * speedScale, 7, '#f97316', x, -12);
+            }
+            break;
+          }
+          default:
+            break;
+        }
+      }
 
       const clamp = (n, a, b) => Math.max(a, Math.min(b, n));
 
@@ -1935,6 +2745,7 @@
       }
 
       function reset() {
+        clearFinalBossDialogue();
         runStartBest = bestScore;
         runChallenges = { kills: 0, bosses: 0, emps: 0, dashes: 0, pickups: 0, overdrives: 0, maxCombo: 1, maxWeapon: 1, shield: 100, lives: 5, damageTaken: false };
         const selectedClass = getSelectedClass();
@@ -1943,11 +2754,12 @@
         score = 0;
         kills = 0;
         wave = 1;
+        finalBossDefeated = false;
         combo = 1;
         comboTimer = 0;
         weapon = 1;
         overdriveTimer = 0;
-        shield = selectedClass.stat.shield;
+        shield = Math.round(selectedClass.stat.shield * boostStat('shield', 1));
         shieldRegenDelay = 0;
         empCooldown = 0;
         online.remoteInput = { x: 0, y: 0, angle: -Math.PI / 2, fire: false, dash: false, emp: false };
@@ -1966,8 +2778,8 @@
           x: W / 2,
           y: H * 0.72,
           r: 15,
-          speed: 315 * selectedClass.stat.speed,
-          lives: selectedClass.stat.lives,
+          speed: 315 * selectedClass.stat.speed * boostStat('speed', 1),
+          lives: selectedClass.stat.lives + boostStat('lives', 0),
           invuln: 0,
           cool: 0,
           dashCool: 0,
@@ -1981,8 +2793,8 @@
               x: W / 2,
               y: H * 0.84,
               r: 14,
-              speed: 315 * selectedClass.stat.speed,
-              lives: selectedClass.stat.lives,
+              speed: 315 * selectedClass.stat.speed * boostStat('speed', 1),
+              lives: selectedClass.stat.lives + boostStat('lives', 0),
               invuln: 0,
               cool: 0,
               dashCool: 0,
@@ -2009,7 +2821,7 @@
         updateChallenge('maxWeapon', weapon);
         ui.weapon.textContent = [t('blaster'), t('plasma'), t('nova'), t('vortex'), t('apex')][weapon - 1] + (overdriveTimer > 0 ? ' ⚡' : '');
         ui.shield.textContent = `${Math.round(shield)}%`;
-        ui.shieldBar.style.width = `${clamp(shield, 0, 100)}%`;
+        ui.shieldBar.style.width = `${clamp((shield / getMaxShield()) * 100, 0, 100)}%`;
         ui.empBtn.textContent = empCooldown > 0 ? `${Math.ceil(empCooldown)}s` : t('empButton');
         ui.empBtn.classList.toggle('cooldown', empCooldown > 0);
 
@@ -2037,7 +2849,7 @@
       }
 
       function pilotName() {
-        return (ui.playerName.value || '').trim().slice(0, 18) || 'Pilot';
+        return (ui.playerName.value || '').trim().slice(0, 18) || pageText('pilotDefault');
       }
 
       function updateOnlineStatus(text) {
@@ -2108,7 +2920,9 @@
             ui.pause.classList.add('hidden');
             ui.over.classList.add('hidden');
             ui.phone.classList.add('hidden');
+            ui.sandboxControls.classList.add('hidden');
             ui.bossHud.classList.remove('show');
+            clearFinalBossDialogue();
           }
           updateOnlineStatus(t('onlineDisconnected'));
         });
@@ -2126,7 +2940,7 @@
           }
           if (!message || typeof message !== 'object') return;
           if (message.type === 'hello' && online.role === 'host') {
-            online.guestName = String(message.name || 'Pilot').slice(0, 18);
+            online.guestName = String(message.name || pageText('pilotDefault')).slice(0, 18);
           } else if (message.type === 'input' && online.role === 'host') {
             online.remoteInput = {
               x: clamp(Number(message.x) || 0, -1, 1),
@@ -2238,7 +3052,7 @@
         const snapshot = {
           type: 'snapshot', state, score, wave, kills, combo, comboTimer, elapsed, shield, weapon, overdriveTimer,
           player, remotePlayer, enemies, bullets, particles, pickups, shockwaves, floatTexts, afterimages,
-          sceneWidth: W, sceneHeight: H, hostName: online.hostName || pilotName(), guestName: online.guestName || 'Pilot',
+          sceneWidth: W, sceneHeight: H, hostName: online.hostName || pilotName(), guestName: online.guestName || pageText('pilotDefault'),
           bossName: ui.bossName.textContent, bossHp: ui.bossFill.style.width
         };
         if (online.channel.bufferedAmount < 500000) sendOnlineMessage(snapshot);
@@ -2267,8 +3081,8 @@
         afterimages = Array.isArray(snapshot.afterimages) ? snapshot.afterimages : [];
         online.sceneWidth = Number(snapshot.sceneWidth) || W;
         online.sceneHeight = Number(snapshot.sceneHeight) || H;
-        online.hostName = String(snapshot.hostName || 'Pilot').slice(0, 18);
-        online.guestName = String(snapshot.guestName || 'Pilot').slice(0, 18);
+        online.hostName = String(snapshot.hostName || pageText('pilotDefault')).slice(0, 18);
+        online.guestName = String(snapshot.guestName || pageText('pilotDefault')).slice(0, 18);
         updateBestScore(score);
         ui.bossName.textContent = snapshot.bossName || '';
         ui.bossFill.style.width = snapshot.bossHp || '100%';
@@ -2307,25 +3121,76 @@
         ui.signalAction.textContent = t('createInvite');
       }
 
-      function start(nextMode) {
-        mode = nextMode;
+      function showBoostSelection(nextMode) {
+        pendingStartMode = nextMode;
+        pendingBoostId = null;
+        ui.boostGrid.replaceChildren();
+        STARTING_BOOSTS.forEach((boost, index) => {
+          const card = document.createElement('button');
+          const name = document.createElement('b');
+          const effect = document.createElement('small');
+          card.type = 'button';
+          card.className = 'boost-card';
+          card.dataset.boostId = boost.id;
+          card.setAttribute('aria-pressed', 'false');
+          name.textContent = pageText('boostNames', index);
+          effect.textContent = pageText('boostEffects', index);
+          card.append(name, effect);
+          card.addEventListener('click', () => {
+            pendingBoostId = boost.id;
+            ui.boostGrid.querySelectorAll('.boost-card').forEach((item) => {
+              const selected = item.dataset.boostId === pendingBoostId;
+              item.classList.toggle('selected', selected);
+              item.setAttribute('aria-pressed', String(selected));
+            });
+            ui.boostConfirm.disabled = false;
+          });
+          ui.boostGrid.appendChild(card);
+        });
+        ui.boostConfirm.disabled = true;
+        ui.menu.classList.add('hidden');
+        ui.over.classList.add('hidden');
+        ui.boostOverlay.classList.remove('hidden');
+      }
+
+      function start(nextMode, boostId) {
+        const selectedBoost = STARTING_BOOSTS.find((boost) => boost.id === boostId);
+        if (!selectedBoost) {
+          showBoostSelection(nextMode);
+          return;
+        }
+        activeBoost = selectedBoost;
+        sandboxMode = nextMode === 'sandbox';
+        mode = sandboxMode ? 'pc' : nextMode;
         reset();
         state = 'playing';
         BossTrack.start();
         Music.stop();
         Music.setIntensity(1);
+        ui.boostOverlay.classList.add('hidden');
         ui.menu.classList.add('hidden');
         ui.over.classList.add('hidden');
         ui.pause.classList.add('hidden');
         ui.phone.classList.toggle('hidden', mode !== 'phone');
+        ui.sandboxControls.classList.toggle('hidden', !sandboxMode);
         pointer.down = false;
         resetJoy();
-        announce(mode === 'phone' ? t('phoneActive') : t('pcActive'));
+        const startNotice = sandboxMode ? t('sandboxActive') : mode === 'phone' ? t('phoneActive') : t('pcActive');
+        announce(`${startNotice} · ${t('boostSelected', { name: pageText('boostNames', STARTING_BOOSTS.indexOf(selectedBoost)) })}`);
+      }
+
+      function cancelBoostSelection() {
+        pendingStartMode = null;
+        pendingBoostId = null;
+        ui.boostOverlay.classList.add('hidden');
+        if (state === 'over') ui.over.classList.remove('hidden');
+        else ui.menu.classList.remove('hidden');
       }
 
       function togglePause() {
         if (state === 'playing') {
           state = 'paused';
+          if (window.speechSynthesis) window.speechSynthesis.pause();
           Music.stop();
           BossTrack.pause();
           ui.pause.classList.remove('hidden');
@@ -2333,6 +3198,7 @@
           resetJoy();
         } else if (state === 'paused') {
           state = 'playing';
+          if (window.speechSynthesis) window.speechSynthesis.resume();
           BossTrack.resume();
           ui.pause.classList.add('hidden');
           last = performance.now();
@@ -2349,6 +3215,8 @@
 
       function returnToMenu() {
         state = 'menu';
+        sandboxMode = false;
+        clearFinalBossDialogue();
         disconnectOnline();
         BossTrack.stop();
         Music.start('menu');
@@ -2438,10 +3306,10 @@
         else { x = -pad; y = Math.random() * H; }
 
         const scale = 1 + (wave - 1) * 0.025;
-        const bossIndex = kind === 'boss'
-          ? (Math.floor(wave / 4) - 1) % BOSS_ARCHETYPES.length
-          : -1;
+        const bossIndex = kind === 'boss' ? bossIndexForWave(wave) : -1;
         const bossArchetype = bossIndex >= 0 ? BOSS_ARCHETYPES[bossIndex] : null;
+        const localizedBossName = bossIndex >= 0 ? pageText('bossNames', bossIndex) : '';
+        const entranceDuration = bossIndex === FINAL_BOSS_INDEX ? 10 : 1.6;
 
         const preset = {
           scout:  [15, 2.2, '#ff738c', 132],
@@ -2459,12 +3327,13 @@
           : Math.round(baseHp * (1 + (wave - 1) * 0.12) * 10) / 10;
 
         if (kind === 'boss') {
+          clearFinalBossDialogue();
           Sound.bossAlert();
           Music.stop();
           BossTrack.start();
           Music.setTheme('boss');
-          announce(t('bossWarning', { name: bossArchetype.name }));
-          ui.bossName.textContent = `${t('sector')} ${wave} ${bossArchetype.name}`;
+          announce(bossIndex === FINAL_BOSS_INDEX ? t('finalBossWarning') : t('bossWarning', { name: localizedBossName }));
+          ui.bossName.textContent = `${t('sector')} ${wave} ${localizedBossName}`;
           ui.bossHud.classList.add('show');
         }
 
@@ -2480,7 +3349,20 @@
           fire: 1.2 + Math.random() * 1.1,
           flash: 0,
           aimAngle: 0,
-          charging: 0
+          charging: 0,
+          specialTimer: 7,
+          specialPhase: 0,
+          singularityPull: 0,
+          abilityTimer: 4.5 + Math.max(0, bossIndex) * 0.12,
+          abilityCharge: 0,
+          abilityPull: 0,
+          dialogueLine: -1,
+          entranceTimer: entranceDuration,
+          entranceDuration,
+          laserTimer: 4.5,
+          laserCharge: 0,
+          laserAngle: 0,
+          laserBeam: 0
         });
       }
 
@@ -2520,12 +3402,12 @@
             team: 'p',
             owner,
             homing: weapon >= 5 && (i === 0 || i === count - 1),
-            damage: (1 + (weapon - 1) * 0.42) * selectedClass.stat.damage,
+            damage: (1 + (weapon - 1) * 0.42) * selectedClass.stat.damage * boostStat('damage', 1),
             color: overdriveTimer > 0 ? colors.gold : (weapon >= 4 ? colors.green : colors.cyan)
           });
         }
 
-        const baseCool = Math.max(0.085, (0.21 - (weapon - 1) * 0.022) * selectedClass.stat.cooldown);
+        const baseCool = Math.max(0.085, (0.21 - (weapon - 1) * 0.022) * selectedClass.stat.cooldown * boostStat('cooldown', 1));
         ship.cool = overdriveTimer > 0 ? baseCool * 0.62 : baseCool;
         Sound.shoot(weapon);
         burst(ship.x + Math.cos(a) * 18, ship.y + Math.sin(a) * 18, colors.cyan, 3, 45);
@@ -2555,10 +3437,11 @@
         // Heavy damage to all active enemies
         for (let i = enemies.length - 1; i >= 0; i--) {
           const e = enemies[i];
+          if (e.type === 'boss' && e.entranceTimer > 0) continue;
           const selectedClass = getSelectedClass();
           const dmg = e.type === 'boss'
-            ? e.max * 0.18 * (selectedClass.stat.bossDamage || 1)
-            : 12 * selectedClass.stat.damage;
+            ? e.max * 0.18 * (selectedClass.stat.bossDamage || 1) * boostStat('damage', 1)
+            : 12 * selectedClass.stat.damage * boostStat('damage', 1);
           e.health -= dmg;
           e.flash = 0.16;
           addFloatText(e.x, e.y - e.r, `-${Math.round(dmg)}`, colors.magenta);
@@ -2587,6 +3470,7 @@
         updateChallenge('maxCombo', combo);
 
         const isBoss = enemyRef.type === 'boss';
+        awardBattlePassXp(isBoss ? 60 : 8);
         Sound.explode(isBoss || enemyRef.type === 'brute');
         burst(enemyRef.x, enemyRef.y, enemyRef.color, isBoss ? 48 : 20, isBoss ? 250 : 185);
         addShockwave(enemyRef.x, enemyRef.y, enemyRef.r * 2.6, enemyRef.color);
@@ -2613,9 +3497,17 @@
 
         if (isBoss) {
           ui.bossHud.classList.remove('show');
-          wave += 1;
+          clearFinalBossDialogue();
+          if (enemyRef.bossIndex === FINAL_BOSS_INDEX) {
+            finalBossDefeated = true;
+            wave = MAX_WAVE;
+          } else {
+            wave = Math.min(MAX_WAVE, wave + 1);
+          }
           shake = 16;
-          announce(t('bossDestroyed', { wave }));
+          announce(enemyRef.bossIndex === FINAL_BOSS_INDEX
+            ? t('finalBossDefeated')
+            : t('bossDestroyed', { wave, name: pageText('bossNames', enemyRef.bossIndex) }));
           runChallenges.bosses = (runChallenges.bosses || 0) + 1;
           updateChallenge('bosses', runChallenges.bosses);
         }
@@ -2625,15 +3517,16 @@
         refreshHud();
       }
 
-      function damagePlayer(target = player) {
+      function damagePlayer(target = player, shieldDamage = 34, hullDamage = 1) {
+        if (sandboxMode) return;
         if (target.invuln > 0 || state !== 'playing') return;
         if (target === player) runChallenges.damageTaken = true;
 
         shieldRegenDelay = 3.2;
 
         if (shield > 0) {
-          const absorbed = Math.min(shield, 34);
-          shield = Math.max(0, shield - 34);
+          const absorbed = Math.min(shield, shieldDamage);
+          shield = Math.max(0, shield - shieldDamage);
           target.invuln = 0.85;
           shake = 7;
           Sound.shieldHit();
@@ -2642,7 +3535,7 @@
           addFloatText(target.x, target.y - 22, t('shieldHitLabel', { amount: absorbed }), colors.cyan);
           if (shield === 0) announce(t('shieldDepleted'));
         } else {
-          player.lives -= 1;
+          player.lives = Math.max(0, player.lives - hullDamage);
           target.invuln = 1.35;
           combo = 1;
           comboTimer = 0;
@@ -2650,14 +3543,15 @@
           Sound.explode(true);
           burst(target.x, target.y, colors.red, 26, 210);
           addShockwave(target.x, target.y, 64, colors.red);
-          addFloatText(target.x, target.y - 22, t('hullHitLabel'), colors.red);
-          announce(t('hullDamaged'));
+          addFloatText(target.x, target.y - 22, hullDamage < 1 ? t('bossLaserHullHit') : t('hullHitLabel'), colors.red);
+          announce(hullDamage < 1 ? t('bossLaserHullHit') : t('hullDamaged'));
         }
 
         refreshHud();
 
         if (player.lives <= 0) {
           state = 'over';
+          clearFinalBossDialogue();
           if (!runChallenges.damageTaken) addChallenge('perfectRuns', 1);
           if (online.connected) addChallenge('coopRuns', 1);
           Sound.gameOver();
@@ -2727,26 +3621,30 @@
 
         if (shieldRegenDelay > 0) {
           shieldRegenDelay -= dt;
-        } else if (shield < 100) {
-          shield = Math.min(100, shield + 7.5 * dt);
+        } else if (shield < getMaxShield()) {
+          shield = Math.min(getMaxShield(), shield + 7.5 * dt);
         }
 
         // Enemy spawning
         const hasBoss = enemies.some((e) => e.type === 'boss');
-        spawnTimer -= dt;
+        if (!hasBoss) {
+          spawnTimer -= dt;
 
-        if (spawnTimer <= 0 && enemies.length < Math.min(14, 5 + Math.ceil(wave / 2))) {
-          spawnTimer = Math.max(0.75, 1.65 - wave * 0.025) + Math.random() * 0.55;
+          if (spawnTimer <= 0 && enemies.length < Math.min(14, 5 + Math.ceil(wave / 2))) {
+            spawnTimer = Math.max(0.75, 1.65 - wave * 0.025) + Math.random() * 0.55;
 
-          if (wave % 4 === 0 && !hasBoss) {
-            spawnEnemy('boss');
-          } else {
-            let kind = 'scout';
-            const r = Math.random();
-            if (wave >= 2 && r > 0.62) kind = 'zig';
-            if (wave >= 3 && r > 0.80) kind = 'sniper';
-            if (wave >= 4 && r > 0.90) kind = 'brute';
-            spawnEnemy(kind);
+            if (wave === MAX_WAVE) {
+              if (!finalBossDefeated) spawnEnemy('boss');
+            } else if (isBossWave(wave)) {
+              spawnEnemy('boss');
+            } else if (wave < MAX_WAVE) {
+              let kind = 'scout';
+              const r = Math.random();
+              if (wave >= 2 && r > 0.62) kind = 'zig';
+              if (wave >= 3 && r > 0.80) kind = 'sniper';
+              if (wave >= 4 && r > 0.90) kind = 'brute';
+              spawnEnemy(kind);
+            }
           }
         }
 
@@ -2854,6 +3752,10 @@
             let hit = false;
             for (const e of enemies) {
               if (Math.hypot(e.x - b.x, e.y - b.y) < e.r + b.r) {
+                if (e.type === 'boss' && e.entranceTimer > 0) {
+                  hit = true;
+                  break;
+                }
                 e.health -= b.damage;
                 e.flash = 0.08;
                 burst(b.x, b.y, e.color, 3, 55);
@@ -2899,14 +3801,26 @@
           if (e.type === 'boss') {
             const archetype = BOSS_ARCHETYPES[e.bossIndex] || BOSS_ARCHETYPES[0];
             const pattern = e.bossIndex;
+            e.entranceTimer = Math.max(0, e.entranceTimer - dt);
+            if (e.bossIndex === FINAL_BOSS_INDEX && e.entranceTimer > 0) {
+              const dialogueLine = Math.min(2, Math.floor((1 - e.entranceTimer / e.entranceDuration) * 3));
+              if (dialogueLine !== e.dialogueLine) {
+                e.dialogueLine = dialogueLine;
+                showFinalBossDialogue(dialogueLine);
+              }
+            } else if (e.bossIndex === FINAL_BOSS_INDEX && e.dialogueLine !== -1) {
+              e.dialogueLine = -1;
+              clearFinalBossDialogue();
+            }
             const targetX = W * 0.5 + Math.sin(e.phase * (0.32 + (pattern % 5) * 0.09)) * (W * (0.18 + (pattern % 4) * 0.035));
-            const targetY = Math.min(H * (0.18 + (pattern % 4) * 0.035), 175) + Math.cos(e.phase * (0.48 + (pattern % 3) * 0.14)) * (24 + (pattern % 4) * 8);
+            const targetY = Math.max(archetype.radius + 175,
+              Math.min(H * (0.18 + (pattern % 4) * 0.035), 175) + Math.cos(e.phase * (0.48 + (pattern % 3) * 0.14)) * (24 + (pattern % 4) * 8));
             e.x += (targetX - e.x) * 1.6 * dt;
             e.y += (targetY - e.y) * 1.6 * dt;
 
-            e.fire -= dt;
+            if (e.entranceTimer <= 0) e.fire -= dt;
             const enraged = e.health < e.max * 0.45;
-            if (e.fire <= 0) {
+            if (e.entranceTimer <= 0 && e.fire <= 0) {
               const difficulty = 1 + (wave - 4) * 0.008;
               const spokes = archetype.spokes + (enraged ? 4 : 0);
               for (let n = 0; n < spokes; n++) {
@@ -2929,6 +3843,108 @@
                 });
               }
               e.fire = Math.max(0.45, (enraged ? 1.15 : 1.55) / (1 + (wave - 4) * 0.015));
+            }
+
+            if (e.abilityPull > 0) {
+              e.abilityPull = Math.max(0, e.abilityPull - dt);
+              const pullTargets = remotePlayer ? [player, remotePlayer] : [player];
+              for (const target of pullTargets) {
+                const pullX = e.x - target.x;
+                const pullY = e.y - target.y;
+                const pullDistance = Math.hypot(pullX, pullY) || 1;
+                if (pullDistance < 480) {
+                  target.x = clamp(target.x + pullX / pullDistance * 70 * dt, 22, W - 22);
+                  target.y = clamp(target.y + pullY / pullDistance * 70 * dt, 22, H - 22);
+                }
+              }
+            }
+
+            if (e.bossIndex === FINAL_BOSS_INDEX && e.entranceTimer <= 0) {
+              e.specialTimer -= dt;
+              if (e.specialTimer <= 0) {
+                e.specialPhase += 1;
+                e.specialTimer = enraged ? 6.5 : 8.5;
+                if (e.specialPhase % 2 === 1) {
+                  e.singularityPull = 2.4;
+                  addShockwave(e.x, e.y, Math.max(W, H) * 0.7, '#ef4444');
+                  announce(t('bossGravity'));
+                } else {
+                  announce(t('bossRiftBurst'));
+                  const bulletCount = enraged ? 24 : 18;
+                  for (let n = 0; n < bulletCount; n++) {
+                    const angle = e.phase + n * Math.PI * 2 / bulletCount;
+                    bullets.push({
+                      x: e.x, y: e.y,
+                      vx: Math.cos(angle) * 255,
+                      vy: Math.sin(angle) * 255,
+                      r: 5.5, team: 'e', color: '#fb3155'
+                    });
+                  }
+                  for (let n = -1; n <= 1; n++) {
+                    const angle = toPlayer + n * 0.16;
+                    bullets.push({
+                      x: e.x, y: e.y,
+                      vx: Math.cos(angle) * 390,
+                      vy: Math.sin(angle) * 390,
+                      r: 6, team: 'e', color: '#ff8b8b'
+                    });
+                  }
+                }
+              }
+
+              if (e.singularityPull > 0) {
+                e.singularityPull = Math.max(0, e.singularityPull - dt);
+                const pullTargets = remotePlayer ? [player, remotePlayer] : [player];
+                for (const target of pullTargets) {
+                  const pullX = e.x - target.x;
+                  const pullY = e.y - target.y;
+                  const pullDistance = Math.hypot(pullX, pullY) || 1;
+                  if (pullDistance < 560) {
+                    target.x = clamp(target.x + pullX / pullDistance * 105 * dt, 22, W - 22);
+                    target.y = clamp(target.y + pullY / pullDistance * 105 * dt, 22, H - 22);
+                  }
+                }
+              }
+
+              e.laserBeam = Math.max(0, e.laserBeam - dt);
+              if (e.laserCharge > 0) {
+                e.laserCharge = Math.max(0, e.laserCharge - dt);
+                if (e.laserCharge === 0) {
+                  const laserReach = Math.hypot(W, H) * 1.5;
+                  const targets = remotePlayer ? [player, remotePlayer] : [player];
+                  for (const target of targets) {
+                    const targetX = target.x - e.x;
+                    const targetY = target.y - e.y;
+                    const alongBeam = targetX * Math.cos(e.laserAngle) + targetY * Math.sin(e.laserAngle);
+                    const acrossBeam = Math.abs(targetX * Math.sin(e.laserAngle) - targetY * Math.cos(e.laserAngle));
+                    if (alongBeam > 0 && alongBeam < laserReach && acrossBeam < target.r + 42) {
+                      damagePlayer(target, 12, 0.8);
+                    }
+                  }
+                  e.laserBeam = 0.24;
+                  e.laserTimer = enraged ? 5.8 : 8.5;
+                  announce(t('bossLaserFire'));
+                }
+              } else {
+                e.laserTimer -= dt;
+                if (e.laserTimer <= 0) {
+                  e.laserAngle = toPlayer;
+                  e.laserCharge = enraged ? 0.95 : 1.35;
+                  announce(t('bossLaserCharge'));
+                }
+              }
+            } else if (e.bossIndex !== FINAL_BOSS_INDEX && e.entranceTimer <= 0) {
+              if (e.abilityCharge > 0) {
+                e.abilityCharge = Math.max(0, e.abilityCharge - dt);
+                if (e.abilityCharge === 0) performBossAbility(e, targetPlayer, enraged);
+              } else {
+                e.abilityTimer -= dt;
+                if (e.abilityTimer <= 0) {
+                  e.abilityTimer = BOSS_ABILITY_COOLDOWNS[e.bossIndex] * (enraged ? 0.72 : 1);
+                  e.abilityCharge = 0.85;
+                  announce(t('bossAbilityWarning', { name: pageText('bossNames', e.bossIndex) }));
+                }
+              }
             }
 
             // Update Boss HUD
@@ -2995,7 +4011,7 @@
               enemies.splice(i, 1);
               burst(e.x, e.y, e.color, 14, 150);
             }
-            damagePlayer(collisionTarget);
+            if (e.type !== 'boss' || e.entranceTimer <= 0) damagePlayer(collisionTarget);
           }
         }
 
@@ -3024,7 +4040,7 @@
             Sound.pickup();
             if (p.type === 'heal') {
               player.lives = Math.min(8, player.lives + 1);
-              shield = Math.min(100, shield + 35);
+              shield = Math.min(getMaxShield(), shield + 35);
               addChallenge('pickups', 1);
               addFloatText(p.x, p.y, t('lifeShieldPickup'), colors.green);
               announce(t('hullRestored'));
@@ -3096,7 +4112,7 @@
         }
 
         // Wave progression (non-boss waves advance by score threshold)
-        if (!hasBoss && score >= 320 * wave * (1 + wave * 0.15)) {
+        if (!sandboxMode && wave < MAX_WAVE && !hasBoss && score >= 320 * wave * (1 + wave * 0.15)) {
           wave += 1;
           announce(t('waveAnnounce', { wave }));
         }
@@ -3242,32 +4258,137 @@
             ctx.restore();
           }
 
+          if (e.type === 'boss' && e.entranceTimer > 0) {
+            const progress = 1 - e.entranceTimer / e.entranceDuration;
+            ctx.save();
+            ctx.globalAlpha = 0.3 + progress * 0.7;
+            ctx.strokeStyle = e.color;
+            ctx.shadowColor = e.color;
+            ctx.shadowBlur = 28;
+            ctx.lineWidth = 3 + progress * 3;
+            ctx.setLineDash([12, 8]);
+            ctx.beginPath();
+            ctx.arc(e.x, e.y, e.r * (1.2 + (1 - progress) * 1.1), elapsed * 2, elapsed * 2 + Math.PI * 1.65);
+            ctx.stroke();
+            ctx.restore();
+          }
+
+          if (e.type === 'boss' && e.abilityCharge > 0) {
+            const chargeProgress = 1 - e.abilityCharge / 0.85;
+            ctx.save();
+            ctx.globalAlpha = 0.3 + chargeProgress * 0.6;
+            ctx.strokeStyle = e.color;
+            ctx.shadowColor = e.color;
+            ctx.shadowBlur = 22;
+            ctx.lineWidth = 2 + chargeProgress * 4;
+            ctx.beginPath();
+            ctx.arc(e.x, e.y, e.r * (1.2 + chargeProgress * 0.45), 0, Math.PI * 2);
+            ctx.stroke();
+            ctx.restore();
+          }
+
+          if (e.type === 'boss' && e.bossIndex === FINAL_BOSS_INDEX && (e.laserCharge > 0 || e.laserBeam > 0)) {
+            const firing = e.laserBeam > 0;
+            const laserReach = Math.hypot(W, H) * 1.5;
+            const endX = e.x + Math.cos(e.laserAngle) * laserReach;
+            const endY = e.y + Math.sin(e.laserAngle) * laserReach;
+            ctx.save();
+            ctx.globalAlpha = firing ? clamp(e.laserBeam / 0.24, 0, 1) : 0.28 + (1 - e.laserCharge / 1.35) * 0.62;
+            ctx.strokeStyle = firing ? '#fff1f2' : '#fb3155';
+            ctx.shadowColor = '#fb3155';
+            ctx.shadowBlur = firing ? 90 : 36;
+            ctx.lineWidth = firing ? 48 : 14;
+            if (!firing) ctx.setLineDash([12, 9]);
+            ctx.beginPath();
+            ctx.moveTo(e.x, e.y);
+            ctx.lineTo(endX, endY);
+            ctx.stroke();
+            ctx.restore();
+          }
+
           ctx.save();
           ctx.translate(e.x, e.y);
           ctx.rotate(e.type === 'boss' ? Math.sin(e.phase * 0.3) * 0.25 : e.phase * 0.3);
 
+          if (e.type === 'boss' && e.entranceTimer > 0) {
+            const progress = 1 - e.entranceTimer / e.entranceDuration;
+            const scale = 0.35 + progress * 0.65;
+            ctx.globalAlpha = 0.25 + progress * 0.75;
+            ctx.scale(scale, scale);
+          }
+
           const drawColor = e.flash > 0 ? '#ffffff' : e.color;
           ctx.shadowBlur = e.type === 'boss' ? 30 : 18;
           ctx.shadowColor = drawColor;
-          ctx.fillStyle = drawColor;
 
-          ctx.beginPath();
-          const points = e.type === 'boss'
-            ? (BOSS_ARCHETYPES[e.bossIndex] || BOSS_ARCHETYPES[0]).points
-            : e.type === 'brute' ? 8 : e.type === 'sniper' ? 4 : 6;
-          for (let j = 0; j < points; j++) {
-            const a = j * ((Math.PI * 2) / points);
-            const rr = e.r * (j % 2 ? (e.type === 'sniper' ? 0.55 : 0.76) : 1);
-            if (j === 0) ctx.moveTo(Math.cos(a) * rr, Math.sin(a) * rr);
-            else ctx.lineTo(Math.cos(a) * rr, Math.sin(a) * rr);
+          if (e.type === 'boss' && e.bossIndex === FINAL_BOSS_INDEX) {
+            ctx.rotate(e.phase * 0.12);
+            ctx.fillStyle = '#450a16';
+            ctx.strokeStyle = '#fb3155';
+            ctx.lineWidth = 2.5;
+            ctx.beginPath();
+            for (let point = 0; point < 20; point++) {
+              const angle = point * Math.PI * 2 / 20;
+              const radius = e.r * (point % 2 === 0 ? 1.16 : 0.9);
+              const x = Math.cos(angle) * radius;
+              const y = Math.sin(angle) * radius;
+              if (point === 0) ctx.moveTo(x, y);
+              else ctx.lineTo(x, y);
+            }
+            ctx.closePath();
+            ctx.fill();
+            ctx.stroke();
+
+            const portal = ctx.createRadialGradient(0, 0, e.r * 0.18, 0, 0, e.r * 1.12);
+            portal.addColorStop(0, '#000000');
+            portal.addColorStop(0.55, '#08030a');
+            portal.addColorStop(0.72, '#7f1d1d');
+            portal.addColorStop(0.88, '#fb3155');
+            portal.addColorStop(1, 'rgba(239, 68, 68, 0)');
+            ctx.fillStyle = portal;
+            ctx.beginPath();
+            ctx.arc(0, 0, e.r * 1.12, 0, Math.PI * 2);
+            ctx.fill();
+
+            ctx.shadowBlur = 0;
+            ctx.strokeStyle = '#ff6b6b';
+            ctx.lineWidth = 2;
+            for (let ring = 0; ring < 3; ring++) {
+              ctx.beginPath();
+              ctx.ellipse(0, 0, e.r * (0.82 + ring * 0.16), e.r * (0.32 + ring * 0.08), e.phase * 0.12 + ring, 0, Math.PI * 2);
+              ctx.stroke();
+            }
+            ctx.fillStyle = '#000000';
+            ctx.beginPath();
+            ctx.arc(0, 0, e.r * 0.52, 0, Math.PI * 2);
+            ctx.fill();
+
+            ctx.shadowColor = '#ff263f';
+            ctx.shadowBlur = 22;
+            ctx.fillStyle = '#ff263f';
+            ctx.beginPath();
+            ctx.ellipse(0, 0, e.r * 0.1, e.r * 0.28, e.phase * 0.18, 0, Math.PI * 2);
+            ctx.fill();
+          } else {
+            ctx.fillStyle = drawColor;
+            ctx.beginPath();
+            const points = e.type === 'boss'
+              ? (BOSS_ARCHETYPES[e.bossIndex] || BOSS_ARCHETYPES[0]).points
+              : e.type === 'brute' ? 8 : e.type === 'sniper' ? 4 : 6;
+            for (let j = 0; j < points; j++) {
+              const a = j * ((Math.PI * 2) / points);
+              const rr = e.r * (j % 2 ? (e.type === 'sniper' ? 0.55 : 0.76) : 1);
+              if (j === 0) ctx.moveTo(Math.cos(a) * rr, Math.sin(a) * rr);
+              else ctx.lineTo(Math.cos(a) * rr, Math.sin(a) * rr);
+            }
+            ctx.closePath();
+            ctx.fill();
+
+            ctx.shadowBlur = 0;
+            ctx.strokeStyle = '#ffffffaa';
+            ctx.lineWidth = e.type === 'boss' ? 2.5 : 1.6;
+            ctx.stroke();
           }
-          ctx.closePath();
-          ctx.fill();
-
-          ctx.shadowBlur = 0;
-          ctx.strokeStyle = '#ffffffaa';
-          ctx.lineWidth = e.type === 'boss' ? 2.5 : 1.6;
-          ctx.stroke();
           ctx.restore();
 
           // Mini health bar for non-boss damaged enemies
@@ -3510,8 +4631,52 @@
       });
 
       // Menu & HUD Buttons
+      $('boostConfirmBtn').addEventListener('click', () => {
+        if (!pendingStartMode || !pendingBoostId) return;
+        const nextMode = pendingStartMode;
+        const boostId = pendingBoostId;
+        pendingStartMode = null;
+        pendingBoostId = null;
+        start(nextMode, boostId);
+      });
+      $('boostCancelBtn').addEventListener('click', cancelBoostSelection);
       $('pcModeBtn').addEventListener('click', () => start('pc'));
       $('phoneModeBtn').addEventListener('click', () => start('phone'));
+      $('sandboxModeBtn').addEventListener('click', () => start('sandbox'));
+      $('sandboxSetWaveBtn').addEventListener('click', () => {
+        if (!sandboxMode || state !== 'playing') return;
+        clearFinalBossDialogue();
+        wave = clamp(Math.floor(Number($('sandboxWaveInput').value) || 1), 1, MAX_WAVE);
+        $('sandboxWaveInput').value = wave;
+        finalBossDefeated = false;
+        enemies = [];
+        bullets = [];
+        ui.bossHud.classList.remove('show');
+        spawnTimer = 1.6;
+        if (wave === MAX_WAVE || isBossWave(wave)) spawnEnemy('boss');
+        else announce(t('waveAnnounce', { wave }));
+        refreshHud();
+      });
+      $('sandboxSpawnEnemyBtn').addEventListener('click', () => {
+        if (sandboxMode && state === 'playing') spawnEnemy($('sandboxEnemySelect').value);
+      });
+      $('sandboxSpawnBossBtn').addEventListener('click', () => {
+        if (!sandboxMode || state !== 'playing') return;
+        if (enemies.some((enemy) => enemy.type === 'boss')) {
+          announce(t('sandboxBossExists'));
+          return;
+        }
+        finalBossDefeated = false;
+        spawnEnemy('boss');
+      });
+      $('sandboxHealBtn').addEventListener('click', () => {
+        if (!sandboxMode || state !== 'playing' || !player) return;
+        player.lives = getSelectedClass().stat.lives;
+        player.invuln = 1;
+        shield = getSelectedClass().stat.shield;
+        announce(t('sandboxRestored'));
+        refreshHud();
+      });
       $('hostOnlineBtn').addEventListener('click', createOffer);
       $('joinOnlineBtn').addEventListener('click', () => {
         try {
