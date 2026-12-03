@@ -27,8 +27,8 @@
       width: 100%;
       height: 100%;
       overflow: hidden;
-      background: #ff0000;
-      color: #2600ff;
+      background: #030914;
+      color: #effaff;
       font-family: Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
       overscroll-behavior: none;
     }
@@ -378,6 +378,160 @@
     .online-status {
       min-height: 18px;
       overflow-wrap: anywhere;
+    }
+
+    .arsenal-panel {
+      max-width: 480px;
+      margin: 16px auto 0;
+      padding: 14px;
+      border: 1px solid #ffffff20;
+      border-radius: 14px;
+      background: #ffffff08;
+      text-align: left;
+    }
+
+    .arsenal-panel h2 {
+      margin: 0 0 10px;
+      font-size: 15px;
+      letter-spacing: .06em;
+    }
+
+    .challenges-panel {
+      max-width: 480px;
+      margin: 16px auto 0;
+      padding: 14px;
+      border: 1px solid rgba(255, 209, 102, 0.18);
+      border-radius: 14px;
+      background: #ffffff08;
+      text-align: left;
+    }
+
+    .challenges-panel h2 {
+      margin: 0 0 10px;
+      font-size: 15px;
+      letter-spacing: .06em;
+      color: var(--gold);
+    }
+
+    #challengeGrid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 7px;
+    }
+
+    .challenge-chip {
+      min-height: 58px;
+      border: 1px solid rgba(255, 209, 102, 0.14);
+      border-radius: 10px;
+      background: rgba(7, 19, 31, 0.72);
+      padding: 7px;
+      font-size: 10px;
+      color: #bfeaff;
+    }
+
+    .challenge-chip.done {
+      border-color: rgba(126, 242, 154, 0.48);
+      background: rgba(34, 100, 62, 0.22);
+    }
+
+    .challenge-chip b {
+      display: block;
+      color: var(--gold);
+      font-size: 11px;
+      margin-bottom: 4px;
+    }
+
+    .challenge-chip.done b {
+      color: var(--green);
+    }
+
+    #arsenalGrid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 7px;
+    }
+
+    .arsenal-chip {
+      min-height: 48px;
+      border: 1px solid rgba(142, 240, 255, 0.16);
+      border-radius: 10px;
+      background: rgba(7, 19, 31, 0.72);
+      color: #bfeaff;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding: 7px;
+      font-size: 10px;
+      line-height: 1.2;
+    }
+
+    .arsenal-chip b {
+      color: var(--cyan);
+      font-size: 13px;
+      margin-bottom: 2px;
+    }
+
+    .classes-panel {
+      max-width: 480px;
+      margin: 16px auto 0;
+      padding: 14px;
+      border: 1px solid rgba(232, 121, 249, 0.22);
+      border-radius: 14px;
+      background: #ffffff08;
+      text-align: left;
+    }
+
+    .classes-panel h2 {
+      margin: 0 0 10px;
+      font-size: 15px;
+      letter-spacing: .06em;
+      color: #e8a7f5;
+    }
+
+    #classGrid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 7px;
+    }
+
+    .class-card {
+      min-height: 76px;
+      border: 1px solid rgba(232, 121, 249, 0.16);
+      border-radius: 10px;
+      background: rgba(7, 19, 31, 0.72);
+      color: #d8edfa;
+      padding: 8px;
+      font: inherit;
+      text-align: left;
+      cursor: pointer;
+      position: relative;
+    }
+
+    .class-card.selected {
+      border-color: var(--cyan);
+      box-shadow: inset 0 0 18px rgba(142, 240, 255, 0.08);
+    }
+
+    .class-card.locked {
+      filter: grayscale(0.7);
+      opacity: 0.58;
+      cursor: not-allowed;
+    }
+
+    .class-card b {
+      display: block;
+      color: #e8a7f5;
+      margin-bottom: 4px;
+    }
+
+    .class-card small {
+      display: block;
+      color: #9eb8c9;
+      line-height: 1.25;
+    }
+
+    @media (max-width: 620px) {
+      #arsenalGrid { grid-template-columns: repeat(2, 1fr); }
     }
 
     .leaderboard-panel h2 {
@@ -799,8 +953,24 @@
         <div class="action-row">
           <button class="action" id="signalActionBtn" data-i18n="createInvite">Create invite</button>
           <button class="action secondary" id="copySignalBtn" data-i18n="copyText">Copy text</button>
+          <button class="action secondary" id="reconnectOnlineBtn" type="button">Reconnect</button>
         </div>
         <div id="onlineStatus" class="online-status" aria-live="polite"></div>
+      </div>
+
+      <div class="arsenal-panel">
+        <h2>Galaxy Arsenal · 20 upgrades</h2>
+        <div id="arsenalGrid"></div>
+      </div>
+
+      <div class="classes-panel">
+        <h2>Interceptor Classes</h2>
+        <div id="classGrid"></div>
+      </div>
+
+      <div class="challenges-panel">
+        <h2>Challenge Grid · 20 missions</h2>
+        <div id="challengeGrid"></div>
       </div>
 
       <div class="leaderboard-panel">
@@ -879,7 +1049,10 @@
         playerName: $('playerName'),
         signalText: $('signalText'),
         signalAction: $('signalActionBtn'),
-        onlineStatus: $('onlineStatus')
+        onlineStatus: $('onlineStatus'),
+        arsenalGrid: $('arsenalGrid'),
+        challengeGrid: $('challengeGrid'),
+        classGrid: $('classGrid')
       };
 
       // --- Boss soundtrack ---
@@ -1195,6 +1368,8 @@
       // --- State & Persistence ---
       const STORAGE_KEY = 'galaxy_siege_best_v2';
       const LEADERBOARD_KEY = 'galaxy_siege_leaderboard_v1';
+      const CHALLENGE_KEY = 'galaxy_siege_challenges_v1';
+      const CLASS_KEY = 'galaxy_siege_class_v1';
       const NAME_KEY = 'galaxy_siege_pilot_name_v1';
       const LANGUAGE_KEY = 'galaxy_siege_language_v1';
       const TRANSLATIONS = {
@@ -1441,6 +1616,190 @@
       }
       ui.best.textContent = bestScore.toLocaleString();
 
+      const challengeDefinitions = [
+        ['Scout Hunter', 25, 'kills'], ['Ace Pilot', 100, 'kills'], ['Void Hunter', 250, 'kills'],
+        ['Sector Veteran', 10, 'wave'], ['Galaxy Legend', 20, 'wave'], ['Score Seeker', 10000, 'score'],
+        ['Millionaire', 50000, 'score'], ['Boss Breaker', 1, 'bosses'], ['Dreadnought Fleet', 5, 'bosses'],
+        ['Combo Cadet', 10, 'maxCombo'], ['Combo Master', 25, 'maxCombo'], ['EMP Specialist', 10, 'emps'],
+        ['Dash Ace', 25, 'dashes'], ['Collector', 20, 'pickups'], ['Full Arsenal', 5, 'maxWeapon'],
+        ['Shield Bearer', 100, 'shield'], ['Overdrive Elite', 5, 'overdrives'], ['Survivor', 5, 'lives'],
+        ['Perfect Run', 1, 'perfectRuns'], ['Co-op Hero', 1, 'coopRuns']
+      ];
+
+      let challengeProgress = {};
+      let runChallenges = {};
+      try {
+        challengeProgress = JSON.parse(localStorage.getItem(CHALLENGE_KEY) || '{}');
+        if (!challengeProgress || typeof challengeProgress !== 'object') challengeProgress = {};
+      } catch (error) {
+        challengeProgress = {};
+      }
+
+      function saveChallengeProgress() {
+        try {
+          localStorage.setItem(CHALLENGE_KEY, JSON.stringify(challengeProgress));
+        } catch (error) {
+          console.warn('Could not save challenge progress:', error);
+        }
+      }
+
+      function updateChallenge(key, value) {
+        const nextValue = Math.max(Number(challengeProgress[key]) || 0, Math.floor(Number(value) || 0));
+        if (nextValue !== challengeProgress[key]) {
+          challengeProgress[key] = nextValue;
+          saveChallengeProgress();
+          renderChallenges();
+          renderClasses();
+        }
+      }
+
+      function addChallenge(key, amount = 1) {
+        challengeProgress[key] = (Number(challengeProgress[key]) || 0) + amount;
+        saveChallengeProgress();
+        renderChallenges();
+        renderClasses();
+      }
+
+      function renderChallenges() {
+        if (!ui.challengeGrid) return;
+        ui.challengeGrid.replaceChildren();
+        for (let i = 0; i < challengeDefinitions.length; i++) {
+          const [name, target, key] = challengeDefinitions[i];
+          const value = Math.min(Number(challengeProgress[key]) || 0, target);
+          const chip = document.createElement('div');
+          chip.className = `challenge-chip${value >= target ? ' done' : ''}`;
+          chip.innerHTML = `<b>${String(i + 1).padStart(2, '0')} · ${name}${value >= target ? ' ✓' : ''}</b><span>${value.toLocaleString()} / ${target.toLocaleString()}</span>`;
+          ui.challengeGrid.appendChild(chip);
+        }
+      }
+      renderChallenges();
+
+      const galaxyArsenal = [
+        ['01', 'Ion Surge', 'Faster blaster cooldown'],
+        ['02', 'Titan Hull', 'Extra starting armor'],
+        ['03', 'Nova Core', 'Larger blast radius'],
+        ['04', 'Phase Dash', 'Shorter dash recharge'],
+        ['05', 'Plasma Edge', 'Homing plasma bolts'],
+        ['06', 'EMP Echo', 'Faster EMP recharge'],
+        ['07', 'Shield Matrix', 'Auto shield recovery'],
+        ['08', 'Critical Lens', 'Higher critical chance'],
+        ['09', 'Gravity Well', 'Pickup attraction range'],
+        ['10', 'Vortex Drive', 'Boosted movement speed'],
+        ['11', 'Apex Barrel', 'Expanded projectile spread'],
+        ['12', 'Time Warp', 'Longer overdrive'],
+        ['13', 'Rift Magnet', 'More score from pickups'],
+        ['14', 'Bounty Scan', 'More points per enemy'],
+        ['15', 'Stasis Round', 'Enemy slow on impact'],
+        ['16', 'Solar Armor', 'Reduced hull damage'],
+        ['17', 'Phoenix Wing', 'One emergency revive'],
+        ['18', 'Combo Amplifier', 'Slower combo decay'],
+        ['19', 'Quantum Shot', 'Chance to ricochet'],
+        ['20', 'Omega Reactor', 'Stronger elite rewards']
+      ];
+
+      function renderGalaxyArsenal() {
+        if (!ui.arsenalGrid) return;
+        ui.arsenalGrid.replaceChildren();
+        for (const [number, name, effect] of galaxyArsenal) {
+          const chip = document.createElement('div');
+          chip.className = 'arsenal-chip';
+          chip.innerHTML = `<b>${number} · ${name}</b><span>${effect}</span>`;
+          ui.arsenalGrid.appendChild(chip);
+        }
+      }
+      renderGalaxyArsenal();
+
+      const interceptorClasses = [
+        {
+          id: 'balanced',
+          name: 'Nova Vanguard',
+          description: '+10% shield · balanced weapons',
+          unlock: 'Available',
+          stat: { speed: 1, shield: 110, damage: 1, cooldown: 1, dash: 2.2, lives: 5 }
+        },
+        {
+          id: 'glass',
+          name: 'Solar Wraith',
+          description: '+25% damage · 1 less life',
+          unlock: 'Available',
+          stat: { speed: 1.12, shield: 75, damage: 1.25, cooldown: 0.82, dash: 2.05, lives: 4 }
+        },
+        {
+          id: 'tank',
+          name: 'Aegis Titan',
+          description: '+2 lives · -12% movement',
+          unlock: 'Available',
+          stat: { speed: 0.88, shield: 130, damage: 0.9, cooldown: 1.12, dash: 2.4, lives: 7 }
+        },
+        {
+          id: 'hunter',
+          name: 'Void Hunter',
+          description: 'Fast firing · -20% shield',
+          unlock: 'Complete 100 kills',
+          key: 'kills',
+          target: 100,
+          stat: { speed: 1.05, shield: 80, damage: 1.1, cooldown: 0.72, dash: 1.95, lives: 5 }
+        },
+        {
+          id: 'boss',
+          name: 'Dreadnought Slayer',
+          description: '+35% boss damage · EMP slower',
+          unlock: 'Defeat 5 bosses',
+          key: 'bosses',
+          target: 5,
+          stat: { speed: 0.96, shield: 100, damage: 1.15, cooldown: 0.95, dash: 2.2, lives: 5, bossDamage: 1.35, empCooldown: 18 }
+        },
+        {
+          id: 'combo',
+          name: 'Combo Ronin',
+          description: 'Combo bonus · less starting shield',
+          unlock: 'Reach combo x25',
+          key: 'maxCombo',
+          target: 25,
+          stat: { speed: 1.08, shield: 70, damage: 1.05, cooldown: 0.9, dash: 2.0, lives: 5, comboDuration: 6.2 }
+        }
+      ];
+
+      let selectedClassId = 'balanced';
+      try {
+        selectedClassId = localStorage.getItem(CLASS_KEY) || 'balanced';
+      } catch (error) {
+        selectedClassId = 'balanced';
+      }
+      if (!interceptorClasses.some((item) => item.id === selectedClassId)) selectedClassId = 'balanced';
+
+      function isClassUnlocked(interceptorClass) {
+        return !interceptorClass.key || (Number(challengeProgress[interceptorClass.key]) || 0) >= interceptorClass.target;
+      }
+
+      function getSelectedClass() {
+        return interceptorClasses.find((item) => item.id === selectedClassId) || interceptorClasses[0];
+      }
+
+      function renderClasses() {
+        if (!ui.classGrid) return;
+        ui.classGrid.replaceChildren();
+        for (const interceptorClass of interceptorClasses) {
+          const unlocked = isClassUnlocked(interceptorClass);
+          const card = document.createElement('button');
+          card.type = 'button';
+          card.className = `class-card${selectedClassId === interceptorClass.id ? ' selected' : ''}${unlocked ? '' : ' locked'}`;
+          card.disabled = !unlocked;
+          card.innerHTML = `<b>${selectedClassId === interceptorClass.id ? '● ' : ''}${interceptorClass.name}</b><small>${interceptorClass.description}<br>${unlocked ? 'Unlocked' : `Locked · ${interceptorClass.unlock}`}</small>`;
+          card.addEventListener('click', () => {
+            if (!isClassUnlocked(interceptorClass)) return;
+            selectedClassId = interceptorClass.id;
+            try { localStorage.setItem(CLASS_KEY, selectedClassId); } catch (error) {
+              console.warn('Could not save selected class:', error);
+            }
+            renderClasses();
+            announce(`${interceptorClass.name} selected`);
+          });
+          ui.classGrid.appendChild(card);
+        }
+      }
+      renderClasses();
+
       function updateBestScore(value) {
         if (value <= bestScore) return;
         bestScore = Math.floor(value);
@@ -1479,7 +1838,7 @@
       let wave = 1;
       let combo = 1;
       let comboTimer = 0;
-      const COMBO_DURATION = 4.2;
+      let COMBO_DURATION = 4.2;
 
       let weapon = 1;
       let overdriveTimer = 0;
@@ -1498,6 +1857,9 @@
         connected: false,
         signalStep: '',
         snapshotTimer: 0,
+        pingTimer: 0,
+        pingSentAt: 0,
+        pingMs: null,
         sceneWidth: 0,
         sceneHeight: 0,
         hostName: '',
@@ -1574,6 +1936,9 @@
 
       function reset() {
         runStartBest = bestScore;
+        runChallenges = { kills: 0, bosses: 0, emps: 0, dashes: 0, pickups: 0, overdrives: 0, maxCombo: 1, maxWeapon: 1, shield: 100, lives: 5, damageTaken: false };
+        const selectedClass = getSelectedClass();
+        COMBO_DURATION = selectedClass.stat.comboDuration || 4.2;
         BossTrack.stop();
         score = 0;
         kills = 0;
@@ -1582,7 +1947,7 @@
         comboTimer = 0;
         weapon = 1;
         overdriveTimer = 0;
-        shield = 100;
+        shield = selectedClass.stat.shield;
         shieldRegenDelay = 0;
         empCooldown = 0;
         online.remoteInput = { x: 0, y: 0, angle: -Math.PI / 2, fire: false, dash: false, emp: false };
@@ -1601,8 +1966,8 @@
           x: W / 2,
           y: H * 0.72,
           r: 15,
-          speed: 315,
-          lives: 5,
+          speed: 315 * selectedClass.stat.speed,
+          lives: selectedClass.stat.lives,
           invuln: 0,
           cool: 0,
           dashCool: 0,
@@ -1616,8 +1981,8 @@
               x: W / 2,
               y: H * 0.84,
               r: 14,
-              speed: 315,
-              lives: 5,
+              speed: 315 * selectedClass.stat.speed,
+              lives: selectedClass.stat.lives,
               invuln: 0,
               cool: 0,
               dashCool: 0,
@@ -1637,6 +2002,11 @@
         ui.best.textContent = Math.max(bestScore, Math.floor(score)).toLocaleString();
         ui.lives.textContent = player ? Math.max(0, player.lives) : 5;
         ui.wave.textContent = wave;
+        updateChallenge('score', score);
+        updateChallenge('wave', wave);
+        updateChallenge('lives', player ? player.lives : 0);
+        updateChallenge('shield', shield);
+        updateChallenge('maxWeapon', weapon);
         ui.weapon.textContent = [t('blaster'), t('plasma'), t('nova'), t('vortex'), t('apex')][weapon - 1] + (overdriveTimer > 0 ? ' ⚡' : '');
         ui.shield.textContent = `${Math.round(shield)}%`;
         ui.shieldBar.style.width = `${clamp(shield, 0, 100)}%`;
@@ -1648,7 +2018,7 @@
           ui.dashBar.style.width = '100%';
           ui.dashBtn.classList.remove('cooldown');
         } else if (player) {
-          const pct = clamp((1 - player.dashCool / 2.2) * 100, 0, 100);
+          const pct = clamp((1 - player.dashCool / getSelectedClass().stat.dash) * 100, 0, 100);
           ui.dash.textContent = `${player.dashCool.toFixed(1)}s`;
           ui.dashBar.style.width = `${pct}%`;
           ui.dashBtn.classList.add('cooldown');
@@ -1691,8 +2061,8 @@
         return new Promise((resolve, reject) => {
           const timeout = window.setTimeout(() => {
             peer.removeEventListener('icegatheringstatechange', onStateChange);
-            reject(new Error('Timed out while gathering network candidates'));
-          }, 15000);
+            resolve();
+          }, 7000);
           const onStateChange = () => {
             if (peer.iceGatheringState !== 'complete') return;
             window.clearTimeout(timeout);
@@ -1709,18 +2079,26 @@
           online.connected = true;
           online.hostName = online.role === 'host' ? pilotName() : '';
           online.guestName = online.role === 'guest' ? pilotName() : '';
-          updateOnlineStatus(t('onlineConnected'));
+          updateOnlineStatus(`${t('onlineConnected')} · Ping: --`);
           start('pc');
           if (online.role === 'guest') {
             sendOnlineMessage({ type: 'hello', name: pilotName() });
           } else {
             online.snapshotTimer = window.setInterval(sendOnlineSnapshot, 80);
           }
+          online.pingTimer = window.setInterval(() => {
+            if (online.channel && online.channel.readyState === 'open') {
+              online.pingSentAt = performance.now();
+              sendOnlineMessage({ type: 'ping', at: online.pingSentAt });
+            }
+          }, 2000);
         });
         channel.addEventListener('close', () => {
           online.connected = false;
           if (online.snapshotTimer) window.clearInterval(online.snapshotTimer);
           online.snapshotTimer = 0;
+          if (online.pingTimer) window.clearInterval(online.pingTimer);
+          online.pingTimer = 0;
           if (online.role === 'host') remotePlayer = null;
           if (online.role === 'guest' && state !== 'menu') {
             state = 'menu';
@@ -1760,6 +2138,14 @@
             };
           } else if (message.type === 'snapshot' && online.role === 'guest') {
             applyOnlineSnapshot(message);
+          } else if (message.type === 'ping') {
+            sendOnlineMessage({ type: 'pong', at: message.at });
+          } else if (message.type === 'pong') {
+            const sentAt = Number(message.at);
+            if (sentAt > 0) {
+              online.pingMs = Math.round(performance.now() - sentAt);
+              updateOnlineStatus(`${t('onlineConnected')} · Ping: ${online.pingMs} ms`);
+            }
           } else if (message.type === 'pause' && online.role === 'host') {
             if (state === 'playing' || state === 'paused') togglePause();
           } else if (message.type === 'restart' && online.role === 'host' && state === 'over') {
@@ -1778,7 +2164,13 @@
         online.connected = false;
         ui.signalAction.disabled = false;
         online.peer = new RTCPeerConnection({
-          iceServers: [{ urls: 'stun:stun.l.google.com:19302' }]
+          iceServers: [
+            { urls: 'stun:stun.l.google.com:19302' },
+            { urls: 'stun:stun1.l.google.com:19302' },
+            { urls: 'stun:stun.cloudflare.com:3478' }
+          ],
+          iceCandidatePoolSize: 4,
+          bundlePolicy: 'max-bundle'
         });
         online.peer.addEventListener('connectionstatechange', () => {
           if (online.peer && ['failed', 'disconnected'].includes(online.peer.connectionState)) {
@@ -1894,12 +2286,16 @@
           saveLeaderboardScore(pilotName(), finalScore);
           saveLeaderboardScore(online.hostName, finalScore);
           saveLeaderboardScore(online.guestName, finalScore);
+          if (!runChallenges.damageTaken) addChallenge('perfectRuns', 1);
+          if (online.connected) addChallenge('coopRuns', 1);
         }
       }
 
       function disconnectOnline() {
         if (online.snapshotTimer) window.clearInterval(online.snapshotTimer);
         online.snapshotTimer = 0;
+        if (online.pingTimer) window.clearInterval(online.pingTimer);
+        online.pingTimer = 0;
         if (online.peer) online.peer.close();
         online.peer = null;
         online.channel = null;
@@ -2007,11 +2403,14 @@
           dy /= length;
         }
         ship.dashTime = 0.18;
-        ship.dashCool = 2.2;
+        ship.dashCool = getSelectedClass().stat.dash;
         ship.invuln = Math.max(ship.invuln, 0.28);
         ship.dashVx = dx * 860;
         ship.dashVy = dy * 860;
         burst(ship.x, ship.y, colors.cyan, 14, 140);
+        if (ship === player) {
+          addChallenge('dashes', 1);
+        }
       }
 
       function triggerDash() {
@@ -2104,6 +2503,7 @@
       function shoot(ship = player, owner = 1, angle = null) {
         const a = angle === null ? aim(ship) : angle;
         ship.angle = a;
+        const selectedClass = getSelectedClass();
         const count = Math.min(5, weapon);
         const speed = overdriveTimer > 0 ? 780 : 680;
         const spread = count === 1 ? 0 : 0.095;
@@ -2120,12 +2520,12 @@
             team: 'p',
             owner,
             homing: weapon >= 5 && (i === 0 || i === count - 1),
-            damage: 1 + (weapon - 1) * 0.42,
+            damage: (1 + (weapon - 1) * 0.42) * selectedClass.stat.damage,
             color: overdriveTimer > 0 ? colors.gold : (weapon >= 4 ? colors.green : colors.cyan)
           });
         }
 
-        const baseCool = Math.max(0.085, 0.21 - (weapon - 1) * 0.022);
+        const baseCool = Math.max(0.085, (0.21 - (weapon - 1) * 0.022) * selectedClass.stat.cooldown);
         ship.cool = overdriveTimer > 0 ? baseCool * 0.62 : baseCool;
         Sound.shoot(weapon);
         burst(ship.x + Math.cos(a) * 18, ship.y + Math.sin(a) * 18, colors.cyan, 3, 45);
@@ -2137,7 +2537,9 @@
           return;
         }
         Sound.emp();
-        empCooldown = 15;
+        const selectedClass = getSelectedClass();
+        empCooldown = selectedClass.stat.empCooldown || 15;
+        if (source === player) addChallenge('emps', 1);
         shake = 14;
         addShockwave(source.x, source.y, Math.max(W, H) * 0.65, colors.magenta);
         announce(t('empDeployed'));
@@ -2153,7 +2555,10 @@
         // Heavy damage to all active enemies
         for (let i = enemies.length - 1; i >= 0; i--) {
           const e = enemies[i];
-          const dmg = e.type === 'boss' ? e.max * 0.18 : 12;
+          const selectedClass = getSelectedClass();
+          const dmg = e.type === 'boss'
+            ? e.max * 0.18 * (selectedClass.stat.bossDamage || 1)
+            : 12 * selectedClass.stat.damage;
           e.health -= dmg;
           e.flash = 0.16;
           addFloatText(e.x, e.y - e.r, `-${Math.round(dmg)}`, colors.magenta);
@@ -2169,6 +2574,8 @@
 
         enemies.splice(i, 1);
         kills += 1;
+        runChallenges.kills = kills;
+        updateChallenge('kills', kills);
 
         const basePts = enemyRef.type === 'boss' ? 800 : enemyRef.type === 'brute' ? 140 : enemyRef.type === 'sniper' ? 110 : 60;
         const gained = basePts * combo;
@@ -2176,6 +2583,8 @@
 
         combo = Math.min(25, combo + 1);
         comboTimer = COMBO_DURATION;
+        runChallenges.maxCombo = Math.max(runChallenges.maxCombo || 1, combo);
+        updateChallenge('maxCombo', combo);
 
         const isBoss = enemyRef.type === 'boss';
         Sound.explode(isBoss || enemyRef.type === 'brute');
@@ -2207,6 +2616,8 @@
           wave += 1;
           shake = 16;
           announce(t('bossDestroyed', { wave }));
+          runChallenges.bosses = (runChallenges.bosses || 0) + 1;
+          updateChallenge('bosses', runChallenges.bosses);
         }
 
         updateBestScore(score);
@@ -2216,6 +2627,7 @@
 
       function damagePlayer(target = player) {
         if (target.invuln > 0 || state !== 'playing') return;
+        if (target === player) runChallenges.damageTaken = true;
 
         shieldRegenDelay = 3.2;
 
@@ -2246,6 +2658,8 @@
 
         if (player.lives <= 0) {
           state = 'over';
+          if (!runChallenges.damageTaken) addChallenge('perfectRuns', 1);
+          if (online.connected) addChallenge('coopRuns', 1);
           Sound.gameOver();
           BossTrack.stop();
           Music.stop();
@@ -2611,9 +3025,11 @@
             if (p.type === 'heal') {
               player.lives = Math.min(8, player.lives + 1);
               shield = Math.min(100, shield + 35);
+              addChallenge('pickups', 1);
               addFloatText(p.x, p.y, t('lifeShieldPickup'), colors.green);
               announce(t('hullRestored'));
             } else if (p.type === 'weapon') {
+              addChallenge('pickups', 1);
               if (weapon < 5) {
                 weapon += 1;
                 addFloatText(p.x, p.y, t('weaponUpText'), colors.gold);
@@ -2625,9 +3041,12 @@
               }
             } else if (p.type === 'overdrive') {
               overdriveTimer = 7.5;
+              addChallenge('pickups', 1);
+              addChallenge('overdrives', 1);
               addFloatText(p.x, p.y, t('overdriveWord'), colors.cyan);
               announce(t('overdrive'));
             } else if (p.type === 'emp') {
+              addChallenge('pickups', 1);
               triggerEmp();
             }
 
@@ -3110,6 +3529,14 @@
         }
       });
       ui.signalAction.addEventListener('click', handleSignalAction);
+      $('reconnectOnlineBtn').addEventListener('click', () => {
+        disconnectOnline();
+        ui.signalText.value = '';
+        online.signalStep = '';
+        ui.signalAction.disabled = false;
+        ui.signalAction.textContent = t('createInvite');
+        updateOnlineStatus(t('onlineWaiting'));
+      });
       $('copySignalBtn').addEventListener('click', async () => {
         try {
           await navigator.clipboard.writeText(ui.signalText.value);
