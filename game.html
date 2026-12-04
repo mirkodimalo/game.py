@@ -456,6 +456,84 @@
       text-align: left;
     }
 
+    .menu-tabs {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 7px;
+      max-width: 640px;
+      margin: 14px auto 0;
+    }
+
+    .menu-tab {
+      min-height: 40px;
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      padding: 8px;
+      background: rgba(7, 19, 31, 0.88);
+      color: #bfeaff;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .menu-tab.active {
+      border-color: var(--cyan);
+      color: var(--cyan);
+      box-shadow: inset 0 0 16px rgba(67, 201, 255, 0.12);
+    }
+
+    .menu-page[hidden] {
+      display: none;
+    }
+
+    .menu-page > p {
+      margin: 14px auto;
+    }
+
+    .ship-preview {
+      display: grid;
+      grid-template-columns: minmax(160px, 240px) 1fr;
+      align-items: center;
+      gap: 14px;
+      max-width: 480px;
+      margin: 0 auto 14px;
+      padding: 12px;
+      border: 1px solid rgba(142, 240, 255, 0.22);
+      border-radius: 12px;
+      background: rgba(3, 10, 20, 0.62);
+      text-align: left;
+    }
+
+    #classPreview {
+      display: block;
+      width: 100%;
+      height: 150px;
+      border-radius: 8px;
+      background: radial-gradient(ellipse, rgba(42, 116, 159, 0.18), transparent 70%);
+    }
+
+    #classPreviewName {
+      color: var(--cyan);
+      font-size: 15px;
+    }
+
+    #classPreviewDescription {
+      margin: 6px 0 0;
+      font-size: 12px;
+    }
+
+    .mission-pass-link {
+      max-width: 480px;
+      margin: 0 auto 12px;
+      padding: 12px;
+      border: 1px solid rgba(255, 209, 102, 0.3);
+      border-radius: 12px;
+      background: rgba(255, 209, 102, 0.08);
+      color: #ffe6a3;
+      font-size: 12px;
+      line-height: 1.5;
+      text-align: left;
+    }
+
     .menu-options {
       display: flex;
       align-items: center;
@@ -783,6 +861,9 @@
     @media (max-width: 620px) {
       #arsenalGrid { grid-template-columns: repeat(2, 1fr); }
       .boost-grid { grid-template-columns: 1fr; }
+      .menu-tabs { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .ship-preview { grid-template-columns: 1fr; text-align: center; }
+      #classPreview { max-width: 240px; margin: auto; }
     }
 
     .leaderboard-panel h2 {
@@ -1186,8 +1267,6 @@
     <section class="dialog">
       <div class="eyebrow" data-i18n="tagline">Defend the Sector</div>
       <h1 data-i18n="gameTitle">Galaxy Siege</h1>
-      <p data-i18n="intro">Pilot an elite interceptor through a collapsing star sector. Chain kills, upgrade your arsenal, break enemy formations, and outfly the Dreadnought core.</p>
-
       <div class="menu-options">
         <label for="languageSelect" data-i18n="language">Language</label>
         <select id="languageSelect" aria-label="Language">
@@ -1201,29 +1280,14 @@
         <input id="playerName" maxlength="18" value="Pilot" aria-label="Pilot name" />
       </div>
 
-      <div class="mode-grid">
-        <button class="mode-card" id="pcModeBtn">
-          <strong data-i18n="pcMode">⌨ PC Mode</strong>
-          <span data-i18n="pcHelp" data-i18n-html>WASD / Arrows to fly · Shift / Right-Click to Dash · E for EMP<br>Mouse to aim · Left-Click or Space to fire</span>
-        </button>
+      <nav class="menu-tabs" aria-label="Game menu pages" role="tablist">
+        <button id="homeTab" class="menu-tab active" type="button" role="tab" aria-controls="homePage" aria-selected="true" data-i18n="mainMenu">Main Menu</button>
+        <button id="classesTab" class="menu-tab" type="button" role="tab" aria-controls="classesPage" aria-selected="false">Interceptor Classes</button>
+        <button id="missionsTab" class="menu-tab" type="button" role="tab" aria-controls="missionsPage" aria-selected="false">Missions</button>
+        <button id="battlePassTab" class="menu-tab" type="button" role="tab" aria-controls="passPage" aria-selected="false">Battle Pass</button>
+      </nav>
 
-        <button class="mode-card phone" id="phoneModeBtn">
-          <strong data-i18n="phoneMode">◉ Phone Mode</strong>
-          <span data-i18n="phoneHelp" data-i18n-html>Left thumbstick to move and aim<br>Hold FIRE to shoot · Tap DASH to evade</span>
-        </button>
-
-        <button class="mode-card" id="sandboxModeBtn">
-          <strong data-i18n="sandboxMode">Sandbox Mode</strong>
-          <span data-i18n="sandboxHelp">Practice freely: choose a wave, spawn enemies or bosses, and restore your ship. Progress and scores are not saved.</span>
-        </button>
-      </div>
-
-      <div class="help">
-        <div data-i18n="helpShields" data-i18n-html><b>Shields & Dash:</b> Shields absorb hits and auto-recharge. Dash grants brief invulnerability.</div>
-        <div data-i18n="helpPickups" data-i18n-html><b>Pickups:</b> <span style="color:#7ef29a">+</span> Heal · <span style="color:#ffd166">✦</span> Weapon · <span style="color:#8ef0ff">⚡</span> Overdrive · <span style="color:#e879f9">✹</span> EMP</div>
-      </div>
-
-      <div class="online-panel">
+      <div class="online-panel" hidden>
         <strong data-i18n="onlineTitle">Online co-op · 2 players</strong>
         <p data-i18n="onlineHelp">Host creates an invite; the other player joins with it. Exchange the connection text using chat. Both players need an internet connection.</p>
         <div class="action-row">
@@ -1240,45 +1304,79 @@
         <div id="onlineStatus" class="online-status" aria-live="polite"></div>
       </div>
 
-      <div class="arsenal-panel">
-        <h2 id="arsenalTitle">Galaxy Arsenal · 20 upgrades</h2>
-        <div id="arsenalGrid"></div>
-      </div>
-
-      <div class="classes-panel">
-        <h2 id="classesTitle">Interceptor Classes</h2>
-        <div id="classGrid"></div>
-      </div>
-
-      <div class="challenges-panel">
-        <h2 id="challengesTitle">Challenge Grid · 20 missions</h2>
-        <div id="challengeGrid"></div>
-      </div>
-
-      <div class="battle-pass-panel">
-        <div class="battle-pass-heading">
-          <h2 id="battlePassTitle">Battle Pass</h2>
-          <span id="battlePassLevel"></span>
+      <section id="homePage" class="menu-page" data-menu-page="home" role="tabpanel" aria-labelledby="homeTab">
+        <p data-i18n="intro">Pilot an elite interceptor through a collapsing star sector. Chain kills, upgrade your arsenal, break enemy formations, and outfly the Dreadnought core.</p>
+        <div class="mode-grid">
+          <button class="mode-card" id="pcModeBtn">
+            <strong data-i18n="pcMode">⌨ PC Mode</strong>
+            <span data-i18n="pcHelp" data-i18n-html>WASD / Arrows to fly · Shift / Right-Click to Dash · E for EMP<br>Mouse to aim · Left-Click or Space to fire</span>
+          </button>
+          <button class="mode-card phone" id="phoneModeBtn">
+            <strong data-i18n="phoneMode">◉ Phone Mode</strong>
+            <span data-i18n="phoneHelp" data-i18n-html>Left thumbstick to move and aim<br>Hold FIRE to shoot · Tap DASH to evade</span>
+          </button>
+          <button class="mode-card" id="sandboxModeBtn">
+            <strong data-i18n="sandboxMode">Sandbox Mode</strong>
+            <span data-i18n="sandboxHelp">Practice freely: choose a wave, spawn enemies or bosses, and restore your ship. Progress and scores are not saved.</span>
+          </button>
         </div>
-        <p id="battlePassDescription" class="battle-pass-copy">Earn XP in regular games and unlock free pilot titles.</p>
-        <div class="battle-pass-summary">
-          <span id="battlePassCurrentLabel">Equipped title</span>
-          <strong id="battlePassEquippedTitle"></strong>
+        <div class="help">
+          <div data-i18n="helpShields" data-i18n-html><b>Shields & Dash:</b> Shields absorb hits and auto-recharge. Dash grants brief invulnerability.</div>
+          <div data-i18n="helpPickups" data-i18n-html><b>Pickups:</b> <span style="color:#7ef29a">+</span> Heal · <span style="color:#ffd166">✦</span> Weapon · <span style="color:#8ef0ff">⚡</span> Overdrive · <span style="color:#e879f9">✹</span> EMP</div>
         </div>
-        <div id="battlePassProgress" class="battle-pass-progress-track" role="progressbar" aria-valuemin="0" aria-valuemax="100">
-          <div id="battlePassProgressBar"></div>
+        <div class="arsenal-panel">
+          <h2 id="arsenalTitle">Galaxy Arsenal · 20 upgrades</h2>
+          <div id="arsenalGrid"></div>
         </div>
-        <div class="battle-pass-progress-label">
-          <span id="battlePassProgressLabel">Progress</span>
-          <span id="battlePassXp"></span>
+        <div class="leaderboard-panel">
+          <h2 data-i18n="leaderboard">Leaderboard · this device</h2>
+          <ol id="leaderboardList"></ol>
         </div>
-        <div id="battlePassGrid"></div>
-      </div>
+      </section>
 
-      <div class="leaderboard-panel">
-        <h2 data-i18n="leaderboard">Leaderboard · this device</h2>
-        <ol id="leaderboardList"></ol>
-      </div>
+      <section id="classesPage" class="menu-page" data-menu-page="classes" role="tabpanel" aria-labelledby="classesTab" hidden>
+        <div class="classes-panel">
+          <h2 id="classesTitle">Interceptor Classes</h2>
+          <div class="ship-preview">
+            <canvas id="classPreview" width="320" height="190" aria-label="Selected ship preview"></canvas>
+            <div>
+              <strong id="classPreviewName"></strong>
+              <p id="classPreviewDescription"></p>
+            </div>
+          </div>
+          <div id="classGrid"></div>
+        </div>
+      </section>
+
+      <section id="missionsPage" class="menu-page" data-menu-page="missions" role="tabpanel" aria-labelledby="missionsTab" hidden>
+        <p id="missionPassLink" class="mission-pass-link"></p>
+        <div class="challenges-panel">
+          <h2 id="challengesTitle">Challenge Grid · 20 missions</h2>
+          <div id="challengeGrid"></div>
+        </div>
+      </section>
+
+      <section id="passPage" class="menu-page" data-menu-page="pass" role="tabpanel" aria-labelledby="battlePassTab" hidden>
+        <div class="battle-pass-panel">
+          <div class="battle-pass-heading">
+            <h2 id="battlePassTitle">Battle Pass</h2>
+            <span id="battlePassLevel"></span>
+          </div>
+          <p id="battlePassDescription" class="battle-pass-copy">Earn XP in regular games and unlock free pilot titles.</p>
+          <div class="battle-pass-summary">
+            <span id="battlePassCurrentLabel">Equipped title</span>
+            <strong id="battlePassEquippedTitle"></strong>
+          </div>
+          <div id="battlePassProgress" class="battle-pass-progress-track" role="progressbar" aria-valuemin="0" aria-valuemax="100">
+            <div id="battlePassProgressBar"></div>
+          </div>
+          <div class="battle-pass-progress-label">
+            <span id="battlePassProgressLabel">Progress</span>
+            <span id="battlePassXp"></span>
+          </div>
+          <div id="battlePassGrid"></div>
+        </div>
+      </section>
     </section>
   </div>
 
@@ -1324,6 +1422,23 @@
     </section>
   </div>
 
+  <div id="victoryOverlay" class="overlay hidden">
+    <section class="dialog">
+      <div class="eyebrow" data-i18n="finalBossDefeated">The final boss is defeated!</div>
+      <h1>VITTORIA</h1>
+      <p data-i18n="victoryMessage">Hai superato l'ondata 25 e sconfitto la Singolarità cremisi!</p>
+      <div class="summary-grid">
+        <div class="summary-box"><small data-i18n="finalScore">Final Score</small><strong id="victoryScore">0</strong></div>
+        <div class="summary-box"><small data-i18n="waveReached">Wave Reached</small><strong id="victoryWave">25</strong></div>
+        <div class="summary-box"><small data-i18n="hostilesDown">Hostiles Down</small><strong id="victoryKills">0</strong></div>
+      </div>
+      <div class="action-row">
+        <button class="action" id="victoryRestartBtn" data-i18n="launchAgain">Launch Again</button>
+        <button class="action secondary" id="victoryMenuBtn" data-i18n="mainMenu">Main Menu</button>
+      </div>
+    </section>
+  </div>
+
   <script>
     (() => {
       'use strict';
@@ -1354,6 +1469,7 @@
         menu: $('menuOverlay'),
         pause: $('pauseOverlay'),
         over: $('gameOverOverlay'),
+        victory: $('victoryOverlay'),
         phone: $('phoneControls'),
         sandboxControls: $('sandboxControls'),
         joy: $('joyBase'),
@@ -1381,6 +1497,10 @@
         battlePassProgressLabel: $('battlePassProgressLabel'),
         battlePassXp: $('battlePassXp'),
         classGrid: $('classGrid'),
+        classPreview: $('classPreview'),
+        classPreviewName: $('classPreviewName'),
+        classPreviewDescription: $('classPreviewDescription'),
+        missionPassLink: $('missionPassLink'),
         boostOverlay: $('boostOverlay'),
         boostGrid: $('boostGrid'),
         boostConfirm: $('boostConfirmBtn'),
@@ -1724,7 +1844,7 @@
           createInvite: 'Create invite', copyText: 'Copy text', leaderboard: 'Leaderboard · this device', noScores: 'No scores yet — play a round!',
           best: 'BEST', score: 'Score', lives: 'Lives', wave: 'Wave', weapon: 'Weapon', shield: 'Shield', dash: 'Dash', combo: 'Combo',
           pausedEyebrow: 'Systems Standby', paused: 'Paused', pausedHelp: 'Press <b>Esc</b> or tap Resume to re-engage the fleet.',
-          resume: 'Resume', mainMenu: 'Main Menu', gameOverEyebrow: 'Hull Breached', gameOver: 'Game Over',
+          resume: 'Resume', mainMenu: 'Main Menu', victoryMessage: 'You cleared wave 25 and defeated the Crimson Singularity!', gameOverEyebrow: 'Hull Breached', gameOver: 'Game Over',
           finalScore: 'Final Score', waveReached: 'Wave Reached', hostilesDown: 'Hostiles Down', launchAgain: 'Launch Again', changeMode: 'Change Mode',
           ready: 'READY', pcActive: 'PC controls active', phoneActive: 'Phone controls active', onlineWaiting: 'Waiting for the other player…',
           onlineConnected: 'Players connected! Starting co-op…', onlineHostCreated: 'Invite created. Send the text above to the other player.',
@@ -1760,7 +1880,7 @@
           createInvite: 'Crea invito', copyText: 'Copia testo', leaderboard: 'Classifica · questo dispositivo', noScores: 'Nessun punteggio: gioca una partita!',
           best: 'RECORD', score: 'Punti', lives: 'Vite', wave: 'Ondata', weapon: 'Arma', shield: 'Scudo', dash: 'Scatto', combo: 'Combo',
           pausedEyebrow: 'Sistemi in standby', paused: 'In pausa', pausedHelp: 'Premi <b>Esc</b> o Riprendi per tornare in battaglia.',
-          resume: 'Riprendi', mainMenu: 'Menu principale', gameOverEyebrow: 'Scafo perforato', gameOver: 'Partita terminata',
+          resume: 'Riprendi', mainMenu: 'Menu principale', victoryMessage: 'Hai superato l’ondata 25 e sconfitto la Singolarità cremisi!', gameOverEyebrow: 'Scafo perforato', gameOver: 'Partita terminata',
           finalScore: 'Punteggio finale', waveReached: 'Ondata raggiunta', hostilesDown: 'Nemici eliminati', launchAgain: 'Gioca ancora', changeMode: 'Cambia modalità',
           ready: 'PRONTO', pcActive: 'Comandi PC attivi', phoneActive: 'Comandi telefono attivi', onlineWaiting: 'In attesa dell’altro giocatore…',
           onlineConnected: 'Giocatori connessi! Avvio co-op…', onlineHostCreated: 'Invito creato. Invia il testo qui sopra all’altro giocatore.',
@@ -1796,7 +1916,7 @@
           createInvite: 'Crear invitación', copyText: 'Copiar texto', leaderboard: 'Clasificación · este dispositivo', noScores: 'Aún no hay puntuaciones. ¡Juega!',
           best: 'RÉCORD', score: 'Puntos', lives: 'Vidas', wave: 'Oleada', weapon: 'Arma', shield: 'Escudo', dash: 'Impulso', combo: 'Combo',
           pausedEyebrow: 'Sistemas en espera', paused: 'En pausa', pausedHelp: 'Pulsa <b>Esc</b> o Reanudar para volver a la batalla.',
-          resume: 'Reanudar', mainMenu: 'Menú principal', gameOverEyebrow: 'Casco dañado', gameOver: 'Fin de la partida',
+          resume: 'Reanudar', mainMenu: 'Menú principal', victoryMessage: '¡Superaste la oleada 25 y derrotaste a la Singularidad Carmesí!', gameOverEyebrow: 'Casco dañado', gameOver: 'Fin de la partida',
           finalScore: 'Puntuación final', waveReached: 'Oleada alcanzada', hostilesDown: 'Enemigos abatidos', launchAgain: 'Jugar otra vez', changeMode: 'Cambiar modo',
           ready: 'LISTO', pcActive: 'Controles de PC activos', phoneActive: 'Controles móviles activos', onlineWaiting: 'Esperando al otro jugador…',
           onlineConnected: '¡Jugadores conectados! Iniciando cooperativo…', onlineHostCreated: 'Invitación creada. Envía el texto de arriba al otro jugador.',
@@ -1832,7 +1952,7 @@
           createInvite: 'Créer une invitation', copyText: 'Copier le texte', leaderboard: 'Classement · cet appareil', noScores: 'Aucun score pour l’instant — jouez !',
           best: 'RECORD', score: 'Score', lives: 'Vies', wave: 'Vague', weapon: 'Arme', shield: 'Bouclier', dash: 'Charge', combo: 'Combo',
           pausedEyebrow: 'Systèmes en veille', paused: 'En pause', pausedHelp: 'Appuyez sur <b>Échap</b> ou Reprendre pour repartir au combat.',
-          resume: 'Reprendre', mainMenu: 'Menu principal', gameOverEyebrow: 'Coque percée', gameOver: 'Partie terminée',
+          resume: 'Reprendre', mainMenu: 'Menu principal', victoryMessage: 'Vous avez terminé la vague 25 et vaincu la Singularité écarlate !', gameOverEyebrow: 'Coque percée', gameOver: 'Partie terminée',
           finalScore: 'Score final', waveReached: 'Vague atteinte', hostilesDown: 'Ennemis détruits', launchAgain: 'Rejouer', changeMode: 'Changer de mode',
           ready: 'PRÊT', pcActive: 'Commandes PC activées', phoneActive: 'Commandes téléphone activées', onlineWaiting: 'En attente de l’autre joueur…',
           onlineConnected: 'Joueurs connectés ! Démarrage de la coop…', onlineHostCreated: 'Invitation créée. Envoyez le texte ci-dessus à l’autre joueur.',
@@ -1868,7 +1988,7 @@
           createInvite: 'Einladung erstellen', copyText: 'Text kopieren', leaderboard: 'Bestenliste · dieses Gerät', noScores: 'Noch keine Punkte — starte eine Runde!',
           best: 'BESTE', score: 'Punkte', lives: 'Leben', wave: 'Welle', weapon: 'Waffe', shield: 'Schild', dash: 'Schub', combo: 'Combo',
           pausedEyebrow: 'Systeme im Standby', paused: 'Pausiert', pausedHelp: 'Drücke <b>Esc</b> oder Fortsetzen, um weiterzukämpfen.',
-          resume: 'Fortsetzen', mainMenu: 'Hauptmenü', gameOverEyebrow: 'Hülle beschädigt', gameOver: 'Spiel vorbei',
+          resume: 'Fortsetzen', mainMenu: 'Hauptmenü', victoryMessage: 'Du hast Welle 25 geschafft und die karminrote Singularität besiegt!', gameOverEyebrow: 'Hülle beschädigt', gameOver: 'Spiel vorbei',
           finalScore: 'Endpunktzahl', waveReached: 'Erreichte Welle', hostilesDown: 'Gegner besiegt', launchAgain: 'Nochmal spielen', changeMode: 'Modus ändern',
           ready: 'BEREIT', pcActive: 'PC-Steuerung aktiv', phoneActive: 'Handy-Steuerung aktiv', onlineWaiting: 'Warte auf den anderen Spieler…',
           onlineConnected: 'Spieler verbunden! Koop startet…', onlineHostCreated: 'Einladung erstellt. Sende den Text oben an den anderen Spieler.',
@@ -1889,12 +2009,12 @@
       };
       const PAGE_TRANSLATIONS = {
         en: {
-          arsenalTitle: 'Galaxy Arsenal · 20 upgrades', classesTitle: 'Interceptor Classes', challengesTitle: 'Challenge Grid · 20 missions', reconnect: 'Reconnect', pilotDefault: 'Pilot', bossCore: 'DREADNOUGHT CORE',
+          arsenalTitle: 'Galaxy Arsenal · 20 upgrades', classesTitle: 'Interceptor Classes', challengesTitle: 'Missions · 20 challenges', challengeBattlePassBridge: 'Complete these missions during regular runs to earn Battle Pass XP. Your mission progress unlocks class choices, and each completed objective also advances the Pass.', reconnect: 'Reconnect', pilotDefault: 'Pilot', bossCore: 'DREADNOUGHT CORE',
           battlePassTitle: 'Free Battle Pass', battlePassDescription: 'Earn XP from kills, bosses and completed challenges. Claim free pilot titles.', battlePassCurrentLabel: 'Equipped title', battlePassNoTitle: 'No title equipped', battlePassProgressLabel: 'Progress', battlePassTierLabel: 'Tier', battlePassClaim: 'Claim', battlePassEquip: 'Equip', battlePassEquipped: 'Equipped', battlePassLocked: 'Locked', battlePassTierUp: 'Battle Pass tier unlocked',
           battlePassRewardNames: ['Rookie', 'Scout', 'Ace', 'Vanguard', 'Sentinel', 'Warden', 'Starforged', 'Riftwalker', 'Voidbreaker', 'Galactic Legend'],
           soundLabel: 'Toggle sound', pauseLabel: 'Pause game', canvasLabel: 'Galaxy Siege game', joystickLabel: 'Move joystick',
           classSelected: 'selected', available: 'Available', unlocked: 'Unlocked', locked: 'Locked',
-          challengeNames: ['Scout Hunter', 'Ace Pilot', 'Void Hunter', 'Sector Veteran', 'Galaxy Legend', 'Score Seeker', 'Millionaire', 'Boss Breaker', 'Dreadnought Fleet', 'Combo Cadet', 'Combo Master', 'EMP Specialist', 'Dash Ace', 'Collector', 'Full Arsenal', 'Shield Bearer', 'Overdrive Elite', 'Survivor', 'Perfect Run', 'Co-op Hero'],
+          challengeNames: ['Scout Hunter', 'Ace Pilot', 'Void Hunter', 'Sector Veteran', 'Galaxy Legend', 'Score Seeker', 'Millionaire', 'Boss Breaker', 'Dreadnought Fleet', 'Combo Cadet', 'Combo Master', 'EMP Specialist', 'Dash Ace', 'Collector', 'Full Arsenal', 'Shield Bearer', 'Overdrive Elite', 'Survivor', 'Perfect Run', 'Campaign Victor'],
           upgradeNames: ['Ion Surge', 'Titan Hull', 'Nova Core', 'Phase Dash', 'Plasma Edge', 'EMP Echo', 'Shield Matrix', 'Critical Lens', 'Gravity Well', 'Vortex Drive', 'Apex Barrel', 'Time Warp', 'Rift Magnet', 'Bounty Scan', 'Stasis Round', 'Solar Armor', 'Phoenix Wing', 'Combo Amplifier', 'Quantum Shot', 'Omega Reactor'],
           upgradeEffects: ['Faster blaster cooldown', 'Extra starting armor', 'Larger blast radius', 'Shorter dash recharge', 'Homing plasma bolts', 'Faster EMP recharge', 'Auto shield recovery', 'Higher critical chance', 'Pickup attraction range', 'Boosted movement speed', 'Expanded projectile spread', 'Longer overdrive', 'More score from pickups', 'More points per enemy', 'Enemy slow on impact', 'Reduced hull damage', 'One emergency revive', 'Slower combo decay', 'Chance to ricochet', 'Stronger elite rewards'],
           classNames: ['Nova Vanguard', 'Solar Wraith', 'Aegis Titan', 'Void Hunter', 'Dreadnought Slayer', 'Combo Ronin', 'Rift Stalker', 'Aegis Anchor', 'EMP Oracle'],
@@ -1906,12 +2026,12 @@
           bossNames: ['DREADNOUGHT', 'VOID REAPER', 'IRON LEVIATHAN', 'STORM EMPRESS', 'NOVA COLOSSUS', 'PHANTOM WARDEN', 'RIFT DEVOURER', 'CRIMSON WYRM', 'STAR EATER', 'OMEGA SOVEREIGN', 'OBLIVION PRIME', 'RIFT PHANTOM', 'EMBER TYRANT', 'CRIMSON SINGULARITY']
         },
         it: {
-          arsenalTitle: 'Arsenale galattico · 20 potenziamenti', classesTitle: 'Classi intercettore', challengesTitle: 'Sfide · 20 missioni', reconnect: 'Riconnetti', pilotDefault: 'Pilota', bossCore: 'NUCLEO DREADNOUGHT',
+          arsenalTitle: 'Arsenale galattico · 20 potenziamenti', classesTitle: 'Classi intercettore', challengesTitle: 'Missioni · 20 sfide', challengeBattlePassBridge: 'Completa queste missioni nelle partite normali per ottenere PE del Battle Pass. I progressi sbloccano nuove classi e ogni obiettivo completato fa avanzare anche il Pass.', reconnect: 'Riconnetti', pilotDefault: 'Pilota', bossCore: 'NUCLEO DREADNOUGHT',
           battlePassTitle: 'Battle Pass gratuito', battlePassDescription: 'Ottieni PE con eliminazioni, boss e sfide completate. Riscatta titoli pilota gratuiti.', battlePassCurrentLabel: 'Titolo equipaggiato', battlePassNoTitle: 'Nessun titolo equipaggiato', battlePassProgressLabel: 'Progressi', battlePassTierLabel: 'Livello', battlePassClaim: 'Riscatta', battlePassEquip: 'Equipaggia', battlePassEquipped: 'Equipaggiato', battlePassLocked: 'Bloccato', battlePassTierUp: 'Livello Battle Pass sbloccato',
           battlePassRewardNames: ['Recluta', 'Ricognitore', 'Asso', 'Avanguardia', 'Sentinella', 'Custode', 'Forgiato dalle stelle', 'Viandante della fenditura', 'Spezzavuoto', 'Leggenda galattica'],
           soundLabel: 'Attiva/disattiva audio', pauseLabel: 'Metti in pausa', canvasLabel: 'Gioco Galaxy Siege', joystickLabel: 'Joystick di movimento',
           classSelected: 'selezionata', available: 'Disponibile', unlocked: 'Sbloccata', locked: 'Bloccata',
-          challengeNames: ['Cacciatore di ricognitori', 'Pilota asso', 'Cacciatore del Vuoto', 'Veterano del settore', 'Leggenda galattica', 'A caccia di punti', 'Milionario', 'Spezza-boss', 'Flotta Dreadnought', 'Cadetto combo', 'Maestro combo', 'Specialista EMP', 'Asso dello scatto', 'Collezionista', 'Arsenale completo', 'Guardiano dello scudo', 'Élite Overdrive', 'Sopravvissuto', 'Partita perfetta', 'Eroe cooperativo'],
+          challengeNames: ['Cacciatore di ricognitori', 'Pilota asso', 'Cacciatore del Vuoto', 'Veterano del settore', 'Leggenda galattica', 'A caccia di punti', 'Milionario', 'Spezza-boss', 'Flotta Dreadnought', 'Cadetto combo', 'Maestro combo', 'Specialista EMP', 'Asso dello scatto', 'Collezionista', 'Arsenale completo', 'Guardiano dello scudo', 'Élite Overdrive', 'Sopravvissuto', 'Partita perfetta', 'Vincitore della campagna'],
           upgradeNames: ['Impulso ionico', 'Scafo Titano', 'Nucleo Nova', 'Scatto di fase', 'Lama al plasma', 'Eco EMP', 'Matrice scudo', 'Lente critica', 'Pozzo gravitazionale', 'Motore vortice', 'Canna Apex', 'Distorsione temporale', 'Magnete dimensionale', 'Scanner taglie', 'Proiettile stasi', 'Armatura solare', 'Ala della fenice', 'Amplificatore combo', 'Colpo quantico', 'Reattore Omega'],
           upgradeEffects: ['Ricarica più rapida del blaster', 'Armatura iniziale aggiuntiva', 'Raggio dell’esplosione maggiore', 'Ricarica dello scatto più breve', 'Proiettili al plasma guidati', 'Ricarica EMP più rapida', 'Recupero automatico dello scudo', 'Probabilità di critico maggiore', 'Raggio di attrazione dei bonus', 'Velocità di movimento aumentata', 'Raffica di proiettili più ampia', 'Overdrive più duraturo', 'Più punti dai bonus raccolti', 'Più punti per nemico', 'Rallenta i nemici all’impatto', 'Danni allo scafo ridotti', 'Una rianimazione d’emergenza', 'La combo si riduce più lentamente', 'Probabilità di rimbalzo', 'Ricompense élite più ricche'],
           classNames: ['Avanguardia Nova', 'Spettro Solare', 'Titano Aegis', 'Cacciatore del Vuoto', 'Sterminatore Dreadnought', 'Ronin della combo', 'Predatore di Fenditure', 'Ancora Aegis', 'Oracolo EMP'],
@@ -1923,12 +2043,12 @@
           bossNames: ['CORAZZATA', 'Mietitore del Vuoto', 'Leviatano d’Acciaio', 'Imperatrice della Tempesta', 'Colosso Nova', 'Custode Fantasma', 'Divoratore di Fenditure', 'Drago Cremisi', 'Divoratore di Stelle', 'Sovrano Omega', 'Oblio Primo', 'Fantasma della Fenditura', 'Tiranno di Brace', 'Singolarità Cremisi']
         },
         es: {
-          arsenalTitle: 'Arsenal galáctico · 20 mejoras', classesTitle: 'Clases de interceptor', challengesTitle: 'Desafíos · 20 misiones', reconnect: 'Reconectar', pilotDefault: 'Piloto', bossCore: 'NÚCLEO DREADNOUGHT',
+          arsenalTitle: 'Arsenal galáctico · 20 mejoras', classesTitle: 'Clases de interceptor', challengesTitle: 'Misiones · 20 desafíos', challengeBattlePassBridge: 'Completa estas misiones en partidas normales para ganar PE del pase. El progreso desbloquea clases y cada objetivo completado también hace avanzar el pase.', reconnect: 'Reconectar', pilotDefault: 'Piloto', bossCore: 'NÚCLEO DREADNOUGHT',
           battlePassTitle: 'Pase de batalla gratis', battlePassDescription: 'Gana PE al eliminar enemigos, derrotar jefes y completar desafíos. Canjea títulos de piloto gratis.', battlePassCurrentLabel: 'Título equipado', battlePassNoTitle: 'No hay título equipado', battlePassProgressLabel: 'Progreso', battlePassTierLabel: 'Nivel', battlePassClaim: 'Canjear', battlePassEquip: 'Equipar', battlePassEquipped: 'Equipado', battlePassLocked: 'Bloqueado', battlePassTierUp: 'Nivel del pase desbloqueado',
           battlePassRewardNames: ['Recluta', 'Explorador', 'As', 'Vanguardia', 'Centinela', 'Guardián', 'Forjado por estrellas', 'Caminante de grietas', 'Rompevacíos', 'Leyenda galáctica'],
           soundLabel: 'Activar o desactivar sonido', pauseLabel: 'Pausar partida', canvasLabel: 'Juego Galaxy Siege', joystickLabel: 'Joystick de movimiento',
           classSelected: 'seleccionada', available: 'Disponible', unlocked: 'Desbloqueada', locked: 'Bloqueada',
-          challengeNames: ['Cazador de exploradores', 'Piloto as', 'Cazador del Vacío', 'Veterano del sector', 'Leyenda galáctica', 'Buscador de puntos', 'Millonario', 'Rompejefes', 'Flota Dreadnought', 'Cadete de combos', 'Maestro de combos', 'Especialista EMP', 'As del impulso', 'Coleccionista', 'Arsenal completo', 'Guardián del escudo', 'Élite Overdrive', 'Superviviente', 'Partida perfecta', 'Héroe cooperativo'],
+          challengeNames: ['Cazador de exploradores', 'Piloto as', 'Cazador del Vacío', 'Veterano del sector', 'Leyenda galáctica', 'Buscador de puntos', 'Millonario', 'Rompejefes', 'Flota Dreadnought', 'Cadete de combos', 'Maestro de combos', 'Especialista EMP', 'As del impulso', 'Coleccionista', 'Arsenal completo', 'Guardián del escudo', 'Élite Overdrive', 'Superviviente', 'Partida perfecta', 'Vencedor de campaña'],
           upgradeNames: ['Impulso iónico', 'Casco Titán', 'Núcleo Nova', 'Impulso de fase', 'Filo de plasma', 'Eco EMP', 'Matriz de escudo', 'Lente crítica', 'Pozo gravitatorio', 'Motor de vórtice', 'Cañón Apex', 'Distorsión temporal', 'Imán de grietas', 'Escáner de recompensas', 'Proyectil de estasis', 'Armadura solar', 'Ala del fénix', 'Amplificador de combos', 'Disparo cuántico', 'Reactor Omega'],
           upgradeEffects: ['Recarga del bláster más rápida', 'Armadura inicial adicional', 'Mayor radio de explosión', 'Recarga del impulso más breve', 'Proyectiles de plasma teledirigidos', 'Recarga EMP más rápida', 'Recuperación automática del escudo', 'Mayor probabilidad de crítico', 'Radio de atracción de mejoras', 'Más velocidad de movimiento', 'Dispersión de proyectiles ampliada', 'Sobrecarga más duradera', 'Más puntos por mejoras recogidas', 'Más puntos por enemigo', 'Ralentiza al enemigo al impactar', 'Menos daño al casco', 'Una resurrección de emergencia', 'El combo disminuye más despacio', 'Posibilidad de rebote', 'Mejores recompensas de élite'],
           classNames: ['Vanguardia Nova', 'Espectro Solar', 'Titán Aegis', 'Cazador del Vacío', 'Asesino Dreadnought', 'Ronin de combos', 'Acechador de Grietas', 'Ancla Aegis', 'Oráculo EMP'],
@@ -1940,12 +2060,12 @@
           bossNames: ['ACORAZADO', 'Segador del Vacío', 'Leviatán de Hierro', 'Emperatriz de la Tormenta', 'Coloso Nova', 'Guardián Fantasma', 'Devorador de Grietas', 'Wyrm Carmesí', 'Devorador de Estrellas', 'Soberano Omega', 'Oblivion Prime', 'Espectro de la Grieta', 'Tirano de Brasas', 'Singularidad Carmesí']
         },
         fr: {
-          arsenalTitle: 'Arsenal galactique · 20 améliorations', classesTitle: 'Classes d’intercepteurs', challengesTitle: 'Défis · 20 missions', reconnect: 'Reconnecter', pilotDefault: 'Pilote', bossCore: 'CŒUR DU DREADNOUGHT',
+          arsenalTitle: 'Arsenal galactique · 20 améliorations', classesTitle: 'Classes d’intercepteurs', challengesTitle: 'Missions · 20 défis', challengeBattlePassBridge: 'Terminez ces missions pendant les parties normales pour gagner de l’EXP du Passe. La progression débloque des classes et chaque objectif terminé fait aussi avancer le Passe.', reconnect: 'Reconnecter', pilotDefault: 'Pilote', bossCore: 'CŒUR DU DREADNOUGHT',
           battlePassTitle: 'Passe de combat gratuit', battlePassDescription: 'Gagnez de l’EXP en éliminant des ennemis, en battant des boss et en terminant des défis. Débloquez des titres gratuits.', battlePassCurrentLabel: 'Titre équipé', battlePassNoTitle: 'Aucun titre équipé', battlePassProgressLabel: 'Progression', battlePassTierLabel: 'Palier', battlePassClaim: 'Récupérer', battlePassEquip: 'Équiper', battlePassEquipped: 'Équipé', battlePassLocked: 'Verrouillé', battlePassTierUp: 'Palier du passe débloqué',
           battlePassRewardNames: ['Recrue', 'Éclaireur', 'As', 'Avant-garde', 'Sentinelle', 'Gardien', 'Forgé par les étoiles', 'Marche-faille', 'Briseur du Vide', 'Légende galactique'],
           soundLabel: 'Activer ou couper le son', pauseLabel: 'Mettre en pause', canvasLabel: 'Jeu Galaxy Siege', joystickLabel: 'Joystick de déplacement',
           classSelected: 'sélectionnée', available: 'Disponible', unlocked: 'Débloquée', locked: 'Verrouillée',
-          challengeNames: ['Chasseur d’éclaireurs', 'Pilote as', 'Chasseur du Vide', 'Vétéran du secteur', 'Légende galactique', 'Chasseur de score', 'Millionnaire', 'Briseur de boss', 'Flotte Dreadnought', 'Cadet du combo', 'Maître du combo', 'Spécialiste EMP', 'As de la charge', 'Collectionneur', 'Arsenal complet', 'Gardien du bouclier', 'Élite Overdrive', 'Survivant', 'Parcours parfait', 'Héros coopératif'],
+          challengeNames: ['Chasseur d’éclaireurs', 'Pilote as', 'Chasseur du Vide', 'Vétéran du secteur', 'Légende galactique', 'Chasseur de score', 'Millionnaire', 'Briseur de boss', 'Flotte Dreadnought', 'Cadet du combo', 'Maître du combo', 'Spécialiste EMP', 'As de la charge', 'Collectionneur', 'Arsenal complet', 'Gardien du bouclier', 'Élite Overdrive', 'Survivant', 'Parcours parfait', 'Vainqueur de campagne'],
           upgradeNames: ['Impulsion ionique', 'Coque Titan', 'Cœur Nova', 'Charge de phase', 'Lame plasma', 'Écho EMP', 'Matrice de bouclier', 'Lentille critique', 'Puits gravitationnel', 'Moteur vortex', 'Canon Apex', 'Distorsion temporelle', 'Aimant de faille', 'Scanner de primes', 'Tir de stase', 'Armure solaire', 'Aile du phénix', 'Amplificateur de combo', 'Tir quantique', 'Réacteur Omega'],
           upgradeEffects: ['Recharge du blaster accélérée', 'Armure initiale supplémentaire', 'Rayon d’explosion augmenté', 'Recharge de charge réduite', 'Projectiles plasma à tête chercheuse', 'Recharge EMP accélérée', 'Récupération automatique du bouclier', 'Probabilité critique accrue', 'Portée d’attraction des bonus', 'Vitesse de déplacement accrue', 'Dispersion des projectiles élargie', 'Overdrive prolongé', 'Plus de points pour les bonus', 'Plus de points par ennemi', 'Ralentit l’ennemi à l’impact', 'Dégâts à la coque réduits', 'Une réanimation d’urgence', 'Le combo diminue plus lentement', 'Chance de ricochet', 'Meilleures récompenses d’élite'],
           classNames: ['Avant-garde Nova', 'Spectre solaire', 'Titan Égide', 'Chasseur du Vide', 'Tueur de Dreadnought', 'Ronin du combo', 'Traqueur de faille', 'Ancre Égide', 'Oracle EMP'],
@@ -1957,12 +2077,12 @@
           bossNames: ['DREADNOUGHT', 'Faucheur du Vide', 'Léviathan de fer', 'Impératrice de la tempête', 'Colosse Nova', 'Gardien fantôme', 'Dévoreur de failles', 'Wyrm cramoisi', 'Dévoreur d’étoiles', 'Souverain Omega', 'Oblivion Prime', 'Spectre de faille', 'Tyran des braises', 'Singularité écarlate']
         },
         de: {
-          arsenalTitle: 'Galaktisches Arsenal · 20 Verbesserungen', classesTitle: 'Abfangjäger-Klassen', challengesTitle: 'Herausforderungen · 20 Missionen', reconnect: 'Erneut verbinden', pilotDefault: 'Pilot', bossCore: 'DREADNOUGHT-KERN',
+          arsenalTitle: 'Galaktisches Arsenal · 20 Verbesserungen', classesTitle: 'Abfangjäger-Klassen', challengesTitle: 'Missionen · 20 Ziele', challengeBattlePassBridge: 'Schließe diese Missionen in normalen Durchläufen ab, um Battle-Pass-EP zu verdienen. Fortschritt schaltet Klassen frei und jedes abgeschlossene Ziel erhöht auch den Pass-Fortschritt.', reconnect: 'Erneut verbinden', pilotDefault: 'Pilot', bossCore: 'DREADNOUGHT-KERN',
           battlePassTitle: 'Kostenloser Battle Pass', battlePassDescription: 'Sammle EP durch Abschüsse, Bosskämpfe und abgeschlossene Herausforderungen. Schalte kostenlose Piloten-Titel frei.', battlePassCurrentLabel: 'Ausgerüsteter Titel', battlePassNoTitle: 'Kein Titel ausgerüstet', battlePassProgressLabel: 'Fortschritt', battlePassTierLabel: 'Stufe', battlePassClaim: 'Abholen', battlePassEquip: 'Ausrüsten', battlePassEquipped: 'Ausgerüstet', battlePassLocked: 'Gesperrt', battlePassTierUp: 'Battle-Pass-Stufe freigeschaltet',
           battlePassRewardNames: ['Rekrut', 'Aufklärer', 'Ass', 'Vorhut', 'Wächter', 'Hüter', 'Sternengeschmiedet', 'Risswanderer', 'Leerenbrecher', 'Galaktische Legende'],
           soundLabel: 'Ton ein-/ausschalten', pauseLabel: 'Spiel pausieren', canvasLabel: 'Galaxy Siege Spiel', joystickLabel: 'Steuer-Joystick',
           classSelected: 'ausgewählt', available: 'Verfügbar', unlocked: 'Freigeschaltet', locked: 'Gesperrt',
-          challengeNames: ['Jäger der Späher', 'Ass-Pilot', 'Jäger der Leere', 'Sektor-Veteran', 'Galaxis-Legende', 'Punktejagd', 'Millionär', 'Bossbrecher', 'Dreadnought-Flotte', 'Combo-Kadett', 'Combo-Meister', 'EMP-Spezialist', 'Schub-Ass', 'Sammler', 'Volles Arsenal', 'Schildträger', 'Overdrive-Elite', 'Überlebender', 'Perfekter Lauf', 'Koop-Held'],
+          challengeNames: ['Jäger der Späher', 'Ass-Pilot', 'Jäger der Leere', 'Sektor-Veteran', 'Galaxis-Legende', 'Punktejagd', 'Millionär', 'Bossbrecher', 'Dreadnought-Flotte', 'Combo-Kadett', 'Combo-Meister', 'EMP-Spezialist', 'Schub-Ass', 'Sammler', 'Volles Arsenal', 'Schildträger', 'Overdrive-Elite', 'Überlebender', 'Perfekter Lauf', 'Kampagnensieger'],
           upgradeNames: ['Ionenstoß', 'Titanrumpf', 'Nova-Kern', 'Phasenschub', 'Plasmaklinge', 'EMP-Echo', 'Schildmatrix', 'Kritische Linse', 'Gravitationsbrunnen', 'Wirbelantrieb', 'Apex-Lauf', 'Zeitverzerrung', 'Dimensionsmagnet', 'Kopfgeldscanner', 'Stasisgeschoss', 'Solarpanzerung', 'Phönixflügel', 'Combo-Verstärker', 'Quantenschuss', 'Omega-Reaktor'],
           upgradeEffects: ['Blaster lädt schneller nach', 'Zusätzliche Startpanzerung', 'Größerer Explosionsradius', 'Kürzere Schub-Aufladezeit', 'Zielsuchende Plasmageschosse', 'EMP lädt schneller nach', 'Schild regeneriert automatisch', 'Höhere kritische Trefferchance', 'Größere Anziehung für Extras', 'Höhere Bewegungsgeschwindigkeit', 'Breitere Geschossstreuung', 'Längerer Overdrive', 'Mehr Punkte für Extras', 'Mehr Punkte pro Gegner', 'Verlangsamt Gegner beim Treffer', 'Weniger Rumpfschaden', 'Eine Notfall-Wiederbelebung', 'Combo klingt langsamer ab', 'Chance auf Abpraller', 'Bessere Elite-Belohnungen'],
           classNames: ['Nova-Vorhut', 'Solargeist', 'Aegis-Titan', 'Leerenjäger', 'Dreadnought-Jäger', 'Combo-Ronin', 'Risspirscher', 'Aegis-Anker', 'EMP-Orakel'],
@@ -2042,6 +2162,10 @@
         $('classesTitle').textContent = pageText('classesTitle');
         $('challengesTitle').textContent = pageText('challengesTitle');
         $('battlePassTitle').textContent = pageText('battlePassTitle');
+        $('classesTab').textContent = pageText('classesTitle');
+        $('missionsTab').textContent = pageText('challengesTitle');
+        $('battlePassTab').textContent = pageText('battlePassTitle');
+        ui.missionPassLink.textContent = pageText('challengeBattlePassBridge');
         $('reconnectOnlineBtn').textContent = pageText('reconnect');
         ui.muteBtn.setAttribute('aria-label', pageText('soundLabel'));
         ui.pauseBtn.setAttribute('aria-label', pageText('pauseLabel'));
@@ -2139,7 +2263,7 @@
         ['Combo Cadet', 10, 'maxCombo'], ['Combo Master', 25, 'maxCombo'], ['EMP Specialist', 10, 'emps'],
         ['Dash Ace', 25, 'dashes'], ['Collector', 20, 'pickups'], ['Full Arsenal', 5, 'maxWeapon'],
         ['Shield Bearer', 100, 'shield'], ['Overdrive Elite', 5, 'overdrives'], ['Survivor', 5, 'lives'],
-        ['Perfect Run', 1, 'perfectRuns'], ['Co-op Hero', 1, 'coopRuns']
+        ['Perfect Run', 1, 'perfectRuns'], ['Campaign Victor', 1, 'wins']
       ];
 
       const BATTLE_PASS_XP_PER_TIER = 250;
@@ -2464,6 +2588,37 @@
         return multiplier === 1 ? 100 : Math.round(Math.max(100, getSelectedClass().stat.shield) * multiplier);
       }
 
+      const CLASS_VISUALS = {
+        balanced: '#8ef0ff',
+        glass: '#ff7394',
+        tank: '#a78bfa',
+        hunter: '#7ef29a',
+        boss: '#ffd166',
+        combo: '#e879f9',
+        rift: '#67e8f9',
+        bulwark: '#fb923c',
+        oracle: '#c084fc'
+      };
+
+      function renderClassPreview() {
+        const interceptorClass = getSelectedClass();
+        const previewCtx = ui.classPreview.getContext('2d');
+        previewCtx.clearRect(0, 0, ui.classPreview.width, ui.classPreview.height);
+        drawShip(
+          ui.classPreview.width / 2,
+          ui.classPreview.height / 2,
+          0,
+          36,
+          CLASS_VISUALS[interceptorClass.id],
+          false,
+          interceptorClass.id,
+          previewCtx
+        );
+        const selectedIndex = interceptorClasses.indexOf(interceptorClass);
+        ui.classPreviewName.textContent = pageText('classNames', selectedIndex);
+        ui.classPreviewDescription.textContent = pageText('classDescriptions', selectedIndex);
+      }
+
       function renderClasses() {
         if (!ui.classGrid) return;
         ui.classGrid.replaceChildren();
@@ -2487,9 +2642,8 @@
           });
           ui.classGrid.appendChild(card);
         }
+        renderClassPreview();
       }
-      renderClasses();
-
       function updateBestScore(value) {
         if (sandboxMode) return;
         if (value <= bestScore) return;
@@ -2568,6 +2722,7 @@
         green: '#7ef29a',
         magenta: '#e879f9'
       };
+      renderClasses();
 
       const BOSS_ARCHETYPES = [
         { name: 'DREADNOUGHT', color: '#ffd166', radius: 50, health: 1, points: 10, spokes: 8, aimed: 2, spread: 0.28, rotation: 0.6, speed: 205 },
@@ -2919,6 +3074,7 @@
             ui.menu.classList.remove('hidden');
             ui.pause.classList.add('hidden');
             ui.over.classList.add('hidden');
+            ui.victory.classList.add('hidden');
             ui.phone.classList.add('hidden');
             ui.sandboxControls.classList.add('hidden');
             ui.bossHud.classList.remove('show');
@@ -3150,6 +3306,7 @@
         ui.boostConfirm.disabled = true;
         ui.menu.classList.add('hidden');
         ui.over.classList.add('hidden');
+        ui.victory.classList.add('hidden');
         ui.boostOverlay.classList.remove('hidden');
       }
 
@@ -3170,6 +3327,7 @@
         ui.boostOverlay.classList.add('hidden');
         ui.menu.classList.add('hidden');
         ui.over.classList.add('hidden');
+        ui.victory.classList.add('hidden');
         ui.pause.classList.add('hidden');
         ui.phone.classList.toggle('hidden', mode !== 'phone');
         ui.sandboxControls.classList.toggle('hidden', !sandboxMode);
@@ -3184,6 +3342,7 @@
         pendingBoostId = null;
         ui.boostOverlay.classList.add('hidden');
         if (state === 'over') ui.over.classList.remove('hidden');
+        else if (state === 'victory') ui.victory.classList.remove('hidden');
         else ui.menu.classList.remove('hidden');
       }
 
@@ -3224,9 +3383,31 @@
         resetJoy();
         ui.pause.classList.add('hidden');
         ui.over.classList.add('hidden');
+        ui.victory.classList.add('hidden');
         ui.phone.classList.add('hidden');
         ui.bossHud.classList.remove('show');
+        showMenuPage('home');
         ui.menu.classList.remove('hidden');
+      }
+
+      const menuPageTabs = [
+        ['homeTab', 'home'],
+        ['classesTab', 'classes'],
+        ['missionsTab', 'missions'],
+        ['battlePassTab', 'pass']
+      ];
+
+      function showMenuPage(activePage) {
+        document.querySelectorAll('[data-menu-page]').forEach((page) => {
+          page.hidden = page.dataset.menuPage !== activePage;
+        });
+        menuPageTabs.forEach(([tabId, page]) => {
+          const tab = $(tabId);
+          const active = page === activePage;
+          tab.classList.toggle('active', active);
+          tab.setAttribute('aria-selected', String(active));
+        });
+        ui.menu.querySelector('.dialog').scrollTop = 0;
       }
 
       function resetJoy() {
@@ -3515,6 +3696,7 @@
         updateBestScore(score);
 
         refreshHud();
+        if (enemyRef.bossIndex === FINAL_BOSS_INDEX && !sandboxMode) showVictory();
       }
 
       function damagePlayer(target = player, shieldDamage = 34, hullDamage = 1) {
@@ -3571,6 +3753,23 @@
           ui.phone.classList.add('hidden');
           ui.bossHud.classList.remove('show');
         }
+      }
+
+      function showVictory() {
+        if (state !== 'playing') return;
+        addChallenge('wins', 1);
+        state = 'victory';
+        clearFinalBossDialogue();
+        BossTrack.stop();
+        Music.stop();
+        $('victoryScore').textContent = Math.floor(score).toLocaleString();
+        $('victoryWave').textContent = wave;
+        $('victoryKills').textContent = kills.toLocaleString();
+        saveLeaderboardScore(pilotName(), Math.floor(score));
+        ui.over.classList.add('hidden');
+        ui.victory.classList.remove('hidden');
+        ui.phone.classList.add('hidden');
+        ui.bossHud.classList.remove('show');
       }
 
       function update(dt) {
@@ -4120,44 +4319,86 @@
         refreshHud();
       }
 
-      function drawShip(x, y, angle, r, color, isGhost = false) {
-        ctx.save();
-        ctx.translate(x, y);
-        ctx.rotate(angle + Math.PI / 2);
+      function drawShip(x, y, angle, r, color, isGhost = false, classId = selectedClassId, targetCtx = ctx) {
+        targetCtx.save();
+        targetCtx.translate(x, y);
+        targetCtx.rotate(angle + Math.PI / 2);
 
         if (!isGhost) {
           // Animated thruster flame
-          const flameLen = r * (0.85 + Math.sin(elapsed * 42) * 0.25 + (player.dashTime > 0 ? 0.9 : 0));
-          ctx.fillStyle = overdriveTimer > 0 ? '#ffd166' : '#38bdf8';
-          ctx.beginPath();
-          ctx.moveTo(-r * 0.34, r * 0.72);
-          ctx.lineTo(0, r * 0.72 + flameLen);
-          ctx.lineTo(r * 0.34, r * 0.72);
-          ctx.closePath();
-          ctx.fill();
+          const flameLen = r * (0.85 + Math.sin(elapsed * 42) * 0.25 + (player && player.dashTime > 0 ? 0.9 : 0));
+          targetCtx.fillStyle = overdriveTimer > 0 ? '#ffd166' : CLASS_VISUALS[classId] || '#38bdf8';
+          targetCtx.beginPath();
+          targetCtx.moveTo(-r * 0.34, r * 0.72);
+          targetCtx.lineTo(0, r * 0.72 + flameLen);
+          targetCtx.lineTo(r * 0.34, r * 0.72);
+          targetCtx.closePath();
+          targetCtx.fill();
 
-          ctx.shadowBlur = 22;
-          ctx.shadowColor = color;
+          targetCtx.shadowBlur = 22;
+          targetCtx.shadowColor = color;
         }
 
-        ctx.fillStyle = color;
-        ctx.beginPath();
-        ctx.moveTo(0, -r * 1.48);
-        ctx.lineTo(r * 0.88, r);
-        ctx.lineTo(0, r * 0.56);
-        ctx.lineTo(-r * 0.88, r);
-        ctx.closePath();
-        ctx.fill();
+        const shipColor = isGhost ? color : (color === colors.gold ? colors.gold : CLASS_VISUALS[classId] || color);
+        targetCtx.fillStyle = shipColor;
+        targetCtx.beginPath();
+        if (classId === 'tank' || classId === 'bulwark') {
+          targetCtx.moveTo(0, -r * 1.35);
+          targetCtx.lineTo(r * 0.58, -r * 0.15);
+          targetCtx.lineTo(r * 1.3, r * 0.8);
+          targetCtx.lineTo(r * 0.42, r * 0.66);
+          targetCtx.lineTo(0, r * 0.95);
+          targetCtx.lineTo(-r * 0.42, r * 0.66);
+          targetCtx.lineTo(-r * 1.3, r * 0.8);
+          targetCtx.lineTo(-r * 0.58, -r * 0.15);
+        } else if (classId === 'glass' || classId === 'rift') {
+          targetCtx.moveTo(0, -r * 1.75);
+          targetCtx.lineTo(r * 0.64, r * 0.85);
+          targetCtx.lineTo(0, r * 0.52);
+          targetCtx.lineTo(-r * 0.64, r * 0.85);
+        } else if (classId === 'hunter' || classId === 'oracle') {
+          targetCtx.moveTo(0, -r * 1.48);
+          targetCtx.lineTo(r * 0.72, r * 0.32);
+          targetCtx.lineTo(r * 1.08, r * 0.94);
+          targetCtx.lineTo(r * 0.25, r * 0.72);
+          targetCtx.lineTo(0, r * 0.56);
+          targetCtx.lineTo(-r * 0.25, r * 0.72);
+          targetCtx.lineTo(-r * 1.08, r * 0.94);
+          targetCtx.lineTo(-r * 0.72, r * 0.32);
+        } else if (classId === 'boss') {
+          targetCtx.moveTo(0, -r * 1.5);
+          targetCtx.lineTo(r * 0.48, -r * 0.36);
+          targetCtx.lineTo(r * 1.1, r * 0.86);
+          targetCtx.lineTo(r * 0.42, r * 0.62);
+          targetCtx.lineTo(0, r * 0.9);
+          targetCtx.lineTo(-r * 0.42, r * 0.62);
+          targetCtx.lineTo(-r * 1.1, r * 0.86);
+          targetCtx.lineTo(-r * 0.48, -r * 0.36);
+        } else if (classId === 'combo') {
+          targetCtx.moveTo(0, -r * 1.65);
+          targetCtx.lineTo(r * 0.93, r * 0.76);
+          targetCtx.lineTo(r * 0.26, r * 0.55);
+          targetCtx.lineTo(0, r * 0.92);
+          targetCtx.lineTo(-r * 0.26, r * 0.55);
+          targetCtx.lineTo(-r * 0.93, r * 0.76);
+        } else {
+          targetCtx.moveTo(0, -r * 1.48);
+          targetCtx.lineTo(r * 0.88, r);
+          targetCtx.lineTo(0, r * 0.56);
+          targetCtx.lineTo(-r * 0.88, r);
+        }
+        targetCtx.closePath();
+        targetCtx.fill();
 
         if (!isGhost) {
-          ctx.shadowBlur = 0;
-          ctx.fillStyle = '#eaffff';
-          ctx.beginPath();
-          ctx.ellipse(0, -r * 0.1, r * 0.2, r * 0.38, 0, 0, Math.PI * 2);
-          ctx.fill();
+          targetCtx.shadowBlur = 0;
+          targetCtx.fillStyle = '#eaffff';
+          targetCtx.beginPath();
+          targetCtx.ellipse(0, -r * 0.1, r * 0.2, r * 0.38, 0, 0, Math.PI * 2);
+          targetCtx.fill();
         }
 
-        ctx.restore();
+        targetCtx.restore();
       }
 
       function render() {
@@ -4631,6 +4872,9 @@
       });
 
       // Menu & HUD Buttons
+      menuPageTabs.forEach(([tabId, page]) => {
+        $(tabId).addEventListener('click', () => showMenuPage(page));
+      });
       $('boostConfirmBtn').addEventListener('click', () => {
         if (!pendingStartMode || !pendingBoostId) return;
         const nextMode = pendingStartMode;
@@ -4734,6 +4978,8 @@
         }
       });
       $('menuFromOverBtn').addEventListener('click', returnToMenu);
+      $('victoryRestartBtn').addEventListener('click', () => start(mode));
+      $('victoryMenuBtn').addEventListener('click', returnToMenu);
       ui.pauseBtn.addEventListener('click', requestPauseToggle);
       ui.muteBtn.addEventListener('click', () => {
         Sound.toggleMute();
