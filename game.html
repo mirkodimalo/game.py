@@ -1203,6 +1203,7 @@
           <option value="zig" data-i18n="sandboxZig">Zigzag</option>
           <option value="sniper" data-i18n="sandboxSniper">Sniper</option>
           <option value="brute" data-i18n="sandboxBrute">Brute</option>
+          <option value="miniBoss">Mini-Boss</option>
         </select>
         <button id="sandboxSpawnEnemyBtn" type="button" data-i18n="sandboxSpawnEnemy">Spawn enemy</button>
         <button id="sandboxSpawnBossBtn" type="button" data-i18n="sandboxSpawnBoss">Spawn boss</button>
@@ -1425,7 +1426,7 @@
   <div id="victoryOverlay" class="overlay hidden">
     <section class="dialog">
       <div class="eyebrow" data-i18n="finalBossDefeated">The final boss is defeated!</div>
-      <h1>VITTORIA</h1>
+      <h1 data-i18n="victory">VICTORY</h1>
       <p data-i18n="victoryMessage">Hai superato l'ondata 25 e sconfitto la Singolarità cremisi!</p>
       <div class="summary-grid">
         <div class="summary-box"><small data-i18n="finalScore">Final Score</small><strong id="victoryScore">0</strong></div>
@@ -1844,7 +1845,7 @@
           createInvite: 'Create invite', copyText: 'Copy text', leaderboard: 'Leaderboard · this device', noScores: 'No scores yet — play a round!',
           best: 'BEST', score: 'Score', lives: 'Lives', wave: 'Wave', weapon: 'Weapon', shield: 'Shield', dash: 'Dash', combo: 'Combo',
           pausedEyebrow: 'Systems Standby', paused: 'Paused', pausedHelp: 'Press <b>Esc</b> or tap Resume to re-engage the fleet.',
-          resume: 'Resume', mainMenu: 'Main Menu', victoryMessage: 'You cleared wave 25 and defeated the Crimson Singularity!', gameOverEyebrow: 'Hull Breached', gameOver: 'Game Over',
+          resume: 'Resume', mainMenu: 'Main Menu', victory: 'VICTORY', victoryMessage: 'You cleared wave 25 and defeated the Crimson Singularity!', gameOverEyebrow: 'Hull Breached', gameOver: 'Game Over',
           finalScore: 'Final Score', waveReached: 'Wave Reached', hostilesDown: 'Hostiles Down', launchAgain: 'Launch Again', changeMode: 'Change Mode',
           ready: 'READY', pcActive: 'PC controls active', phoneActive: 'Phone controls active', onlineWaiting: 'Waiting for the other player…',
           onlineConnected: 'Players connected! Starting co-op…', onlineHostCreated: 'Invite created. Send the text above to the other player.',
@@ -1880,7 +1881,7 @@
           createInvite: 'Crea invito', copyText: 'Copia testo', leaderboard: 'Classifica · questo dispositivo', noScores: 'Nessun punteggio: gioca una partita!',
           best: 'RECORD', score: 'Punti', lives: 'Vite', wave: 'Ondata', weapon: 'Arma', shield: 'Scudo', dash: 'Scatto', combo: 'Combo',
           pausedEyebrow: 'Sistemi in standby', paused: 'In pausa', pausedHelp: 'Premi <b>Esc</b> o Riprendi per tornare in battaglia.',
-          resume: 'Riprendi', mainMenu: 'Menu principale', victoryMessage: 'Hai superato l’ondata 25 e sconfitto la Singolarità cremisi!', gameOverEyebrow: 'Scafo perforato', gameOver: 'Partita terminata',
+          resume: 'Riprendi', mainMenu: 'Menu principale', victory: 'VITTORIA', victoryMessage: 'Hai superato l’ondata 25 e sconfitto la Singolarità cremisi!', gameOverEyebrow: 'Scafo perforato', gameOver: 'Partita terminata',
           finalScore: 'Punteggio finale', waveReached: 'Ondata raggiunta', hostilesDown: 'Nemici eliminati', launchAgain: 'Gioca ancora', changeMode: 'Cambia modalità',
           ready: 'PRONTO', pcActive: 'Comandi PC attivi', phoneActive: 'Comandi telefono attivi', onlineWaiting: 'In attesa dell’altro giocatore…',
           onlineConnected: 'Giocatori connessi! Avvio co-op…', onlineHostCreated: 'Invito creato. Invia il testo qui sopra all’altro giocatore.',
@@ -1916,7 +1917,7 @@
           createInvite: 'Crear invitación', copyText: 'Copiar texto', leaderboard: 'Clasificación · este dispositivo', noScores: 'Aún no hay puntuaciones. ¡Juega!',
           best: 'RÉCORD', score: 'Puntos', lives: 'Vidas', wave: 'Oleada', weapon: 'Arma', shield: 'Escudo', dash: 'Impulso', combo: 'Combo',
           pausedEyebrow: 'Sistemas en espera', paused: 'En pausa', pausedHelp: 'Pulsa <b>Esc</b> o Reanudar para volver a la batalla.',
-          resume: 'Reanudar', mainMenu: 'Menú principal', victoryMessage: '¡Superaste la oleada 25 y derrotaste a la Singularidad Carmesí!', gameOverEyebrow: 'Casco dañado', gameOver: 'Fin de la partida',
+          resume: 'Reanudar', mainMenu: 'Menú principal', victory: 'VICTORIA', victoryMessage: '¡Superaste la oleada 25 y derrotaste a la Singularidad Carmesí!', gameOverEyebrow: 'Casco dañado', gameOver: 'Fin de la partida',
           finalScore: 'Puntuación final', waveReached: 'Oleada alcanzada', hostilesDown: 'Enemigos abatidos', launchAgain: 'Jugar otra vez', changeMode: 'Cambiar modo',
           ready: 'LISTO', pcActive: 'Controles de PC activos', phoneActive: 'Controles móviles activos', onlineWaiting: 'Esperando al otro jugador…',
           onlineConnected: '¡Jugadores conectados! Iniciando cooperativo…', onlineHostCreated: 'Invitación creada. Envía el texto de arriba al otro jugador.',
@@ -1952,7 +1953,7 @@
           createInvite: 'Créer une invitation', copyText: 'Copier le texte', leaderboard: 'Classement · cet appareil', noScores: 'Aucun score pour l’instant — jouez !',
           best: 'RECORD', score: 'Score', lives: 'Vies', wave: 'Vague', weapon: 'Arme', shield: 'Bouclier', dash: 'Charge', combo: 'Combo',
           pausedEyebrow: 'Systèmes en veille', paused: 'En pause', pausedHelp: 'Appuyez sur <b>Échap</b> ou Reprendre pour repartir au combat.',
-          resume: 'Reprendre', mainMenu: 'Menu principal', victoryMessage: 'Vous avez terminé la vague 25 et vaincu la Singularité écarlate !', gameOverEyebrow: 'Coque percée', gameOver: 'Partie terminée',
+          resume: 'Reprendre', mainMenu: 'Menu principal', victory: 'VICTOIRE', victoryMessage: 'Vous avez terminé la vague 25 et vaincu la Singularité écarlate !', gameOverEyebrow: 'Coque percée', gameOver: 'Partie terminée',
           finalScore: 'Score final', waveReached: 'Vague atteinte', hostilesDown: 'Ennemis détruits', launchAgain: 'Rejouer', changeMode: 'Changer de mode',
           ready: 'PRÊT', pcActive: 'Commandes PC activées', phoneActive: 'Commandes téléphone activées', onlineWaiting: 'En attente de l’autre joueur…',
           onlineConnected: 'Joueurs connectés ! Démarrage de la coop…', onlineHostCreated: 'Invitation créée. Envoyez le texte ci-dessus à l’autre joueur.',
@@ -1988,7 +1989,7 @@
           createInvite: 'Einladung erstellen', copyText: 'Text kopieren', leaderboard: 'Bestenliste · dieses Gerät', noScores: 'Noch keine Punkte — starte eine Runde!',
           best: 'BESTE', score: 'Punkte', lives: 'Leben', wave: 'Welle', weapon: 'Waffe', shield: 'Schild', dash: 'Schub', combo: 'Combo',
           pausedEyebrow: 'Systeme im Standby', paused: 'Pausiert', pausedHelp: 'Drücke <b>Esc</b> oder Fortsetzen, um weiterzukämpfen.',
-          resume: 'Fortsetzen', mainMenu: 'Hauptmenü', victoryMessage: 'Du hast Welle 25 geschafft und die karminrote Singularität besiegt!', gameOverEyebrow: 'Hülle beschädigt', gameOver: 'Spiel vorbei',
+          resume: 'Fortsetzen', mainMenu: 'Hauptmenü', victory: 'SIEG', victoryMessage: 'Du hast Welle 25 geschafft und die karminrote Singularität besiegt!', gameOverEyebrow: 'Hülle beschädigt', gameOver: 'Spiel vorbei',
           finalScore: 'Endpunktzahl', waveReached: 'Erreichte Welle', hostilesDown: 'Gegner besiegt', launchAgain: 'Nochmal spielen', changeMode: 'Modus ändern',
           ready: 'BEREIT', pcActive: 'PC-Steuerung aktiv', phoneActive: 'Handy-Steuerung aktiv', onlineWaiting: 'Warte auf den anderen Spieler…',
           onlineConnected: 'Spieler verbunden! Koop startet…', onlineHostCreated: 'Einladung erstellt. Sende den Text oben an den anderen Spieler.',
@@ -2743,8 +2744,12 @@
 
       const MAX_WAVE = 25;
       const FINAL_BOSS_INDEX = BOSS_ARCHETYPES.length - 1;
+      const BOSS_HEALTH_MULTIPLIER = 10;
       function isBossWave(value) {
         return value % 4 === 0 || value === 14 || value === 22;
+      }
+      function isMiniBossWave(value) {
+        return value >= 3 && value % 4 === 3;
       }
 
       function bossIndexForWave(value) {
@@ -3497,6 +3502,7 @@
           zig:    [14, 3.0, '#c084fc', 162],
           brute:  [25, 8.0, '#fb923c', 78],
           sniper: [17, 4.2, '#38bdf8', 105],
+          miniBoss: [38, 115 + wave * 14, '#fb7185', 116],
           boss:   [50, 85 + wave * 18, '#ffd166', 68]
         };
 
@@ -3504,8 +3510,8 @@
         const bossRadius = bossArchetype ? bossArchetype.radius : r;
         const bossColor = bossArchetype ? bossArchetype.color : color;
         const hp = bossArchetype
-          ? Math.round(baseHp * bossArchetype.health * (1 + (wave - 4) * 0.08))
-          : Math.round(baseHp * (1 + (wave - 1) * 0.12) * 10) / 10;
+          ? Math.round(baseHp * bossArchetype.health * (1 + (wave - 4) * 0.08) * BOSS_HEALTH_MULTIPLIER)
+          : Math.round(baseHp * (1 + (wave - 1) * 0.12) * (kind === 'miniBoss' ? BOSS_HEALTH_MULTIPLIER : 1) * 10) / 10;
 
         if (kind === 'boss') {
           clearFinalBossDialogue();
@@ -3561,6 +3567,15 @@
             color
           });
         }
+      }
+
+      function spawnRegularEnemy() {
+        let kind = 'scout';
+        const r = Math.random();
+        if (wave >= 2 && r > 0.62) kind = 'zig';
+        if (wave >= 3 && r > 0.80) kind = 'sniper';
+        if (wave >= 4 && r > 0.90) kind = 'brute';
+        spawnEnemy(kind);
       }
 
       function shoot(ship = player, owner = 1, angle = null) {
@@ -3641,7 +3656,7 @@
         runChallenges.kills = kills;
         updateChallenge('kills', kills);
 
-        const basePts = enemyRef.type === 'boss' ? 800 : enemyRef.type === 'brute' ? 140 : enemyRef.type === 'sniper' ? 110 : 60;
+        const basePts = enemyRef.type === 'boss' ? 800 : enemyRef.type === 'miniBoss' ? 320 : enemyRef.type === 'brute' ? 140 : enemyRef.type === 'sniper' ? 110 : 60;
         const gained = basePts * combo;
         score += gained;
 
@@ -3651,9 +3666,9 @@
         updateChallenge('maxCombo', combo);
 
         const isBoss = enemyRef.type === 'boss';
-        awardBattlePassXp(isBoss ? 60 : 8);
+        awardBattlePassXp(isBoss ? 60 : enemyRef.type === 'miniBoss' ? 25 : 8);
         Sound.explode(isBoss || enemyRef.type === 'brute');
-        burst(enemyRef.x, enemyRef.y, enemyRef.color, isBoss ? 48 : 20, isBoss ? 250 : 185);
+        burst(enemyRef.x, enemyRef.y, enemyRef.color, isBoss ? 48 : enemyRef.type === 'miniBoss' ? 28 : 20, isBoss ? 250 : enemyRef.type === 'miniBoss' ? 210 : 185);
         addShockwave(enemyRef.x, enemyRef.y, enemyRef.r * 2.6, enemyRef.color);
         addFloatText(enemyRef.x, enemyRef.y - 8, `+${gained}`, isBoss ? colors.gold : '#ffffff');
 
@@ -3826,23 +3841,24 @@
 
         // Enemy spawning
         const hasBoss = enemies.some((e) => e.type === 'boss');
-        if (!hasBoss) {
+        const hasMiniBoss = enemies.some((e) => e.type === 'miniBoss');
+        const hasFinalBoss = enemies.some((e) => e.type === 'boss' && e.bossIndex === FINAL_BOSS_INDEX);
+        if (!hasFinalBoss) {
           spawnTimer -= dt;
 
           if (spawnTimer <= 0 && enemies.length < Math.min(14, 5 + Math.ceil(wave / 2))) {
             spawnTimer = Math.max(0.75, 1.65 - wave * 0.025) + Math.random() * 0.55;
 
-            if (wave === MAX_WAVE) {
+            if (hasBoss || hasMiniBoss) {
+              spawnRegularEnemy();
+            } else if (wave === MAX_WAVE) {
               if (!finalBossDefeated) spawnEnemy('boss');
             } else if (isBossWave(wave)) {
               spawnEnemy('boss');
+            } else if (isMiniBossWave(wave)) {
+              spawnEnemy('miniBoss');
             } else if (wave < MAX_WAVE) {
-              let kind = 'scout';
-              const r = Math.random();
-              if (wave >= 2 && r > 0.62) kind = 'zig';
-              if (wave >= 3 && r > 0.80) kind = 'sniper';
-              if (wave >= 4 && r > 0.90) kind = 'brute';
-              spawnEnemy(kind);
+              spawnRegularEnemy();
             }
           }
         }
@@ -4151,6 +4167,24 @@
             ui.bossFill.style.width = `${hpPct}%`;
             ui.bossHpText.textContent = `${Math.ceil(hpPct)}%`;
 
+          } else if (e.type === 'miniBoss') {
+            const orbit = Math.sin(e.phase * 1.8) * 0.55;
+            e.x += (dx / d) * e.speed * dt + Math.cos(toPlayer + Math.PI / 2) * orbit * e.speed * dt;
+            e.y += (dy / d) * e.speed * dt + Math.sin(toPlayer + Math.PI / 2) * orbit * e.speed * dt;
+            e.fire -= dt;
+            if (e.fire <= 0) {
+              for (let n = -2; n <= 2; n++) {
+                const off = n * 0.13;
+                bullets.push({
+                  x: e.x, y: e.y,
+                  vx: Math.cos(toPlayer + off) * 330,
+                  vy: Math.sin(toPlayer + off) * 330,
+                  r: 5.2, team: 'e', color: e.color
+                });
+              }
+              e.fire = 1.35;
+            }
+
           } else if (e.type === 'sniper') {
             const preferredDist = 270;
             if (d > preferredDist) {
@@ -4206,7 +4240,7 @@
             ? remotePlayer
             : player;
           if (Math.hypot(collisionTarget.x - e.x, collisionTarget.y - e.y) < collisionTarget.r + e.r - 3) {
-            if (e.type !== 'boss') {
+            if (e.type !== 'boss' && e.type !== 'miniBoss') {
               enemies.splice(i, 1);
               burst(e.x, e.y, e.color, 14, 150);
             }
@@ -4898,6 +4932,7 @@
         ui.bossHud.classList.remove('show');
         spawnTimer = 1.6;
         if (wave === MAX_WAVE || isBossWave(wave)) spawnEnemy('boss');
+        else if (isMiniBossWave(wave)) spawnEnemy('miniBoss');
         else announce(t('waveAnnounce', { wave }));
         refreshHud();
       });
