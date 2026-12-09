@@ -396,7 +396,8 @@
       line-height: 1.35;
     }
 
-    #sandboxModeBtn {
+    #sandboxModeBtn,
+    #sandboxPhoneModeBtn {
       grid-column: 1 / -1;
     }
 
@@ -420,6 +421,53 @@
 
     .sandbox-controls.hidden {
       display: none;
+    }
+
+    #sandboxToggleBtn {
+      display: none;
+    }
+
+    body.phone-sandbox #sandboxToggleBtn {
+      display: inline-block;
+    }
+
+    body.phone-sandbox .sandbox-controls {
+      left: max(12px, env(safe-area-inset-left));
+      right: max(12px, env(safe-area-inset-right));
+      top: calc(150px + env(safe-area-inset-top));
+      bottom: auto;
+      max-height: min(42vh, calc(100dvh - 170px));
+      overflow-y: auto;
+    }
+
+    @media (orientation: landscape) and (min-width: 761px) {
+      body.phone-sandbox .sandbox-controls {
+        left: max(12px, env(safe-area-inset-left));
+        right: auto;
+        top: calc(110px + env(safe-area-inset-top));
+        width: min(calc(100vw - 24px), 650px);
+        max-height: 105px;
+      }
+    }
+
+    body.phone-sandbox .sandbox-controls.collapsed {
+      right: auto;
+      width: max-content;
+      max-width: calc(100vw - 24px);
+      max-height: none;
+      overflow: visible;
+    }
+
+    body.phone-sandbox .sandbox-controls.collapsed > :not(#sandboxToggleBtn) {
+      display: none;
+    }
+
+    #sandboxToggleBtn::after {
+      content: " −";
+    }
+
+    .sandbox-controls.collapsed #sandboxToggleBtn::after {
+      content: " +";
     }
 
     .sandbox-controls label {
@@ -1194,6 +1242,7 @@
       </div>
 
       <div id="sandboxControls" class="sandbox-controls hidden">
+        <button id="sandboxToggleBtn" type="button" aria-expanded="true" data-i18n="sandboxControlsLabel">Sandbox controls</button>
         <label for="sandboxWaveInput" data-i18n="sandboxWaveLabel">Wave</label>
         <input id="sandboxWaveInput" type="number" min="1" max="25" value="1" />
         <button id="sandboxSetWaveBtn" type="button" data-i18n="sandboxSetWave">Set wave</button>
@@ -1318,6 +1367,10 @@
           </button>
           <button class="mode-card" id="sandboxModeBtn">
             <strong data-i18n="sandboxMode">Sandbox Mode</strong>
+            <span data-i18n="sandboxHelp">Practice freely: choose a wave, spawn enemies or bosses, and restore your ship. Progress and scores are not saved.</span>
+          </button>
+          <button class="mode-card phone" id="sandboxPhoneModeBtn">
+            <strong data-i18n="sandboxPhoneMode">◉ Phone Sandbox</strong>
             <span data-i18n="sandboxHelp">Practice freely: choose a wave, spawn enemies or bosses, and restore your ship. Progress and scores are not saved.</span>
           </button>
         </div>
@@ -1831,12 +1884,13 @@
           tagline: 'Defend the Sector', gameTitle: 'Galaxy Siege', intro: 'Pilot an elite interceptor through a collapsing star sector. Chain kills, upgrade your arsenal, break enemy formations, and outfly the Dreadnought core.',
           language: 'Language', pilotName: 'Pilot name', pcMode: '⌨ PC Mode', pcHelp: 'WASD / Arrows to fly · Shift / Right-Click to Dash · E for EMP<br>Mouse to aim · Left-Click or Space to fire',
           phoneMode: '◉ Phone Mode', phoneHelp: 'Left thumbstick to move and aim<br>Hold FIRE to shoot · Tap DASH to evade',
-          sandboxMode: 'Sandbox Mode', sandboxHelp: 'Practice freely: choose a wave, spawn enemies or bosses, and restore your ship. Progress and scores are not saved.',
+          sandboxMode: 'Sandbox Mode', sandboxPhoneMode: '◉ Phone Sandbox', sandboxControlsLabel: 'Sandbox controls', sandboxHelp: 'Practice freely: choose a wave, spawn enemies or bosses, and restore your ship. Progress and scores are not saved.',
           sandboxWaveLabel: 'Wave', sandboxSetWave: 'Set wave', sandboxEnemyLabel: 'Enemy', sandboxScout: 'Scout', sandboxZig: 'Zigzag', sandboxSniper: 'Sniper', sandboxBrute: 'Brute',
           sandboxSpawnEnemy: 'Spawn enemy', sandboxSpawnBoss: 'Spawn boss', sandboxHeal: 'Restore ship', sandboxRestored: 'Ship restored.', sandboxActive: 'Sandbox ready — progress and scores are not saved.', sandboxBossExists: 'A boss is already active.',
           finalBossWarning: '⚠ THE CRIMSON SINGULARITY HAS EMERGED · FINAL WAVE', finalBossDefeated: 'The Singularity collapsed! Wave 25 complete.',
           bossGravity: '⚠ SINGULARITY PULL · DASH TO RESIST', bossRiftBurst: '⚠ RIFT BURST INCOMING',
           bossLaserCharge: '⚠ CRIMSON LASER LOCKING ON · MOVE TO DODGE', bossLaserFire: '⚠ CRIMSON LASER FIRED',
+          miniBossLaserCharge: '⚠ MINI-BOSS LASER LOCKING ON · MOVE TO DODGE', miniBossLaserFire: '⚠ MINI-BOSS LASER FIRED',
           bossAbilityWarning: '⚠ {name} IS CHARGING A UNIQUE ATTACK',
           helpShields: '<b>Shields & Dash:</b> Shields absorb hits and auto-recharge. Dash grants brief invulnerability.',
           helpPickups: '<b>Pickups:</b> <span style="color:#7ef29a">+</span> Heal · <span style="color:#ffd166">✦</span> Weapon · <span style="color:#8ef0ff">⚡</span> Overdrive · <span style="color:#e879f9">✹</span> EMP',
@@ -1867,12 +1921,13 @@
           tagline: 'Difendi il settore', gameTitle: 'Galaxy Siege', intro: 'Pilota un intercettore d’élite in un settore stellare in collasso. Combina eliminazioni, potenzia l’arsenale e sconfiggi il nucleo Dreadnought.',
           language: 'Lingua', pilotName: 'Nome pilota', pcMode: '⌨ Modalità PC', pcHelp: 'WASD / Frecce per volare · Maiusc / clic destro per scattare · E per EMP<br>Mouse per mirare · clic sinistro o Spazio per sparare',
           phoneMode: '◉ Modalità telefono', phoneHelp: 'Joystick sinistro per muoverti e mirare<br>Tieni FUOCO per sparare · tocca SCATTO per schivare',
-          sandboxMode: 'Modalità sandbox', sandboxHelp: 'Allenati liberamente: scegli un’ondata, genera nemici o boss e ripara la nave. Progressi e punteggi non vengono salvati.',
+          sandboxMode: 'Modalità sandbox', sandboxPhoneMode: '◉ Sandbox telefono', sandboxControlsLabel: 'Comandi sandbox', sandboxHelp: 'Allenati liberamente: scegli un’ondata, genera nemici o boss e ripara la nave. Progressi e punteggi non vengono salvati.',
           sandboxWaveLabel: 'Ondata', sandboxSetWave: 'Imposta ondata', sandboxEnemyLabel: 'Nemico', sandboxScout: 'Ricognitore', sandboxZig: 'Zigzag', sandboxSniper: 'Cecchino', sandboxBrute: 'Bruto',
           sandboxSpawnEnemy: 'Genera nemico', sandboxSpawnBoss: 'Genera boss', sandboxHeal: 'Ripara nave', sandboxRestored: 'Nave riparata.', sandboxActive: 'Sandbox pronta: progressi e punteggi non vengono salvati.', sandboxBossExists: 'C’è già un boss in campo.',
           finalBossWarning: '⚠ È APPARSA LA SINGOLARITÀ CREMISI · ONDATA FINALE', finalBossDefeated: 'La Singolarità è collassata! Ondata 25 completata.',
           bossGravity: '⚠ ATTRAZIONE DELLA SINGOLARITÀ · SCATTA PER RESISTERE', bossRiftBurst: '⚠ IN ARRIVO UN’ESPLOSIONE DIMENSIONALE',
           bossLaserCharge: '⚠ LASER CREMISI IN CARICA · MUOVITI PER SCHIVARE', bossLaserFire: '⚠ LASER CREMISI SPARATO',
+          miniBossLaserCharge: '⚠ LASER DEL MINI-BOSS IN CARICA · MUOVITI PER SCHIVARE', miniBossLaserFire: '⚠ LASER DEL MINI-BOSS SPARATO',
           bossAbilityWarning: '⚠ {name} STA CARICANDO UN ATTACCO UNICO',
           helpShields: '<b>Scudi e scatto:</b> gli scudi assorbono i colpi e si ricaricano. Lo scatto concede una breve invulnerabilità.',
           helpPickups: '<b>Bonus:</b> <span style="color:#7ef29a">+</span> Cura · <span style="color:#ffd166">✦</span> Arma · <span style="color:#8ef0ff">⚡</span> Overdrive · <span style="color:#e879f9">✹</span> EMP',
@@ -1903,12 +1958,13 @@
           tagline: 'Defiende el sector', gameTitle: 'Galaxy Siege', intro: 'Pilota un interceptor de élite por un sector estelar en colapso. Encadena bajas, mejora tu arsenal y derrota al núcleo Dreadnought.',
           language: 'Idioma', pilotName: 'Nombre del piloto', pcMode: '⌨ Modo PC', pcHelp: 'WASD / Flechas para volar · Mayús / clic derecho para impulsarte · E para EMP<br>Ratón para apuntar · clic izquierdo o Espacio para disparar',
           phoneMode: '◉ Modo móvil', phoneHelp: 'Joystick izquierdo para moverte y apuntar<br>Mantén FUEGO para disparar · toca IMPULSO para esquivar',
-          sandboxMode: 'Modo sandbox', sandboxHelp: 'Entrena libremente: elige una oleada, genera enemigos o jefes y repara tu nave. El progreso y las puntuaciones no se guardan.',
+          sandboxMode: 'Modo sandbox', sandboxPhoneMode: '◉ Sandbox móvil', sandboxControlsLabel: 'Controles sandbox', sandboxHelp: 'Entrena libremente: elige una oleada, genera enemigos o jefes y repara tu nave. El progreso y las puntuaciones no se guardan.',
           sandboxWaveLabel: 'Oleada', sandboxSetWave: 'Fijar oleada', sandboxEnemyLabel: 'Enemigo', sandboxScout: 'Explorador', sandboxZig: 'Serpenteante', sandboxSniper: 'Francotirador', sandboxBrute: 'Bruto',
           sandboxSpawnEnemy: 'Generar enemigo', sandboxSpawnBoss: 'Generar jefe', sandboxHeal: 'Reparar nave', sandboxRestored: 'Nave reparada.', sandboxActive: 'Sandbox lista: el progreso y las puntuaciones no se guardan.', sandboxBossExists: 'Ya hay un jefe activo.',
           finalBossWarning: '⚠ HA APARECIDO LA SINGULARIDAD CARMESÍ · OLEADA FINAL', finalBossDefeated: '¡La Singularidad colapsó! Oleada 25 completada.',
           bossGravity: '⚠ ATRACCIÓN DE LA SINGULARIDAD · USA EL IMPULSO PARA RESISTIR', bossRiftBurst: '⚠ SE ACERCA UNA EXPLOSIÓN DIMENSIONAL',
           bossLaserCharge: '⚠ LÁSER CARMESÍ FIJANDO EL BLANCO · MUÉVETE PARA ESQUIVAR', bossLaserFire: '⚠ LÁSER CARMESÍ DISPARADO',
+          miniBossLaserCharge: '⚠ EL LÁSER DEL MINIJEFE TE APUNTA · MUÉVETE PARA ESQUIVAR', miniBossLaserFire: '⚠ LÁSER DEL MINIJEFE DISPARADO',
           bossAbilityWarning: '⚠ {name} ESTÁ CARGANDO UN ATAQUE ÚNICO',
           helpShields: '<b>Escudos e impulso:</b> los escudos absorben impactos y se recargan. El impulso concede invulnerabilidad breve.',
           helpPickups: '<b>Mejoras:</b> <span style="color:#7ef29a">+</span> Curación · <span style="color:#ffd166">✦</span> Arma · <span style="color:#8ef0ff">⚡</span> Sobrecarga · <span style="color:#e879f9">✹</span> EMP',
@@ -1939,12 +1995,13 @@
           tagline: 'Défendez le secteur', gameTitle: 'Galaxy Siege', intro: 'Pilotez un intercepteur d’élite dans un secteur stellaire en effondrement. Enchaînez les éliminations, améliorez votre arsenal et détruisez le cœur Dreadnought.',
           language: 'Langue', pilotName: 'Nom du pilote', pcMode: '⌨ Mode PC', pcHelp: 'WASD / Flèches pour voler · Maj / clic droit pour foncer · E pour EMP<br>Souris pour viser · clic gauche ou Espace pour tirer',
           phoneMode: '◉ Mode téléphone', phoneHelp: 'Joystick gauche pour bouger et viser<br>Maintenez TIR pour tirer · touchez FONCER pour esquiver',
-          sandboxMode: 'Mode bac à sable', sandboxHelp: 'Entraînez-vous librement : choisissez une vague, faites apparaître des ennemis ou des boss et réparez votre vaisseau. Progression et scores ne sont pas enregistrés.',
+          sandboxMode: 'Mode bac à sable', sandboxPhoneMode: '◉ Bac à sable téléphone', sandboxControlsLabel: 'Commandes bac à sable', sandboxHelp: 'Entraînez-vous librement : choisissez une vague, faites apparaître des ennemis ou des boss et réparez votre vaisseau. Progression et scores ne sont pas enregistrés.',
           sandboxWaveLabel: 'Vague', sandboxSetWave: 'Choisir la vague', sandboxEnemyLabel: 'Ennemi', sandboxScout: 'Éclaireur', sandboxZig: 'Zigzag', sandboxSniper: 'Franc-tireur', sandboxBrute: 'Brute',
           sandboxSpawnEnemy: 'Créer un ennemi', sandboxSpawnBoss: 'Créer un boss', sandboxHeal: 'Réparer le vaisseau', sandboxRestored: 'Vaisseau réparé.', sandboxActive: 'Mode bac à sable prêt : progression et scores non enregistrés.', sandboxBossExists: 'Un boss est déjà présent.',
           finalBossWarning: '⚠ LA SINGULARITÉ ÉCARLATE EST APPARUE · VAGUE FINALE', finalBossDefeated: 'La Singularité s’est effondrée ! Vague 25 terminée.',
           bossGravity: '⚠ ATTRACTION DE LA SINGULARITÉ · ESQUIVEZ POUR RÉSISTER', bossRiftBurst: '⚠ EXPLOSION DE FAILLE IMMINENTE',
           bossLaserCharge: '⚠ LASER ÉCARLATE VERROUILLÉ · BOUGEZ POUR ESQUIVER', bossLaserFire: '⚠ LASER ÉCARLATE TIRÉ',
+          miniBossLaserCharge: '⚠ LE MINI-BOSS CHARGE SON LASER · BOUGEZ POUR ESQUIVER', miniBossLaserFire: '⚠ LASER DU MINI-BOSS TIRÉ',
           bossAbilityWarning: '⚠ {name} CHARGE UNE ATTAQUE UNIQUE',
           helpShields: '<b>Boucliers et charge:</b> les boucliers absorbent les coups et se rechargent. La charge rend brièvement invulnérable.',
           helpPickups: '<b>Bonus:</b> <span style="color:#7ef29a">+</span> Soin · <span style="color:#ffd166">✦</span> Arme · <span style="color:#8ef0ff">⚡</span> Surcharge · <span style="color:#e879f9">✹</span> EMP',
@@ -1975,12 +2032,13 @@
           tagline: 'Verteidige den Sektor', gameTitle: 'Galaxy Siege', intro: 'Steuere einen Elite-Abfangjäger durch einen kollabierenden Sternensektor. Kombiniere Abschüsse, verbessere dein Arsenal und besiege den Dreadnought-Kern.',
           language: 'Sprache', pilotName: 'Pilotenname', pcMode: '⌨ PC-Modus', pcHelp: 'WASD / Pfeile zum Fliegen · Umschalt / Rechtsklick zum Ausweichen · E für EMP<br>Maus zum Zielen · Linksklick oder Leertaste zum Schießen',
           phoneMode: '◉ Handy-Modus', phoneHelp: 'Linker Joystick zum Bewegen und Zielen<br>FEUER halten · AUSWEICHEN antippen',
-          sandboxMode: 'Sandbox-Modus', sandboxHelp: 'Trainiere frei: Wähle eine Welle, lasse Gegner oder Bosse erscheinen und repariere dein Schiff. Fortschritt und Punkte werden nicht gespeichert.',
+          sandboxMode: 'Sandbox-Modus', sandboxPhoneMode: '◉ Telefon-Sandbox', sandboxControlsLabel: 'Sandbox-Steuerung', sandboxHelp: 'Trainiere frei: Wähle eine Welle, lasse Gegner oder Bosse erscheinen und repariere dein Schiff. Fortschritt und Punkte werden nicht gespeichert.',
           sandboxWaveLabel: 'Welle', sandboxSetWave: 'Welle festlegen', sandboxEnemyLabel: 'Gegner', sandboxScout: 'Späher', sandboxZig: 'Zickzack', sandboxSniper: 'Scharfschütze', sandboxBrute: 'Koloss',
           sandboxSpawnEnemy: 'Gegner erzeugen', sandboxSpawnBoss: 'Boss erzeugen', sandboxHeal: 'Schiff reparieren', sandboxRestored: 'Schiff repariert.', sandboxActive: 'Sandbox bereit – Fortschritt und Punkte werden nicht gespeichert.', sandboxBossExists: 'Ein Boss ist bereits aktiv.',
           finalBossWarning: '⚠ DIE KARMINROTE SINGULARITÄT IST ERSCHIENEN · LETZTE WELLE', finalBossDefeated: 'Die Singularität ist kollabiert! Welle 25 abgeschlossen.',
           bossGravity: '⚠ SINGULARITÄTSZUG · MIT SCHUB GEGENSTEUERN', bossRiftBurst: '⚠ RISS-EXPLOSION IM ANFLUG',
           bossLaserCharge: '⚠ KARMINROTER LASER ERFASST ZIEL · ZUM AUSWEICHEN BEWEGEN', bossLaserFire: '⚠ KARMINROTER LASER ABGEFEUERT',
+          miniBossLaserCharge: '⚠ MINI-BOSS-LASER ERFASST ZIEL · ZUM AUSWEICHEN BEWEGEN', miniBossLaserFire: '⚠ MINI-BOSS-LASER ABGEFEUERT',
           bossAbilityWarning: '⚠ {name} LÄDT EINEN EINZIGARTIGEN ANGRIFF AUF',
           helpShields: '<b>Schilde & Ausweichen:</b> Schilde absorbieren Treffer und laden sich auf. Ausweichen macht kurzzeitig unverwundbar.',
           helpPickups: '<b>Extras:</b> <span style="color:#7ef29a">+</span> Heilung · <span style="color:#ffd166">✦</span> Waffe · <span style="color:#8ef0ff">⚡</span> Übertaktung · <span style="color:#e879f9">✹</span> EMP',
@@ -2745,6 +2803,9 @@
       const MAX_WAVE = 25;
       const FINAL_BOSS_INDEX = BOSS_ARCHETYPES.length - 1;
       const BOSS_HEALTH_MULTIPLIER = 10;
+      const MINI_BOSS_HEALTH_MULTIPLIER = 1.6;
+      const MINI_BOSS_LASER_INTERVAL = 7;
+      const MINI_BOSS_LASER_CHARGE = 2;
       function isBossWave(value) {
         return value % 4 === 0 || value === 14 || value === 22;
       }
@@ -3322,8 +3383,8 @@
           return;
         }
         activeBoost = selectedBoost;
-        sandboxMode = nextMode === 'sandbox';
-        mode = sandboxMode ? 'pc' : nextMode;
+        sandboxMode = nextMode === 'sandbox' || nextMode === 'sandboxPhone';
+        mode = sandboxMode ? (nextMode === 'sandboxPhone' ? 'phone' : 'pc') : nextMode;
         reset();
         state = 'playing';
         BossTrack.start();
@@ -3336,9 +3397,15 @@
         ui.pause.classList.add('hidden');
         ui.phone.classList.toggle('hidden', mode !== 'phone');
         ui.sandboxControls.classList.toggle('hidden', !sandboxMode);
+        const phoneSandbox = sandboxMode && mode === 'phone';
+        ui.sandboxControls.classList.toggle('collapsed', phoneSandbox);
+        $('sandboxToggleBtn').setAttribute('aria-expanded', String(!phoneSandbox));
+        document.body.classList.toggle('phone-sandbox', phoneSandbox);
         pointer.down = false;
         resetJoy();
-        const startNotice = sandboxMode ? t('sandboxActive') : mode === 'phone' ? t('phoneActive') : t('pcActive');
+        const startNotice = sandboxMode
+          ? `${t('sandboxActive')}${mode === 'phone' ? ` · ${t('phoneActive')}` : ''}`
+          : mode === 'phone' ? t('phoneActive') : t('pcActive');
         announce(`${startNotice} · ${t('boostSelected', { name: pageText('boostNames', STARTING_BOOSTS.indexOf(selectedBoost)) })}`);
       }
 
@@ -3502,7 +3569,7 @@
           zig:    [14, 3.0, '#c084fc', 162],
           brute:  [25, 8.0, '#fb923c', 78],
           sniper: [17, 4.2, '#38bdf8', 105],
-          miniBoss: [38, 115 + wave * 14, '#fb7185', 116],
+          miniBoss: [50, 115 + wave * 14, '#fb7185', 150],
           boss:   [50, 85 + wave * 18, '#ffd166', 68]
         };
 
@@ -3511,7 +3578,7 @@
         const bossColor = bossArchetype ? bossArchetype.color : color;
         const hp = bossArchetype
           ? Math.round(baseHp * bossArchetype.health * (1 + (wave - 4) * 0.08) * BOSS_HEALTH_MULTIPLIER)
-          : Math.round(baseHp * (1 + (wave - 1) * 0.12) * (kind === 'miniBoss' ? BOSS_HEALTH_MULTIPLIER : 1) * 10) / 10;
+          : Math.round(baseHp * (1 + (wave - 1) * 0.12) * (kind === 'miniBoss' ? MINI_BOSS_HEALTH_MULTIPLIER : 1) * 10) / 10;
 
         if (kind === 'boss') {
           clearFinalBossDialogue();
@@ -3546,7 +3613,7 @@
           dialogueLine: -1,
           entranceTimer: entranceDuration,
           entranceDuration,
-          laserTimer: 4.5,
+          laserTimer: kind === 'miniBoss' ? MINI_BOSS_LASER_INTERVAL - MINI_BOSS_LASER_CHARGE : 4.5,
           laserCharge: 0,
           laserAngle: 0,
           laserBeam: 0
@@ -4123,6 +4190,7 @@
 
               e.laserBeam = Math.max(0, e.laserBeam - dt);
               if (e.laserCharge > 0) {
+                e.laserAngle = toPlayer;
                 e.laserCharge = Math.max(0, e.laserCharge - dt);
                 if (e.laserCharge === 0) {
                   const laserReach = Math.hypot(W, H) * 1.5;
@@ -4167,25 +4235,7 @@
             ui.bossFill.style.width = `${hpPct}%`;
             ui.bossHpText.textContent = `${Math.ceil(hpPct)}%`;
 
-          } else if (e.type === 'miniBoss') {
-            const orbit = Math.sin(e.phase * 1.8) * 0.55;
-            e.x += (dx / d) * e.speed * dt + Math.cos(toPlayer + Math.PI / 2) * orbit * e.speed * dt;
-            e.y += (dy / d) * e.speed * dt + Math.sin(toPlayer + Math.PI / 2) * orbit * e.speed * dt;
-            e.fire -= dt;
-            if (e.fire <= 0) {
-              for (let n = -2; n <= 2; n++) {
-                const off = n * 0.13;
-                bullets.push({
-                  x: e.x, y: e.y,
-                  vx: Math.cos(toPlayer + off) * 330,
-                  vy: Math.sin(toPlayer + off) * 330,
-                  r: 5.2, team: 'e', color: e.color
-                });
-              }
-              e.fire = 1.35;
-            }
-
-          } else if (e.type === 'sniper') {
+          } else if (e.type === 'sniper' || e.type === 'miniBoss') {
             const preferredDist = 270;
             if (d > preferredDist) {
               e.x += (dx / d) * e.speed * dt;
@@ -4195,23 +4245,53 @@
               e.y += Math.sin(toPlayer + Math.PI / 2) * e.speed * 0.75 * dt;
             }
 
-            e.fire -= dt;
-            if (e.fire < 0.65 && e.fire > 0) {
-              e.charging = 1 - e.fire / 0.65;
-              e.aimAngle = toPlayer;
+            if (e.type === 'miniBoss') {
+              e.laserBeam = Math.max(0, e.laserBeam - dt);
+              if (e.laserCharge > 0) {
+                e.laserCharge = Math.max(0, e.laserCharge - dt);
+                if (e.laserCharge === 0) {
+                  const laserReach = Math.hypot(W, H) * 1.5;
+                  const targets = remotePlayer ? [player, remotePlayer] : [player];
+                  for (const target of targets) {
+                    const targetX = target.x - e.x;
+                    const targetY = target.y - e.y;
+                    const alongBeam = targetX * Math.cos(e.laserAngle) + targetY * Math.sin(e.laserAngle);
+                    const acrossBeam = Math.abs(targetX * Math.sin(e.laserAngle) - targetY * Math.cos(e.laserAngle));
+                    if (alongBeam > 0 && alongBeam < laserReach && acrossBeam < target.r + 18) {
+                      damagePlayer(target, 80, 2);
+                    }
+                  }
+                  e.laserBeam = 0.24;
+                  e.laserTimer = MINI_BOSS_LASER_INTERVAL - MINI_BOSS_LASER_CHARGE;
+                  announce(t('miniBossLaserFire'));
+                }
+              } else {
+                e.laserTimer -= dt;
+                if (e.laserTimer <= 0) {
+                  e.laserAngle = toPlayer;
+                  e.laserCharge = MINI_BOSS_LASER_CHARGE;
+                  announce(t('miniBossLaserCharge'));
+                }
+              }
             } else {
-              e.charging = 0;
-            }
+              e.fire -= dt;
+              if (e.fire < 0.65 && e.fire > 0) {
+                e.charging = 1 - e.fire / 0.65;
+                e.aimAngle = toPlayer;
+              } else {
+                e.charging = 0;
+              }
 
-            if (e.fire <= 0) {
-              bullets.push({
-                x: e.x, y: e.y,
-                vx: Math.cos(e.aimAngle) * 520,
-                vy: Math.sin(e.aimAngle) * 520,
-                r: 4.5, team: 'e', color: '#38bdf8'
-              });
-              e.fire = 2.6;
-              e.charging = 0;
+              if (e.fire <= 0) {
+                bullets.push({
+                  x: e.x, y: e.y,
+                  vx: Math.cos(e.aimAngle) * 520,
+                  vy: Math.sin(e.aimAngle) * 520,
+                  r: 4.5, team: 'e', color: '#38bdf8'
+                });
+                e.fire = 2.6;
+                e.charging = 0;
+              }
             }
 
           } else if (e.type === 'brute') {
@@ -4562,17 +4642,21 @@
             ctx.restore();
           }
 
-          if (e.type === 'boss' && e.bossIndex === FINAL_BOSS_INDEX && (e.laserCharge > 0 || e.laserBeam > 0)) {
+          const miniBossLaser = e.type === 'miniBoss';
+          const finalBossLaser = e.type === 'boss' && e.bossIndex === FINAL_BOSS_INDEX;
+          if ((miniBossLaser || finalBossLaser) && (e.laserCharge > 0 || e.laserBeam > 0)) {
             const firing = e.laserBeam > 0;
             const laserReach = Math.hypot(W, H) * 1.5;
             const endX = e.x + Math.cos(e.laserAngle) * laserReach;
             const endY = e.y + Math.sin(e.laserAngle) * laserReach;
+            const chargeDuration = miniBossLaser ? MINI_BOSS_LASER_CHARGE : 1.35;
+            const laserColor = miniBossLaser ? '#fb7185' : '#fb3155';
             ctx.save();
-            ctx.globalAlpha = firing ? clamp(e.laserBeam / 0.24, 0, 1) : 0.28 + (1 - e.laserCharge / 1.35) * 0.62;
-            ctx.strokeStyle = firing ? '#fff1f2' : '#fb3155';
-            ctx.shadowColor = '#fb3155';
-            ctx.shadowBlur = firing ? 90 : 36;
-            ctx.lineWidth = firing ? 48 : 14;
+            ctx.globalAlpha = firing ? clamp(e.laserBeam / 0.24, 0, 1) : 0.28 + (1 - e.laserCharge / chargeDuration) * 0.62;
+            ctx.strokeStyle = firing ? '#fff1f2' : laserColor;
+            ctx.shadowColor = laserColor;
+            ctx.shadowBlur = firing ? (miniBossLaser ? 60 : 90) : 36;
+            ctx.lineWidth = firing ? (miniBossLaser ? 36 : 48) : (miniBossLaser ? 10 : 14);
             if (!firing) ctx.setLineDash([12, 9]);
             ctx.beginPath();
             ctx.moveTo(e.x, e.y);
@@ -4921,6 +5005,11 @@
       $('pcModeBtn').addEventListener('click', () => start('pc'));
       $('phoneModeBtn').addEventListener('click', () => start('phone'));
       $('sandboxModeBtn').addEventListener('click', () => start('sandbox'));
+      $('sandboxPhoneModeBtn').addEventListener('click', () => start('sandboxPhone'));
+      $('sandboxToggleBtn').addEventListener('click', () => {
+        const collapsed = ui.sandboxControls.classList.toggle('collapsed');
+        $('sandboxToggleBtn').setAttribute('aria-expanded', String(!collapsed));
+      });
       $('sandboxSetWaveBtn').addEventListener('click', () => {
         if (!sandboxMode || state !== 'playing') return;
         clearFinalBossDialogue();
