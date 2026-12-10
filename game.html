@@ -4503,7 +4503,7 @@
           if (toastTimer <= 0) ui.status.classList.remove('show');
         }
 
-        // Wave progression (non-boss waves advance by score threshold)
+        // Wave progression stops while a boss is alive.
         if (!sandboxMode && wave < MAX_WAVE && !hasBoss && score >= 320 * wave * (1 + wave * 0.15)) {
           wave += 1;
           announce(t('waveAnnounce', { wave }));
