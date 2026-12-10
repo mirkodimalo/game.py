@@ -462,6 +462,37 @@
       display: none;
     }
 
+    @media (max-width: 760px) {
+      body.phone-sandbox .sandbox-controls:not(.collapsed) {
+        display: grid;
+        grid-template-columns: minmax(70px, 0.5fr) minmax(110px, 1fr);
+        gap: 7px;
+        touch-action: manipulation;
+      }
+
+      body.phone-sandbox .sandbox-controls:not(.collapsed) #sandboxToggleBtn {
+        grid-column: 1 / -1;
+      }
+
+      body.phone-sandbox .sandbox-controls:not(.collapsed) label {
+        align-self: center;
+      }
+
+      body.phone-sandbox .sandbox-controls:not(.collapsed) input,
+      body.phone-sandbox .sandbox-controls:not(.collapsed) select,
+      body.phone-sandbox .sandbox-controls:not(.collapsed) button {
+        width: 100%;
+        min-height: 44px;
+        box-sizing: border-box;
+      }
+
+      body.phone-sandbox .sandbox-controls:not(.collapsed) #sandboxSpawnEnemyBtn,
+      body.phone-sandbox .sandbox-controls:not(.collapsed) #sandboxSpawnBossBtn,
+      body.phone-sandbox .sandbox-controls:not(.collapsed) #sandboxHealBtn {
+        grid-column: 1 / -1;
+      }
+    }
+
     #sandboxToggleBtn::after {
       content: " −";
     }
@@ -891,7 +922,12 @@
     .class-card.locked {
       filter: grayscale(0.7);
       opacity: 0.58;
-      cursor: not-allowed;
+      cursor: pointer;
+    }
+
+    .class-card.previewed {
+      border-color: #facc15;
+      box-shadow: inset 0 0 18px rgba(250, 204, 21, 0.12);
     }
 
     .class-card b {
@@ -2072,13 +2108,13 @@
           battlePassTitle: 'Free Battle Pass', battlePassDescription: 'Earn XP from kills, bosses and completed challenges. Claim free pilot titles.', battlePassCurrentLabel: 'Equipped title', battlePassNoTitle: 'No title equipped', battlePassProgressLabel: 'Progress', battlePassTierLabel: 'Tier', battlePassClaim: 'Claim', battlePassEquip: 'Equip', battlePassEquipped: 'Equipped', battlePassLocked: 'Locked', battlePassTierUp: 'Battle Pass tier unlocked',
           battlePassRewardNames: ['Rookie', 'Scout', 'Ace', 'Vanguard', 'Sentinel', 'Warden', 'Starforged', 'Riftwalker', 'Voidbreaker', 'Galactic Legend'],
           soundLabel: 'Toggle sound', pauseLabel: 'Pause game', canvasLabel: 'Galaxy Siege game', joystickLabel: 'Move joystick',
-          classSelected: 'selected', available: 'Available', unlocked: 'Unlocked', locked: 'Locked',
+          classSelected: 'selected', classBuffSummary: '+1 starting life · EMP deals 50% more damage and recharges 20% faster', available: 'Available', unlocked: 'Unlocked', locked: 'Locked',
           challengeNames: ['Scout Hunter', 'Ace Pilot', 'Void Hunter', 'Sector Veteran', 'Galaxy Legend', 'Score Seeker', 'Millionaire', 'Boss Breaker', 'Dreadnought Fleet', 'Combo Cadet', 'Combo Master', 'EMP Specialist', 'Dash Ace', 'Collector', 'Full Arsenal', 'Shield Bearer', 'Overdrive Elite', 'Survivor', 'Perfect Run', 'Campaign Victor'],
           upgradeNames: ['Ion Surge', 'Titan Hull', 'Nova Core', 'Phase Dash', 'Plasma Edge', 'EMP Echo', 'Shield Matrix', 'Critical Lens', 'Gravity Well', 'Vortex Drive', 'Apex Barrel', 'Time Warp', 'Rift Magnet', 'Bounty Scan', 'Stasis Round', 'Solar Armor', 'Phoenix Wing', 'Combo Amplifier', 'Quantum Shot', 'Omega Reactor'],
           upgradeEffects: ['Faster blaster cooldown', 'Extra starting armor', 'Larger blast radius', 'Shorter dash recharge', 'Homing plasma bolts', 'Faster EMP recharge', 'Auto shield recovery', 'Higher critical chance', 'Pickup attraction range', 'Boosted movement speed', 'Expanded projectile spread', 'Longer overdrive', 'More score from pickups', 'More points per enemy', 'Enemy slow on impact', 'Reduced hull damage', 'One emergency revive', 'Slower combo decay', 'Chance to ricochet', 'Stronger elite rewards'],
-          classNames: ['Nova Vanguard', 'Solar Wraith', 'Aegis Titan', 'Void Hunter', 'Dreadnought Slayer', 'Combo Ronin', 'Rift Stalker', 'Aegis Anchor', 'EMP Oracle'],
-          classDescriptions: ['+10% shield · balanced weapons', '+25% damage · 1 less life', '+2 lives · -12% movement', 'Fast firing · -20% shield', '+35% boss damage · slower EMP', 'Combo bonus · less starting shield', '+18% speed · +10% damage · -1 life', '+35% shield · -15% speed', 'Faster EMP recharge · +10% damage'],
-          classUnlocks: ['Available', 'Available', 'Available', 'Complete 100 kills', 'Defeat 5 bosses', 'Reach combo x25', 'Complete 250 kills', 'Defeat 8 bosses', 'Use EMP 10 times'],
+          classNames: ['Nova Vanguard', 'Solar Wraith', 'Aegis Titan', 'Void Hunter', 'Dreadnought Slayer', 'Combo Ronin', 'Rift Stalker', 'Aegis Anchor', 'EMP Oracle', 'Comet Cadet'],
+          classDescriptions: ['+10% shield · balanced weapons', '+25% damage · 1 less life', '+2 lives · -12% movement', 'Fast firing · -20% shield', '+35% boss damage · slower EMP', 'Combo bonus · less starting shield', '+18% speed · +10% damage · -1 life', '+35% shield · -15% speed', 'Faster EMP recharge · +10% damage', '+6% speed · +5% damage'],
+          classUnlocks: ['Available', 'Available', 'Available', 'Complete 100 kills', 'Defeat 5 bosses', 'Reach combo x25', 'Complete 250 kills', 'Defeat 8 bosses', 'Use EMP 10 times', 'Complete 5 kills'],
           boostNames: ['Assault Core', 'Rapid Fire', 'Afterburner', 'Aegis Shield', 'Extra Life'],
           boostEffects: ['+20% damage for the entire run', '+25% faster firing for the entire run', '+20% movement speed for the entire run', '+35% maximum shield for the entire run', '+1 starting life for the entire run'],
           finalBossDialogue: ['You made it this far, pilot. How persistent.', 'The stars are already fading. Your courage changes nothing.', 'Witness the end of everything.'],
@@ -2089,13 +2125,13 @@
           battlePassTitle: 'Battle Pass gratuito', battlePassDescription: 'Ottieni PE con eliminazioni, boss e sfide completate. Riscatta titoli pilota gratuiti.', battlePassCurrentLabel: 'Titolo equipaggiato', battlePassNoTitle: 'Nessun titolo equipaggiato', battlePassProgressLabel: 'Progressi', battlePassTierLabel: 'Livello', battlePassClaim: 'Riscatta', battlePassEquip: 'Equipaggia', battlePassEquipped: 'Equipaggiato', battlePassLocked: 'Bloccato', battlePassTierUp: 'Livello Battle Pass sbloccato',
           battlePassRewardNames: ['Recluta', 'Ricognitore', 'Asso', 'Avanguardia', 'Sentinella', 'Custode', 'Forgiato dalle stelle', 'Viandante della fenditura', 'Spezzavuoto', 'Leggenda galattica'],
           soundLabel: 'Attiva/disattiva audio', pauseLabel: 'Metti in pausa', canvasLabel: 'Gioco Galaxy Siege', joystickLabel: 'Joystick di movimento',
-          classSelected: 'selezionata', available: 'Disponibile', unlocked: 'Sbloccata', locked: 'Bloccata',
+          classSelected: 'selezionata', classBuffSummary: '+1 vita iniziale · EMP con il 50% di danni in più e ricarica più rapida del 20%', available: 'Disponibile', unlocked: 'Sbloccata', locked: 'Bloccata',
           challengeNames: ['Cacciatore di ricognitori', 'Pilota asso', 'Cacciatore del Vuoto', 'Veterano del settore', 'Leggenda galattica', 'A caccia di punti', 'Milionario', 'Spezza-boss', 'Flotta Dreadnought', 'Cadetto combo', 'Maestro combo', 'Specialista EMP', 'Asso dello scatto', 'Collezionista', 'Arsenale completo', 'Guardiano dello scudo', 'Élite Overdrive', 'Sopravvissuto', 'Partita perfetta', 'Vincitore della campagna'],
           upgradeNames: ['Impulso ionico', 'Scafo Titano', 'Nucleo Nova', 'Scatto di fase', 'Lama al plasma', 'Eco EMP', 'Matrice scudo', 'Lente critica', 'Pozzo gravitazionale', 'Motore vortice', 'Canna Apex', 'Distorsione temporale', 'Magnete dimensionale', 'Scanner taglie', 'Proiettile stasi', 'Armatura solare', 'Ala della fenice', 'Amplificatore combo', 'Colpo quantico', 'Reattore Omega'],
           upgradeEffects: ['Ricarica più rapida del blaster', 'Armatura iniziale aggiuntiva', 'Raggio dell’esplosione maggiore', 'Ricarica dello scatto più breve', 'Proiettili al plasma guidati', 'Ricarica EMP più rapida', 'Recupero automatico dello scudo', 'Probabilità di critico maggiore', 'Raggio di attrazione dei bonus', 'Velocità di movimento aumentata', 'Raffica di proiettili più ampia', 'Overdrive più duraturo', 'Più punti dai bonus raccolti', 'Più punti per nemico', 'Rallenta i nemici all’impatto', 'Danni allo scafo ridotti', 'Una rianimazione d’emergenza', 'La combo si riduce più lentamente', 'Probabilità di rimbalzo', 'Ricompense élite più ricche'],
-          classNames: ['Avanguardia Nova', 'Spettro Solare', 'Titano Aegis', 'Cacciatore del Vuoto', 'Sterminatore Dreadnought', 'Ronin della combo', 'Predatore di Fenditure', 'Ancora Aegis', 'Oracolo EMP'],
-          classDescriptions: ['+10% scudo · armi bilanciate', '+25% danni · 1 vita in meno', '+2 vite · -12% movimento', 'Fuoco rapido · -20% scudo', '+35% danni ai boss · EMP più lenta', 'Bonus combo · meno scudo iniziale', '+18% velocità · +10% danni · -1 vita', '+35% scudo · -15% velocità', 'EMP più rapida · +10% danni'],
-          classUnlocks: ['Disponibile', 'Disponibile', 'Disponibile', 'Elimina 100 nemici', 'Sconfiggi 5 boss', 'Raggiungi combo x25', 'Elimina 250 nemici', 'Sconfiggi 8 boss', 'Usa EMP 10 volte'],
+          classNames: ['Avanguardia Nova', 'Spettro Solare', 'Titano Aegis', 'Cacciatore del Vuoto', 'Sterminatore Dreadnought', 'Ronin della combo', 'Predatore di Fenditure', 'Ancora Aegis', 'Oracolo EMP', 'Cadetto della Cometa'],
+          classDescriptions: ['+10% scudo · armi bilanciate', '+25% danni · 1 vita in meno', '+2 vite · -12% movimento', 'Fuoco rapido · -20% scudo', '+35% danni ai boss · EMP più lenta', 'Bonus combo · meno scudo iniziale', '+18% velocità · +10% danni · -1 vita', '+35% scudo · -15% velocità', 'EMP più rapida · +10% danni', '+6% velocità · +5% danni'],
+          classUnlocks: ['Disponibile', 'Disponibile', 'Disponibile', 'Elimina 100 nemici', 'Sconfiggi 5 boss', 'Raggiungi combo x25', 'Elimina 250 nemici', 'Sconfiggi 8 boss', 'Usa EMP 10 volte', 'Elimina 5 nemici'],
           boostNames: ['Nucleo d’assalto', 'Fuoco rapido', 'Propulsori turbo', 'Scudo Aegis', 'Vita extra'],
           boostEffects: ['+20% danni per tutta la partita', '+25% velocità di fuoco per tutta la partita', '+20% velocità per tutta la partita', '+35% scudo massimo per tutta la partita', '+1 vita iniziale per tutta la partita'],
           finalBossDialogue: ['Sei arrivato fin qui, pilota. Notevole.', 'Le stelle si stanno spegnendo. Il tuo coraggio non cambierà nulla.', 'Assisti alla fine di ogni cosa.'],
@@ -2106,13 +2142,13 @@
           battlePassTitle: 'Pase de batalla gratis', battlePassDescription: 'Gana PE al eliminar enemigos, derrotar jefes y completar desafíos. Canjea títulos de piloto gratis.', battlePassCurrentLabel: 'Título equipado', battlePassNoTitle: 'No hay título equipado', battlePassProgressLabel: 'Progreso', battlePassTierLabel: 'Nivel', battlePassClaim: 'Canjear', battlePassEquip: 'Equipar', battlePassEquipped: 'Equipado', battlePassLocked: 'Bloqueado', battlePassTierUp: 'Nivel del pase desbloqueado',
           battlePassRewardNames: ['Recluta', 'Explorador', 'As', 'Vanguardia', 'Centinela', 'Guardián', 'Forjado por estrellas', 'Caminante de grietas', 'Rompevacíos', 'Leyenda galáctica'],
           soundLabel: 'Activar o desactivar sonido', pauseLabel: 'Pausar partida', canvasLabel: 'Juego Galaxy Siege', joystickLabel: 'Joystick de movimiento',
-          classSelected: 'seleccionada', available: 'Disponible', unlocked: 'Desbloqueada', locked: 'Bloqueada',
+          classSelected: 'seleccionada', classBuffSummary: '+1 vida inicial · EMP con 50% más de daño y recarga 20% más rápida', available: 'Disponible', unlocked: 'Desbloqueada', locked: 'Bloqueada',
           challengeNames: ['Cazador de exploradores', 'Piloto as', 'Cazador del Vacío', 'Veterano del sector', 'Leyenda galáctica', 'Buscador de puntos', 'Millonario', 'Rompejefes', 'Flota Dreadnought', 'Cadete de combos', 'Maestro de combos', 'Especialista EMP', 'As del impulso', 'Coleccionista', 'Arsenal completo', 'Guardián del escudo', 'Élite Overdrive', 'Superviviente', 'Partida perfecta', 'Vencedor de campaña'],
           upgradeNames: ['Impulso iónico', 'Casco Titán', 'Núcleo Nova', 'Impulso de fase', 'Filo de plasma', 'Eco EMP', 'Matriz de escudo', 'Lente crítica', 'Pozo gravitatorio', 'Motor de vórtice', 'Cañón Apex', 'Distorsión temporal', 'Imán de grietas', 'Escáner de recompensas', 'Proyectil de estasis', 'Armadura solar', 'Ala del fénix', 'Amplificador de combos', 'Disparo cuántico', 'Reactor Omega'],
           upgradeEffects: ['Recarga del bláster más rápida', 'Armadura inicial adicional', 'Mayor radio de explosión', 'Recarga del impulso más breve', 'Proyectiles de plasma teledirigidos', 'Recarga EMP más rápida', 'Recuperación automática del escudo', 'Mayor probabilidad de crítico', 'Radio de atracción de mejoras', 'Más velocidad de movimiento', 'Dispersión de proyectiles ampliada', 'Sobrecarga más duradera', 'Más puntos por mejoras recogidas', 'Más puntos por enemigo', 'Ralentiza al enemigo al impactar', 'Menos daño al casco', 'Una resurrección de emergencia', 'El combo disminuye más despacio', 'Posibilidad de rebote', 'Mejores recompensas de élite'],
-          classNames: ['Vanguardia Nova', 'Espectro Solar', 'Titán Aegis', 'Cazador del Vacío', 'Asesino Dreadnought', 'Ronin de combos', 'Acechador de Grietas', 'Ancla Aegis', 'Oráculo EMP'],
-          classDescriptions: ['+10% escudo · armas equilibradas', '+25% daño · 1 vida menos', '+2 vidas · -12% movimiento', 'Disparo rápido · -20% escudo', '+35% daño a jefes · EMP más lenta', 'Bonificación de combo · menos escudo inicial', '+18% velocidad · +10% daño · -1 vida', '+35% escudo · -15% velocidad', 'EMP más rápida · +10% daño'],
-          classUnlocks: ['Disponible', 'Disponible', 'Disponible', 'Elimina 100 enemigos', 'Derrota a 5 jefes', 'Alcanza combo x25', 'Elimina 250 enemigos', 'Derrota a 8 jefes', 'Usa EMP 10 veces'],
+          classNames: ['Vanguardia Nova', 'Espectro Solar', 'Titán Aegis', 'Cazador del Vacío', 'Asesino Dreadnought', 'Ronin de combos', 'Acechador de Grietas', 'Ancla Aegis', 'Oráculo EMP', 'Cadete Cometa'],
+          classDescriptions: ['+10% escudo · armas equilibradas', '+25% daño · 1 vida menos', '+2 vidas · -12% movimiento', 'Disparo rápido · -20% escudo', '+35% daño a jefes · EMP más lenta', 'Bonificación de combo · menos escudo inicial', '+18% velocidad · +10% daño · -1 vida', '+35% escudo · -15% velocidad', 'EMP más rápida · +10% daño', '+6% velocidad · +5% daño'],
+          classUnlocks: ['Disponible', 'Disponible', 'Disponible', 'Elimina 100 enemigos', 'Derrota a 5 jefes', 'Alcanza combo x25', 'Elimina 250 enemigos', 'Derrota a 8 jefes', 'Usa EMP 10 veces', 'Elimina 5 enemigos'],
           boostNames: ['Núcleo de asalto', 'Fuego rápido', 'Postcombustión', 'Escudo Aegis', 'Vida extra'],
           boostEffects: ['+20% de daño durante toda la partida', '+25% de velocidad de disparo durante toda la partida', '+20% de velocidad durante toda la partida', '+35% de escudo máximo durante toda la partida', '+1 vida inicial durante toda la partida'],
           finalBossDialogue: ['Has llegado hasta aquí, piloto. Qué persistente.', 'Las estrellas ya se apagan. Tu valor no cambiará nada.', 'Contempla el fin de todas las cosas.'],
@@ -2123,13 +2159,13 @@
           battlePassTitle: 'Passe de combat gratuit', battlePassDescription: 'Gagnez de l’EXP en éliminant des ennemis, en battant des boss et en terminant des défis. Débloquez des titres gratuits.', battlePassCurrentLabel: 'Titre équipé', battlePassNoTitle: 'Aucun titre équipé', battlePassProgressLabel: 'Progression', battlePassTierLabel: 'Palier', battlePassClaim: 'Récupérer', battlePassEquip: 'Équiper', battlePassEquipped: 'Équipé', battlePassLocked: 'Verrouillé', battlePassTierUp: 'Palier du passe débloqué',
           battlePassRewardNames: ['Recrue', 'Éclaireur', 'As', 'Avant-garde', 'Sentinelle', 'Gardien', 'Forgé par les étoiles', 'Marche-faille', 'Briseur du Vide', 'Légende galactique'],
           soundLabel: 'Activer ou couper le son', pauseLabel: 'Mettre en pause', canvasLabel: 'Jeu Galaxy Siege', joystickLabel: 'Joystick de déplacement',
-          classSelected: 'sélectionnée', available: 'Disponible', unlocked: 'Débloquée', locked: 'Verrouillée',
+          classSelected: 'sélectionnée', classBuffSummary: '+1 vie au départ · EMP inflige 50 % de dégâts en plus et recharge 20 % plus vite', available: 'Disponible', unlocked: 'Débloquée', locked: 'Verrouillée',
           challengeNames: ['Chasseur d’éclaireurs', 'Pilote as', 'Chasseur du Vide', 'Vétéran du secteur', 'Légende galactique', 'Chasseur de score', 'Millionnaire', 'Briseur de boss', 'Flotte Dreadnought', 'Cadet du combo', 'Maître du combo', 'Spécialiste EMP', 'As de la charge', 'Collectionneur', 'Arsenal complet', 'Gardien du bouclier', 'Élite Overdrive', 'Survivant', 'Parcours parfait', 'Vainqueur de campagne'],
           upgradeNames: ['Impulsion ionique', 'Coque Titan', 'Cœur Nova', 'Charge de phase', 'Lame plasma', 'Écho EMP', 'Matrice de bouclier', 'Lentille critique', 'Puits gravitationnel', 'Moteur vortex', 'Canon Apex', 'Distorsion temporelle', 'Aimant de faille', 'Scanner de primes', 'Tir de stase', 'Armure solaire', 'Aile du phénix', 'Amplificateur de combo', 'Tir quantique', 'Réacteur Omega'],
           upgradeEffects: ['Recharge du blaster accélérée', 'Armure initiale supplémentaire', 'Rayon d’explosion augmenté', 'Recharge de charge réduite', 'Projectiles plasma à tête chercheuse', 'Recharge EMP accélérée', 'Récupération automatique du bouclier', 'Probabilité critique accrue', 'Portée d’attraction des bonus', 'Vitesse de déplacement accrue', 'Dispersion des projectiles élargie', 'Overdrive prolongé', 'Plus de points pour les bonus', 'Plus de points par ennemi', 'Ralentit l’ennemi à l’impact', 'Dégâts à la coque réduits', 'Une réanimation d’urgence', 'Le combo diminue plus lentement', 'Chance de ricochet', 'Meilleures récompenses d’élite'],
-          classNames: ['Avant-garde Nova', 'Spectre solaire', 'Titan Égide', 'Chasseur du Vide', 'Tueur de Dreadnought', 'Ronin du combo', 'Traqueur de faille', 'Ancre Égide', 'Oracle EMP'],
-          classDescriptions: ['+10 % bouclier · armes équilibrées', '+25 % dégâts · 1 vie en moins', '+2 vies · -12 % déplacement', 'Tir rapide · -20 % bouclier', '+35 % dégâts aux boss · EMP ralentie', 'Bonus de combo · moins de bouclier initial', '+18 % vitesse · +10 % dégâts · -1 vie', '+35 % bouclier · -15 % vitesse', 'EMP plus rapide · +10 % dégâts'],
-          classUnlocks: ['Disponible', 'Disponible', 'Disponible', 'Éliminer 100 ennemis', 'Vaincre 5 boss', 'Atteindre le combo x25', 'Éliminer 250 ennemis', 'Vaincre 8 boss', 'Utiliser EMP 10 fois'],
+          classNames: ['Avant-garde Nova', 'Spectre solaire', 'Titan Égide', 'Chasseur du Vide', 'Tueur de Dreadnought', 'Ronin du combo', 'Traqueur de faille', 'Ancre Égide', 'Oracle EMP', 'Cadet Comète'],
+          classDescriptions: ['+10 % bouclier · armes équilibrées', '+25 % dégâts · 1 vie en moins', '+2 vies · -12 % déplacement', 'Tir rapide · -20 % bouclier', '+35 % dégâts aux boss · EMP ralentie', 'Bonus de combo · moins de bouclier initial', '+18 % vitesse · +10 % dégâts · -1 vie', '+35 % bouclier · -15 % vitesse', 'EMP plus rapide · +10 % dégâts', '+6 % vitesse · +5 % dégâts'],
+          classUnlocks: ['Disponible', 'Disponible', 'Disponible', 'Éliminer 100 ennemis', 'Vaincre 5 boss', 'Atteindre le combo x25', 'Éliminer 250 ennemis', 'Vaincre 8 boss', 'Utiliser EMP 10 fois', 'Éliminer 5 ennemis'],
           boostNames: ['Noyau d’assaut', 'Tir rapide', 'Postcombustion', 'Bouclier Aegis', 'Vie supplémentaire'],
           boostEffects: ['+20 % de dégâts pendant toute la partie', '+25 % de cadence de tir pendant toute la partie', '+20 % de vitesse pendant toute la partie', '+35 % de bouclier maximal pendant toute la partie', '+1 vie au départ pendant toute la partie'],
           finalBossDialogue: ['Tu es arrivé jusqu’ici, pilote. Quelle persévérance.', 'Les étoiles s’éteignent déjà. Ton courage n’y changera rien.', 'Contemple la fin de toute chose.'],
@@ -2140,13 +2176,13 @@
           battlePassTitle: 'Kostenloser Battle Pass', battlePassDescription: 'Sammle EP durch Abschüsse, Bosskämpfe und abgeschlossene Herausforderungen. Schalte kostenlose Piloten-Titel frei.', battlePassCurrentLabel: 'Ausgerüsteter Titel', battlePassNoTitle: 'Kein Titel ausgerüstet', battlePassProgressLabel: 'Fortschritt', battlePassTierLabel: 'Stufe', battlePassClaim: 'Abholen', battlePassEquip: 'Ausrüsten', battlePassEquipped: 'Ausgerüstet', battlePassLocked: 'Gesperrt', battlePassTierUp: 'Battle-Pass-Stufe freigeschaltet',
           battlePassRewardNames: ['Rekrut', 'Aufklärer', 'Ass', 'Vorhut', 'Wächter', 'Hüter', 'Sternengeschmiedet', 'Risswanderer', 'Leerenbrecher', 'Galaktische Legende'],
           soundLabel: 'Ton ein-/ausschalten', pauseLabel: 'Spiel pausieren', canvasLabel: 'Galaxy Siege Spiel', joystickLabel: 'Steuer-Joystick',
-          classSelected: 'ausgewählt', available: 'Verfügbar', unlocked: 'Freigeschaltet', locked: 'Gesperrt',
+          classSelected: 'ausgewählt', classBuffSummary: '+1 Startleben · EMP verursacht 50 % mehr Schaden und lädt 20 % schneller auf', available: 'Verfügbar', unlocked: 'Freigeschaltet', locked: 'Gesperrt',
           challengeNames: ['Jäger der Späher', 'Ass-Pilot', 'Jäger der Leere', 'Sektor-Veteran', 'Galaxis-Legende', 'Punktejagd', 'Millionär', 'Bossbrecher', 'Dreadnought-Flotte', 'Combo-Kadett', 'Combo-Meister', 'EMP-Spezialist', 'Schub-Ass', 'Sammler', 'Volles Arsenal', 'Schildträger', 'Overdrive-Elite', 'Überlebender', 'Perfekter Lauf', 'Kampagnensieger'],
           upgradeNames: ['Ionenstoß', 'Titanrumpf', 'Nova-Kern', 'Phasenschub', 'Plasmaklinge', 'EMP-Echo', 'Schildmatrix', 'Kritische Linse', 'Gravitationsbrunnen', 'Wirbelantrieb', 'Apex-Lauf', 'Zeitverzerrung', 'Dimensionsmagnet', 'Kopfgeldscanner', 'Stasisgeschoss', 'Solarpanzerung', 'Phönixflügel', 'Combo-Verstärker', 'Quantenschuss', 'Omega-Reaktor'],
           upgradeEffects: ['Blaster lädt schneller nach', 'Zusätzliche Startpanzerung', 'Größerer Explosionsradius', 'Kürzere Schub-Aufladezeit', 'Zielsuchende Plasmageschosse', 'EMP lädt schneller nach', 'Schild regeneriert automatisch', 'Höhere kritische Trefferchance', 'Größere Anziehung für Extras', 'Höhere Bewegungsgeschwindigkeit', 'Breitere Geschossstreuung', 'Längerer Overdrive', 'Mehr Punkte für Extras', 'Mehr Punkte pro Gegner', 'Verlangsamt Gegner beim Treffer', 'Weniger Rumpfschaden', 'Eine Notfall-Wiederbelebung', 'Combo klingt langsamer ab', 'Chance auf Abpraller', 'Bessere Elite-Belohnungen'],
-          classNames: ['Nova-Vorhut', 'Solargeist', 'Aegis-Titan', 'Leerenjäger', 'Dreadnought-Jäger', 'Combo-Ronin', 'Risspirscher', 'Aegis-Anker', 'EMP-Orakel'],
-          classDescriptions: ['+10 % Schild · ausgewogene Waffen', '+25 % Schaden · 1 Leben weniger', '+2 Leben · -12 % Bewegung', 'Schnellfeuer · -20 % Schild', '+35 % Boss-Schaden · EMP langsamer', 'Combo-Bonus · weniger Start-Schild', '+18 % Tempo · +10 % Schaden · -1 Leben', '+35 % Schild · -15 % Tempo', 'Schnellere EMP · +10 % Schaden'],
-          classUnlocks: ['Verfügbar', 'Verfügbar', 'Verfügbar', '100 Gegner besiegen', '5 Bosse besiegen', 'Combo x25 erreichen', '250 Gegner besiegen', '8 Bosse besiegen', 'EMP 10-mal einsetzen'],
+          classNames: ['Nova-Vorhut', 'Solargeist', 'Aegis-Titan', 'Leerenjäger', 'Dreadnought-Jäger', 'Combo-Ronin', 'Risspirscher', 'Aegis-Anker', 'EMP-Orakel', 'Kometen-Kadett'],
+          classDescriptions: ['+10 % Schild · ausgewogene Waffen', '+25 % Schaden · 1 Leben weniger', '+2 Leben · -12 % Bewegung', 'Schnellfeuer · -20 % Schild', '+35 % Boss-Schaden · EMP langsamer', 'Combo-Bonus · weniger Start-Schild', '+18 % Tempo · +10 % Schaden · -1 Leben', '+35 % Schild · -15 % Tempo', 'Schnellere EMP · +10 % Schaden', '+6 % Tempo · +5 % Schaden'],
+          classUnlocks: ['Verfügbar', 'Verfügbar', 'Verfügbar', '100 Gegner besiegen', '5 Bosse besiegen', 'Combo x25 erreichen', '250 Gegner besiegen', '8 Bosse besiegen', 'EMP 10-mal einsetzen', '5 Gegner besiegen'],
           boostNames: ['Angriffskern', 'Schnellfeuer', 'Nachbrenner', 'Aegis-Schild', 'Zusatzleben'],
           boostEffects: ['+20 % Schaden für die gesamte Partie', '+25 % höhere Feuerrate für die gesamte Partie', '+20 % Bewegungstempo für die gesamte Partie', '+35 % maximales Schild für die gesamte Partie', '+1 Startleben für die gesamte Partie'],
           finalBossDialogue: ['Du bist so weit gekommen, Pilot. Wie hartnäckig.', 'Die Sterne verblassen bereits. Dein Mut ändert nichts daran.', 'Erlebe das Ende von allem.'],
@@ -2539,21 +2575,21 @@
           name: 'Nova Vanguard',
           description: '+10% shield · balanced weapons',
           unlock: 'Available',
-          stat: { speed: 1, shield: 110, damage: 1, cooldown: 1, dash: 2.2, lives: 5 }
+          stat: { speed: 1, shield: 110, damage: 1, cooldown: 1, dash: 2.2, lives: 6 }
         },
         {
           id: 'glass',
           name: 'Solar Wraith',
           description: '+25% damage · 1 less life',
           unlock: 'Available',
-          stat: { speed: 1.12, shield: 75, damage: 1.25, cooldown: 0.82, dash: 2.05, lives: 4 }
+          stat: { speed: 1.12, shield: 75, damage: 1.25, cooldown: 0.82, dash: 2.05, lives: 5 }
         },
         {
           id: 'tank',
           name: 'Aegis Titan',
           description: '+2 lives · -12% movement',
           unlock: 'Available',
-          stat: { speed: 0.88, shield: 130, damage: 0.9, cooldown: 1.12, dash: 2.4, lives: 7 }
+          stat: { speed: 0.88, shield: 130, damage: 0.9, cooldown: 1.12, dash: 2.4, lives: 8 }
         },
         {
           id: 'hunter',
@@ -2562,7 +2598,7 @@
           unlock: 'Complete 100 kills',
           key: 'kills',
           target: 100,
-          stat: { speed: 1.05, shield: 80, damage: 1.1, cooldown: 0.72, dash: 1.95, lives: 5 }
+          stat: { speed: 1.05, shield: 80, damage: 1.1, cooldown: 0.72, dash: 1.95, lives: 6 }
         },
         {
           id: 'boss',
@@ -2571,7 +2607,7 @@
           unlock: 'Defeat 5 bosses',
           key: 'bosses',
           target: 5,
-          stat: { speed: 0.96, shield: 100, damage: 1.15, cooldown: 0.95, dash: 2.2, lives: 5, bossDamage: 1.35, empCooldown: 18 }
+          stat: { speed: 0.96, shield: 100, damage: 1.15, cooldown: 0.95, dash: 2.2, lives: 6, bossDamage: 1.35, empCooldown: 18 }
         },
         {
           id: 'combo',
@@ -2580,7 +2616,7 @@
           unlock: 'Reach combo x25',
           key: 'maxCombo',
           target: 25,
-          stat: { speed: 1.08, shield: 70, damage: 1.05, cooldown: 0.9, dash: 2.0, lives: 5, comboDuration: 6.2 }
+          stat: { speed: 1.08, shield: 70, damage: 1.05, cooldown: 0.9, dash: 2.0, lives: 6, comboDuration: 6.2 }
         },
         {
           id: 'rift',
@@ -2589,7 +2625,7 @@
           unlock: 'Complete 250 kills',
           key: 'kills',
           target: 250,
-          stat: { speed: 1.18, shield: 95, damage: 1.1, cooldown: 0.96, dash: 1.8, lives: 4 }
+          stat: { speed: 1.18, shield: 95, damage: 1.1, cooldown: 0.96, dash: 1.8, lives: 5 }
         },
         {
           id: 'bulwark',
@@ -2598,7 +2634,7 @@
           unlock: 'Defeat 8 bosses',
           key: 'bosses',
           target: 8,
-          stat: { speed: 0.85, shield: 135, damage: 1, cooldown: 1.05, dash: 2.4, lives: 6 }
+          stat: { speed: 0.85, shield: 135, damage: 1, cooldown: 1.05, dash: 2.4, lives: 7 }
         },
         {
           id: 'oracle',
@@ -2607,7 +2643,16 @@
           unlock: 'Use EMP 10 times',
           key: 'emps',
           target: 10,
-          stat: { speed: 1.02, shield: 100, damage: 1.1, cooldown: 0.98, dash: 2, lives: 5, empCooldown: 9 }
+          stat: { speed: 1.02, shield: 100, damage: 1.1, cooldown: 0.98, dash: 2, lives: 6, empCooldown: 9 }
+        },
+        {
+          id: 'cadet',
+          name: 'Comet Cadet',
+          description: '+6% speed · +5% damage',
+          unlock: 'Complete 5 kills',
+          key: 'kills',
+          target: 5,
+          stat: { speed: 1.06, shield: 110, damage: 1.05, cooldown: 0.96, dash: 2.1, lives: 6 }
         }
       ];
 
@@ -2618,6 +2663,7 @@
         selectedClassId = 'balanced';
       }
       if (!interceptorClasses.some((item) => item.id === selectedClassId)) selectedClassId = 'balanced';
+      let previewClassId = selectedClassId;
 
       function isClassUnlocked(interceptorClass) {
         return !interceptorClass.key || (Number(challengeProgress[interceptorClass.key]) || 0) >= interceptorClass.target;
@@ -2652,15 +2698,16 @@
         glass: '#ff7394',
         tank: '#a78bfa',
         hunter: '#7ef29a',
-        boss: '#ffd166',
+        boss: '#ef4444',
         combo: '#e879f9',
-        rift: '#67e8f9',
+        rift: '#8b5cf6',
         bulwark: '#fb923c',
-        oracle: '#c084fc'
+        oracle: '#2563eb',
+        cadet: '#a3e635'
       };
 
       function renderClassPreview() {
-        const interceptorClass = getSelectedClass();
+        const interceptorClass = interceptorClasses.find((item) => item.id === previewClassId) || getSelectedClass();
         const previewCtx = ui.classPreview.getContext('2d');
         previewCtx.clearRect(0, 0, ui.classPreview.width, ui.classPreview.height);
         drawShip(
@@ -2675,7 +2722,10 @@
         );
         const selectedIndex = interceptorClasses.indexOf(interceptorClass);
         ui.classPreviewName.textContent = pageText('classNames', selectedIndex);
-        ui.classPreviewDescription.textContent = pageText('classDescriptions', selectedIndex);
+        const lockStatus = isClassUnlocked(interceptorClass)
+          ? ''
+          : ` · ${pageText('locked')} · ${pageText('classUnlocks', selectedIndex)}`;
+        ui.classPreviewDescription.textContent = `${pageText('classDescriptions', selectedIndex)} · ${pageText('classBuffSummary')}${lockStatus}`;
       }
 
       function renderClasses() {
@@ -2687,11 +2737,14 @@
           const className = pageText('classNames', i);
           const card = document.createElement('button');
           card.type = 'button';
-          card.className = `class-card${selectedClassId === interceptorClass.id ? ' selected' : ''}${unlocked ? '' : ' locked'}`;
-          card.disabled = !unlocked;
-          card.innerHTML = `<b>${selectedClassId === interceptorClass.id ? '● ' : ''}${className}</b><small>${pageText('classDescriptions', i)}<br>${unlocked ? pageText('unlocked') : `${pageText('locked')} · ${pageText('classUnlocks', i)}`}</small>`;
+          card.className = `class-card${selectedClassId === interceptorClass.id ? ' selected' : ''}${previewClassId === interceptorClass.id && selectedClassId !== interceptorClass.id ? ' previewed' : ''}${unlocked ? '' : ' locked'}`;
+          card.innerHTML = `<b>${unlocked && selectedClassId === interceptorClass.id ? '● ' : unlocked ? '' : '🔒 '}${className}</b><small>${pageText('classDescriptions', i)}<br>${unlocked ? pageText('unlocked') : `${pageText('locked')} · ${pageText('classUnlocks', i)}`}</small>`;
           card.addEventListener('click', () => {
-            if (!isClassUnlocked(interceptorClass)) return;
+            previewClassId = interceptorClass.id;
+            if (!isClassUnlocked(interceptorClass)) {
+              renderClasses();
+              return;
+            }
             selectedClassId = interceptorClass.id;
             try { localStorage.setItem(CLASS_KEY, selectedClassId); } catch (error) {
               console.warn('Could not save selected class:', error);
@@ -2728,6 +2781,7 @@
       let last = 0;
       let elapsed = 0;
       let spawnTimer = 0;
+      let bossMiniBossSpawnTimer = 1;
 
       let stars = [];
       let nebulae = [];
@@ -2803,9 +2857,14 @@
       const MAX_WAVE = 25;
       const FINAL_BOSS_INDEX = BOSS_ARCHETYPES.length - 1;
       const BOSS_HEALTH_MULTIPLIER = 10;
-      const MINI_BOSS_HEALTH_MULTIPLIER = 1.6;
-      const MINI_BOSS_LASER_INTERVAL = 7;
-      const MINI_BOSS_LASER_CHARGE = 2;
+      const WAVE_FOUR_BOSS_HEALTH_MULTIPLIER = 1.3;
+      const WAVE_FOUR_BOSS_ATTACK_MULTIPLIER = 1.1;
+      const WAVE_FOUR_BOSS_FIRE_RATE_MULTIPLIER = 1.15;
+      const MINI_BOSS_HEALTH_MULTIPLIER = 0.25;
+      const BOSS_MINI_BOSS_SPAWN_INTERVAL = 1;
+      const BOSS_MINI_BOSS_SPAWN_CHANCE = 0.1;
+      const MINI_BOSS_LASER_INTERVAL = 10;
+      const MINI_BOSS_LASER_CHARGE = 2.5;
       function isBossWave(value) {
         return value % 4 === 0 || value === 14 || value === 22;
       }
@@ -2985,6 +3044,7 @@
         empCooldown = 0;
         online.remoteInput = { x: 0, y: 0, angle: -Math.PI / 2, fire: false, dash: false, emp: false };
         spawnTimer = 0.45;
+        bossMiniBossSpawnTimer = BOSS_MINI_BOSS_SPAWN_INTERVAL;
         elapsed = 0;
 
         bullets = [];
@@ -3143,6 +3203,7 @@
             ui.victory.classList.add('hidden');
             ui.phone.classList.add('hidden');
             ui.sandboxControls.classList.add('hidden');
+            document.body.classList.remove('phone-sandbox');
             ui.bossHud.classList.remove('show');
             clearFinalBossDialogue();
           }
@@ -3313,6 +3374,7 @@
         ui.pause.classList.toggle('hidden', state !== 'paused');
         ui.over.classList.toggle('hidden', state !== 'over');
         ui.phone.classList.add('hidden');
+        ui.sandboxControls.classList.toggle('hidden', state !== 'playing');
         refreshHud();
         if (state === 'over' && previousState !== 'over') {
           const finalScore = Math.floor(score);
@@ -3447,6 +3509,9 @@
       function returnToMenu() {
         state = 'menu';
         sandboxMode = false;
+        document.body.classList.remove('phone-sandbox');
+        ui.sandboxControls.classList.add('hidden');
+        ui.sandboxControls.classList.remove('collapsed');
         clearFinalBossDialogue();
         disconnectOnline();
         BossTrack.stop();
@@ -3562,6 +3627,7 @@
         const bossIndex = kind === 'boss' ? bossIndexForWave(wave) : -1;
         const bossArchetype = bossIndex >= 0 ? BOSS_ARCHETYPES[bossIndex] : null;
         const localizedBossName = bossIndex >= 0 ? pageText('bossNames', bossIndex) : '';
+        const isWaveFourBoss = kind === 'boss' && wave === 4 && bossIndex === 0;
         const entranceDuration = bossIndex === FINAL_BOSS_INDEX ? 10 : 1.6;
 
         const preset = {
@@ -3569,7 +3635,7 @@
           zig:    [14, 3.0, '#c084fc', 162],
           brute:  [25, 8.0, '#fb923c', 78],
           sniper: [17, 4.2, '#38bdf8', 105],
-          miniBoss: [50, 115 + wave * 14, '#fb7185', 150],
+          miniBoss: [50, 40 + wave * 5, '#fb923c', 95],
           boss:   [50, 85 + wave * 18, '#ffd166', 68]
         };
 
@@ -3577,7 +3643,7 @@
         const bossRadius = bossArchetype ? bossArchetype.radius : r;
         const bossColor = bossArchetype ? bossArchetype.color : color;
         const hp = bossArchetype
-          ? Math.round(baseHp * bossArchetype.health * (1 + (wave - 4) * 0.08) * BOSS_HEALTH_MULTIPLIER)
+          ? Math.round(baseHp * bossArchetype.health * (1 + (wave - 4) * 0.08) * BOSS_HEALTH_MULTIPLIER * (isWaveFourBoss ? WAVE_FOUR_BOSS_HEALTH_MULTIPLIER : 1))
           : Math.round(baseHp * (1 + (wave - 1) * 0.12) * (kind === 'miniBoss' ? MINI_BOSS_HEALTH_MULTIPLIER : 1) * 10) / 10;
 
         if (kind === 'boss') {
@@ -3683,7 +3749,7 @@
         }
         Sound.emp();
         const selectedClass = getSelectedClass();
-        empCooldown = selectedClass.stat.empCooldown || 15;
+        empCooldown = (selectedClass.stat.empCooldown || 15) * 0.8;
         if (source === player) addChallenge('emps', 1);
         shake = 14;
         addShockwave(source.x, source.y, Math.max(W, H) * 0.65, colors.magenta);
@@ -3703,8 +3769,8 @@
           if (e.type === 'boss' && e.entranceTimer > 0) continue;
           const selectedClass = getSelectedClass();
           const dmg = e.type === 'boss'
-            ? e.max * 0.18 * (selectedClass.stat.bossDamage || 1) * boostStat('damage', 1)
-            : 12 * selectedClass.stat.damage * boostStat('damage', 1);
+            ? e.max * 0.27 * (selectedClass.stat.bossDamage || 1) * boostStat('damage', 1)
+            : 18 * selectedClass.stat.damage * boostStat('damage', 1);
           e.health -= dmg;
           e.flash = 0.16;
           addFloatText(e.x, e.y - e.r, `-${Math.round(dmg)}`, colors.magenta);
@@ -3910,6 +3976,18 @@
         const hasBoss = enemies.some((e) => e.type === 'boss');
         const hasMiniBoss = enemies.some((e) => e.type === 'miniBoss');
         const hasFinalBoss = enemies.some((e) => e.type === 'boss' && e.bossIndex === FINAL_BOSS_INDEX);
+        if (hasBoss && !hasFinalBoss) {
+          bossMiniBossSpawnTimer -= dt;
+          if (bossMiniBossSpawnTimer <= 0) {
+            bossMiniBossSpawnTimer += BOSS_MINI_BOSS_SPAWN_INTERVAL;
+            const enemyLimit = Math.min(14, 5 + Math.ceil(wave / 2));
+            if (!hasMiniBoss && enemies.length < enemyLimit && Math.random() < BOSS_MINI_BOSS_SPAWN_CHANCE) {
+              spawnEnemy('miniBoss');
+            }
+          }
+        } else {
+          bossMiniBossSpawnTimer = BOSS_MINI_BOSS_SPAWN_INTERVAL;
+        }
         if (!hasFinalBoss) {
           spawnTimer -= dt;
 
@@ -4102,8 +4180,9 @@
 
             if (e.entranceTimer <= 0) e.fire -= dt;
             const enraged = e.health < e.max * 0.45;
+            const isWaveFourBoss = e.bossIndex === 0 && wave === 4;
             if (e.entranceTimer <= 0 && e.fire <= 0) {
-              const difficulty = 1 + (wave - 4) * 0.008;
+              const difficulty = (1 + (wave - 4) * 0.008) * (isWaveFourBoss ? WAVE_FOUR_BOSS_ATTACK_MULTIPLIER : 1);
               const spokes = archetype.spokes + (enraged ? 4 : 0);
               for (let n = 0; n < spokes; n++) {
                 const q = e.phase * archetype.rotation + (n * Math.PI * 2) / spokes;
@@ -4124,7 +4203,7 @@
                   r: 5, team: 'e', color: archetype.color
                 });
               }
-              e.fire = Math.max(0.45, (enraged ? 1.15 : 1.55) / (1 + (wave - 4) * 0.015));
+              e.fire = Math.max(0.45, (enraged ? 1.15 : 1.55) / ((1 + (wave - 4) * 0.015) * (isWaveFourBoss ? WAVE_FOUR_BOSS_FIRE_RATE_MULTIPLIER : 1)));
             }
 
             if (e.abilityPull > 0) {
@@ -4258,7 +4337,7 @@
                     const alongBeam = targetX * Math.cos(e.laserAngle) + targetY * Math.sin(e.laserAngle);
                     const acrossBeam = Math.abs(targetX * Math.sin(e.laserAngle) - targetY * Math.cos(e.laserAngle));
                     if (alongBeam > 0 && alongBeam < laserReach && acrossBeam < target.r + 18) {
-                      damagePlayer(target, 80, 2);
+                      damagePlayer(target, 25, 1);
                     }
                   }
                   e.laserBeam = 0.24;
@@ -4456,60 +4535,199 @@
         const shipColor = isGhost ? color : (color === colors.gold ? colors.gold : CLASS_VISUALS[classId] || color);
         targetCtx.fillStyle = shipColor;
         targetCtx.beginPath();
-        if (classId === 'tank' || classId === 'bulwark') {
+        if (classId === 'balanced') {
+          targetCtx.moveTo(0, -r * 1.55);
+          targetCtx.lineTo(r * 0.62, r * 0.28);
+          targetCtx.lineTo(r * 0.86, r * 0.9);
+          targetCtx.lineTo(0, r * 0.55);
+          targetCtx.lineTo(-r * 0.86, r * 0.9);
+          targetCtx.lineTo(-r * 0.62, r * 0.28);
+        } else if (classId === 'glass') {
+          targetCtx.moveTo(0, -r * 1.9);
+          targetCtx.lineTo(r * 0.34, -r * 0.35);
+          targetCtx.lineTo(r * 0.9, r * 0.8);
+          targetCtx.lineTo(r * 0.18, r * 0.58);
+          targetCtx.lineTo(0, r * 1.05);
+          targetCtx.lineTo(-r * 0.18, r * 0.58);
+          targetCtx.lineTo(-r * 0.9, r * 0.8);
+          targetCtx.lineTo(-r * 0.34, -r * 0.35);
+        } else if (classId === 'tank') {
           targetCtx.moveTo(0, -r * 1.35);
-          targetCtx.lineTo(r * 0.58, -r * 0.15);
-          targetCtx.lineTo(r * 1.3, r * 0.8);
-          targetCtx.lineTo(r * 0.42, r * 0.66);
-          targetCtx.lineTo(0, r * 0.95);
-          targetCtx.lineTo(-r * 0.42, r * 0.66);
-          targetCtx.lineTo(-r * 1.3, r * 0.8);
-          targetCtx.lineTo(-r * 0.58, -r * 0.15);
-        } else if (classId === 'glass' || classId === 'rift') {
-          targetCtx.moveTo(0, -r * 1.75);
-          targetCtx.lineTo(r * 0.64, r * 0.85);
-          targetCtx.lineTo(0, r * 0.52);
-          targetCtx.lineTo(-r * 0.64, r * 0.85);
-        } else if (classId === 'hunter' || classId === 'oracle') {
+          targetCtx.lineTo(r * 0.52, -r * 0.52);
+          targetCtx.lineTo(r * 1.35, -r * 0.05);
+          targetCtx.lineTo(r * 1.16, r * 0.68);
+          targetCtx.lineTo(r * 0.5, r * 0.92);
+          targetCtx.lineTo(-r * 0.5, r * 0.92);
+          targetCtx.lineTo(-r * 1.16, r * 0.68);
+          targetCtx.lineTo(-r * 1.35, -r * 0.05);
+          targetCtx.lineTo(-r * 0.52, -r * 0.52);
+        } else if (classId === 'hunter') {
           targetCtx.moveTo(0, -r * 1.48);
-          targetCtx.lineTo(r * 0.72, r * 0.32);
-          targetCtx.lineTo(r * 1.08, r * 0.94);
-          targetCtx.lineTo(r * 0.25, r * 0.72);
-          targetCtx.lineTo(0, r * 0.56);
-          targetCtx.lineTo(-r * 0.25, r * 0.72);
-          targetCtx.lineTo(-r * 1.08, r * 0.94);
-          targetCtx.lineTo(-r * 0.72, r * 0.32);
+          targetCtx.lineTo(r * 0.44, -r * 0.08);
+          targetCtx.lineTo(r * 1.38, r * 0.62);
+          targetCtx.lineTo(r * 0.46, r * 0.48);
+          targetCtx.lineTo(r * 0.2, r * 0.95);
+          targetCtx.lineTo(0, r * 0.72);
+          targetCtx.lineTo(-r * 0.2, r * 0.95);
+          targetCtx.lineTo(-r * 0.46, r * 0.48);
+          targetCtx.lineTo(-r * 1.38, r * 0.62);
+          targetCtx.lineTo(-r * 0.44, -r * 0.08);
         } else if (classId === 'boss') {
-          targetCtx.moveTo(0, -r * 1.5);
-          targetCtx.lineTo(r * 0.48, -r * 0.36);
-          targetCtx.lineTo(r * 1.1, r * 0.86);
-          targetCtx.lineTo(r * 0.42, r * 0.62);
-          targetCtx.lineTo(0, r * 0.9);
-          targetCtx.lineTo(-r * 0.42, r * 0.62);
-          targetCtx.lineTo(-r * 1.1, r * 0.86);
-          targetCtx.lineTo(-r * 0.48, -r * 0.36);
+          targetCtx.moveTo(0, -r * 1.62);
+          targetCtx.lineTo(r * 0.48, -r * 0.72);
+          targetCtx.lineTo(r * 1.38, -r * 0.25);
+          targetCtx.lineTo(r * 0.92, r * 0.24);
+          targetCtx.lineTo(r * 1.15, r * 0.92);
+          targetCtx.lineTo(r * 0.34, r * 0.65);
+          targetCtx.lineTo(0, r * 1.05);
+          targetCtx.lineTo(-r * 0.34, r * 0.65);
+          targetCtx.lineTo(-r * 1.15, r * 0.92);
+          targetCtx.lineTo(-r * 0.92, r * 0.24);
+          targetCtx.lineTo(-r * 1.38, -r * 0.25);
+          targetCtx.lineTo(-r * 0.48, -r * 0.72);
         } else if (classId === 'combo') {
-          targetCtx.moveTo(0, -r * 1.65);
-          targetCtx.lineTo(r * 0.93, r * 0.76);
-          targetCtx.lineTo(r * 0.26, r * 0.55);
-          targetCtx.lineTo(0, r * 0.92);
-          targetCtx.lineTo(-r * 0.26, r * 0.55);
-          targetCtx.lineTo(-r * 0.93, r * 0.76);
+          targetCtx.moveTo(0, -r * 1.58);
+          targetCtx.lineTo(r * 0.34, -r * 0.18);
+          targetCtx.lineTo(r * 1.34, r * 0.78);
+          targetCtx.lineTo(r * 0.46, r * 0.58);
+          targetCtx.lineTo(0, r * 1.04);
+          targetCtx.lineTo(-r * 0.46, r * 0.58);
+          targetCtx.lineTo(-r * 1.34, r * 0.78);
+          targetCtx.lineTo(-r * 0.34, -r * 0.18);
+        } else if (classId === 'rift') {
+          targetCtx.moveTo(0, -r * 1.3);
+          targetCtx.lineTo(r * 0.65, -r * 0.48);
+          targetCtx.lineTo(r * 1.15, -r * 0.7);
+          targetCtx.lineTo(r * 0.72, r * 0.08);
+          targetCtx.lineTo(r * 1.05, r * 0.72);
+          targetCtx.lineTo(r * 0.28, r * 0.5);
+          targetCtx.lineTo(0, r * 1.12);
+          targetCtx.lineTo(-r * 0.28, r * 0.5);
+          targetCtx.lineTo(-r * 1.05, r * 0.72);
+          targetCtx.lineTo(-r * 0.72, r * 0.08);
+          targetCtx.lineTo(-r * 1.15, -r * 0.7);
+          targetCtx.lineTo(-r * 0.65, -r * 0.48);
+        } else if (classId === 'bulwark') {
+          targetCtx.moveTo(-r * 0.72, -r * 0.92);
+          targetCtx.lineTo(r * 0.72, -r * 0.92);
+          targetCtx.lineTo(r * 1.2, -r * 0.18);
+          targetCtx.lineTo(r * 0.9, r * 0.62);
+          targetCtx.lineTo(0, r * 1.12);
+          targetCtx.lineTo(-r * 0.9, r * 0.62);
+          targetCtx.lineTo(-r * 1.2, -r * 0.18);
+        } else if (classId === 'cadet') {
+          targetCtx.moveTo(0, -r * 1.25);
+          targetCtx.lineTo(r * 0.35, -r * 0.48);
+          targetCtx.lineTo(r * 1.05, -r * 0.7);
+          targetCtx.lineTo(r * 0.78, -r * 0.05);
+          targetCtx.lineTo(r * 1.2, r * 0.48);
+          targetCtx.lineTo(r * 0.43, r * 0.38);
+          targetCtx.lineTo(0, r * 1.05);
+          targetCtx.lineTo(-r * 0.43, r * 0.38);
+          targetCtx.lineTo(-r * 1.2, r * 0.48);
+          targetCtx.lineTo(-r * 0.78, -r * 0.05);
+          targetCtx.lineTo(-r * 1.05, -r * 0.7);
+          targetCtx.lineTo(-r * 0.35, -r * 0.48);
+        } else if (classId === 'oracle') {
+          targetCtx.moveTo(0, -r * 1.52);
+          targetCtx.lineTo(r * 0.56, -r * 0.7);
+          targetCtx.lineTo(r * 0.88, 0);
+          targetCtx.lineTo(r * 0.52, r * 0.78);
+          targetCtx.lineTo(0, r * 0.52);
+          targetCtx.lineTo(-r * 0.52, r * 0.78);
+          targetCtx.lineTo(-r * 0.88, 0);
+          targetCtx.lineTo(-r * 0.56, -r * 0.7);
         } else {
-          targetCtx.moveTo(0, -r * 1.48);
-          targetCtx.lineTo(r * 0.88, r);
-          targetCtx.lineTo(0, r * 0.56);
-          targetCtx.lineTo(-r * 0.88, r);
+          targetCtx.moveTo(0, -r * 1.5);
+          targetCtx.lineTo(r * 0.72, r * 0.85);
+          targetCtx.lineTo(0, r * 0.5);
+          targetCtx.lineTo(-r * 0.72, r * 0.85);
         }
         targetCtx.closePath();
         targetCtx.fill();
+        if (!isGhost) {
+          targetCtx.shadowBlur = 0;
+          targetCtx.strokeStyle = '#ffffffaa';
+          targetCtx.lineWidth = Math.max(1, r * 0.055);
+          targetCtx.stroke();
+        }
 
         if (!isGhost) {
           targetCtx.shadowBlur = 0;
-          targetCtx.fillStyle = '#eaffff';
+          targetCtx.fillStyle = classId === 'oracle' ? '#f0abfc' : classId === 'tank' || classId === 'bulwark' ? '#fde68a' : '#eaffff';
           targetCtx.beginPath();
-          targetCtx.ellipse(0, -r * 0.1, r * 0.2, r * 0.38, 0, 0, Math.PI * 2);
+          targetCtx.ellipse(0, -r * 0.12, r * (classId === 'glass' || classId === 'rift' ? 0.15 : 0.22), r * (classId === 'boss' || classId === 'tank' ? 0.28 : 0.38), 0, 0, Math.PI * 2);
           targetCtx.fill();
+          targetCtx.strokeStyle = CLASS_VISUALS[classId] || '#38bdf8';
+          targetCtx.lineWidth = Math.max(1, r * 0.05);
+          targetCtx.beginPath();
+          if (classId === 'oracle') {
+            targetCtx.arc(0, -r * 0.1, r * 0.62, 0, Math.PI * 2);
+          } else if (classId === 'tank' || classId === 'bulwark' || classId === 'boss') {
+            targetCtx.moveTo(-r * 0.68, r * 0.34);
+            targetCtx.lineTo(0, r * 0.58);
+            targetCtx.lineTo(r * 0.68, r * 0.34);
+          } else {
+            targetCtx.moveTo(-r * 0.52, r * 0.42);
+            targetCtx.lineTo(0, r * 0.62);
+            targetCtx.lineTo(r * 0.52, r * 0.42);
+          }
+          targetCtx.stroke();
+
+          targetCtx.strokeStyle = '#ffffffcc';
+          targetCtx.lineWidth = Math.max(1.2, r * 0.065);
+          targetCtx.beginPath();
+          if (classId === 'glass') {
+            targetCtx.moveTo(0, -r * 1.38);
+            targetCtx.lineTo(0, r * 0.35);
+            targetCtx.moveTo(-r * 0.52, r * 0.2);
+            targetCtx.lineTo(-r * 0.25, r * 0.58);
+            targetCtx.moveTo(r * 0.52, r * 0.2);
+            targetCtx.lineTo(r * 0.25, r * 0.58);
+          } else if (classId === 'tank') {
+            targetCtx.moveTo(-r * 0.72, -r * 0.18);
+            targetCtx.lineTo(r * 0.72, -r * 0.18);
+            targetCtx.moveTo(-r * 0.82, r * 0.3);
+            targetCtx.lineTo(r * 0.82, r * 0.3);
+          } else if (classId === 'bulwark') {
+            targetCtx.moveTo(-r * 0.62, -r * 0.35);
+            targetCtx.lineTo(0, -r * 0.02);
+            targetCtx.lineTo(r * 0.62, -r * 0.35);
+            targetCtx.moveTo(-r * 0.48, r * 0.12);
+            targetCtx.lineTo(0, r * 0.48);
+            targetCtx.lineTo(r * 0.48, r * 0.12);
+          } else if (classId === 'hunter') {
+            targetCtx.moveTo(-r * 0.25, r * 0.3);
+            targetCtx.lineTo(-r * 1.08, r * 0.58);
+            targetCtx.moveTo(r * 0.25, r * 0.3);
+            targetCtx.lineTo(r * 1.08, r * 0.58);
+          } else if (classId === 'boss') {
+            targetCtx.moveTo(-r * 0.54, -r * 0.48);
+            targetCtx.lineTo(-r * 0.54, -r * 1.18);
+            targetCtx.moveTo(r * 0.54, -r * 0.48);
+            targetCtx.lineTo(r * 0.54, -r * 1.18);
+          } else if (classId === 'combo') {
+            targetCtx.moveTo(-r * 0.68, -r * 0.04);
+            targetCtx.lineTo(0, r * 0.58);
+            targetCtx.lineTo(r * 0.68, -r * 0.04);
+          } else if (classId === 'rift') {
+            targetCtx.ellipse(0, 0, r * 1.28, r * 0.68, -0.45, 0, Math.PI * 2);
+          } else if (classId === 'oracle') {
+            targetCtx.arc(-r * 0.92, -r * 0.24, r * 0.2, 0, Math.PI * 2);
+            targetCtx.arc(r * 0.92, -r * 0.24, r * 0.2, 0, Math.PI * 2);
+            targetCtx.arc(0, r * 0.82, r * 0.2, 0, Math.PI * 2);
+          } else if (classId === 'cadet') {
+            targetCtx.moveTo(0, -r * 0.82);
+            targetCtx.lineTo(0, r * 0.68);
+            targetCtx.moveTo(-r * 0.52, -r * 0.12);
+            targetCtx.lineTo(r * 0.52, -r * 0.12);
+          } else {
+            targetCtx.moveTo(0, -r * 0.9);
+            targetCtx.lineTo(r * 0.36, r * 0.32);
+            targetCtx.lineTo(0, r * 0.12);
+            targetCtx.lineTo(-r * 0.36, r * 0.32);
+          }
+          targetCtx.stroke();
         }
 
         targetCtx.restore();
@@ -4650,7 +4868,7 @@
             const endX = e.x + Math.cos(e.laserAngle) * laserReach;
             const endY = e.y + Math.sin(e.laserAngle) * laserReach;
             const chargeDuration = miniBossLaser ? MINI_BOSS_LASER_CHARGE : 1.35;
-            const laserColor = miniBossLaser ? '#fb7185' : '#fb3155';
+            const laserColor = miniBossLaser ? '#38bdf8' : '#fb3155';
             ctx.save();
             ctx.globalAlpha = firing ? clamp(e.laserBeam / 0.24, 0, 1) : 0.28 + (1 - e.laserCharge / chargeDuration) * 0.62;
             ctx.strokeStyle = firing ? '#fff1f2' : laserColor;
@@ -4729,24 +4947,56 @@
             ctx.ellipse(0, 0, e.r * 0.1, e.r * 0.28, e.phase * 0.18, 0, Math.PI * 2);
             ctx.fill();
           } else {
-            ctx.fillStyle = drawColor;
-            ctx.beginPath();
-            const points = e.type === 'boss'
-              ? (BOSS_ARCHETYPES[e.bossIndex] || BOSS_ARCHETYPES[0]).points
-              : e.type === 'brute' ? 8 : e.type === 'sniper' ? 4 : 6;
-            for (let j = 0; j < points; j++) {
-              const a = j * ((Math.PI * 2) / points);
-              const rr = e.r * (j % 2 ? (e.type === 'sniper' ? 0.55 : 0.76) : 1);
-              if (j === 0) ctx.moveTo(Math.cos(a) * rr, Math.sin(a) * rr);
-              else ctx.lineTo(Math.cos(a) * rr, Math.sin(a) * rr);
-            }
-            ctx.closePath();
-            ctx.fill();
+            if (e.type === 'miniBoss') {
+              ctx.rotate(e.phase * 0.18);
+              ctx.fillStyle = '#082f49';
+              ctx.strokeStyle = drawColor;
+              ctx.lineWidth = 3;
+              ctx.beginPath();
+              for (let j = 0; j < 12; j++) {
+                const a = j * Math.PI * 2 / 12;
+                const rr = e.r * (j % 2 === 0 ? 1 : 0.62);
+                const x = Math.cos(a) * rr;
+                const y = Math.sin(a) * rr;
+                if (j === 0) ctx.moveTo(x, y);
+                else ctx.lineTo(x, y);
+              }
+              ctx.closePath();
+              ctx.fill();
+              ctx.stroke();
 
-            ctx.shadowBlur = 0;
-            ctx.strokeStyle = '#ffffffaa';
-            ctx.lineWidth = e.type === 'boss' ? 2.5 : 1.6;
-            ctx.stroke();
+              ctx.shadowBlur = 24;
+              ctx.shadowColor = '#7dd3fc';
+              ctx.fillStyle = '#e0f2fe';
+              ctx.beginPath();
+              ctx.arc(0, 0, e.r * 0.38, 0, Math.PI * 2);
+              ctx.fill();
+
+              ctx.shadowBlur = 0;
+              ctx.fillStyle = '#0c4a6e';
+              ctx.beginPath();
+              ctx.arc(0, 0, e.r * 0.18, 0, Math.PI * 2);
+              ctx.fill();
+            } else {
+              ctx.fillStyle = drawColor;
+              ctx.beginPath();
+              const points = e.type === 'boss'
+                ? (BOSS_ARCHETYPES[e.bossIndex] || BOSS_ARCHETYPES[0]).points
+                : e.type === 'brute' ? 8 : e.type === 'sniper' ? 4 : 6;
+              for (let j = 0; j < points; j++) {
+                const a = j * ((Math.PI * 2) / points);
+                const rr = e.r * (j % 2 ? (e.type === 'sniper' ? 0.55 : 0.76) : 1);
+                if (j === 0) ctx.moveTo(Math.cos(a) * rr, Math.sin(a) * rr);
+                else ctx.lineTo(Math.cos(a) * rr, Math.sin(a) * rr);
+              }
+              ctx.closePath();
+              ctx.fill();
+
+              ctx.shadowBlur = 0;
+              ctx.strokeStyle = '#ffffffaa';
+              ctx.lineWidth = e.type === 'boss' ? 2.5 : 1.6;
+              ctx.stroke();
+            }
           }
           ctx.restore();
 
