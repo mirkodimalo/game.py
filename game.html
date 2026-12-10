@@ -2796,6 +2796,7 @@
       let score = 0;
       let kills = 0;
       let wave = 1;
+      let waveKills = 0;
       let combo = 1;
       let comboTimer = 0;
       let COMBO_DURATION = 4.2;
@@ -2870,6 +2871,18 @@
       }
       function isMiniBossWave(value) {
         return value >= 3 && value % 4 === 3;
+      }
+      function waveKillTarget(value) {
+        return 10 + value * 2;
+      }
+      function advanceToNextWave() {
+        if (wave >= MAX_WAVE) return;
+        wave += 1;
+        waveKills = 0;
+        announce(t('waveAnnounce', { wave }));
+      }
+      function hasBossForWaveProgression() {
+        return enemies.some((enemy) => enemy.type === 'boss');
       }
 
       function bossIndexForWave(value) {
@@ -3034,6 +3047,7 @@
         score = 0;
         kills = 0;
         wave = 1;
+        waveKills = 0;
         finalBossDefeated = false;
         combo = 1;
         comboTimer = 0;
@@ -3830,8 +3844,10 @@
           if (enemyRef.bossIndex === FINAL_BOSS_INDEX) {
             finalBossDefeated = true;
             wave = MAX_WAVE;
+            waveKills = 0;
           } else {
             wave = Math.min(MAX_WAVE, wave + 1);
+            waveKills = 0;
           }
           shake = 16;
           announce(enemyRef.bossIndex === FINAL_BOSS_INDEX
@@ -3839,6 +3855,13 @@
             : t('bossDestroyed', { wave, name: pageText('bossNames', enemyRef.bossIndex) }));
           runChallenges.bosses = (runChallenges.bosses || 0) + 1;
           updateChallenge('bosses', runChallenges.bosses);
+        } else if (!sandboxMode) {
+          waveKills += 1;
+          if (enemyRef.type === 'miniBoss' && isMiniBossWave(wave) && !enemies.some((e) => e.type === 'boss')) {
+            advanceToNextWave();
+          } else if (!isMiniBossWave(wave) && !hasBossForWaveProgression() && waveKills >= waveKillTarget(wave)) {
+            advanceToNextWave();
+          }
         }
 
         updateBestScore(score);
@@ -4501,12 +4524,6 @@
         if (toastTimer > 0) {
           toastTimer -= dt;
           if (toastTimer <= 0) ui.status.classList.remove('show');
-        }
-
-        // Wave progression stops while a boss is alive.
-        if (!sandboxMode && wave < MAX_WAVE && !hasBoss && score >= 320 * wave * (1 + wave * 0.15)) {
-          wave += 1;
-          announce(t('waveAnnounce', { wave }));
         }
 
         refreshHud();
@@ -5265,6 +5282,7 @@
         clearFinalBossDialogue();
         wave = clamp(Math.floor(Number($('sandboxWaveInput').value) || 1), 1, MAX_WAVE);
         $('sandboxWaveInput').value = wave;
+        waveKills = 0;
         finalBossDefeated = false;
         enemies = [];
         bullets = [];
