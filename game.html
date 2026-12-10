@@ -1343,7 +1343,7 @@
       <div id="joyKnob" class="knob"></div>
     </div>
     <div class="phone-actions">
-      <button id="empButton" class="emp-btn" aria-label="EMP shockwave">EMP</button>
+      <button id="empButton" class="emp-btn" aria-label="Class ability">ABILITÀ</button>
       <button id="dashButton" class="dash-btn" aria-label="Dash">DASH</button>
       <button id="fireButton" class="fire" aria-label="Hold to fire">FIRE</button>
     </div>
@@ -1918,7 +1918,7 @@
       const TRANSLATIONS = {
         en: {
           tagline: 'Defend the Sector', gameTitle: 'Galaxy Siege', intro: 'Pilot an elite interceptor through a collapsing star sector. Chain kills, upgrade your arsenal, break enemy formations, and outfly the Dreadnought core.',
-          language: 'Language', pilotName: 'Pilot name', pcMode: '⌨ PC Mode', pcHelp: 'WASD / Arrows to fly · Shift / Right-Click to Dash · E for EMP<br>Mouse to aim · Left-Click or Space to fire',
+          language: 'Language', pilotName: 'Pilot name', pcMode: '⌨ PC Mode', pcHelp: 'WASD / Arrows to fly · Shift / Right-Click to Dash · E for Ability<br>Mouse to aim · Left-Click or Space to fire',
           phoneMode: '◉ Phone Mode', phoneHelp: 'Left thumbstick to move and aim<br>Hold FIRE to shoot · Tap DASH to evade',
           sandboxMode: 'Sandbox Mode', sandboxPhoneMode: '◉ Phone Sandbox', sandboxControlsLabel: 'Sandbox controls', sandboxHelp: 'Practice freely: choose a wave, spawn enemies or bosses, and restore your ship. Progress and scores are not saved.',
           sandboxWaveLabel: 'Wave', sandboxSetWave: 'Set wave', sandboxEnemyLabel: 'Enemy', sandboxScout: 'Scout', sandboxZig: 'Zigzag', sandboxSniper: 'Sniper', sandboxBrute: 'Brute',
@@ -1955,7 +1955,7 @@
         },
         it: {
           tagline: 'Difendi il settore', gameTitle: 'Galaxy Siege', intro: 'Pilota un intercettore d’élite in un settore stellare in collasso. Combina eliminazioni, potenzia l’arsenale e sconfiggi il nucleo Dreadnought.',
-          language: 'Lingua', pilotName: 'Nome pilota', pcMode: '⌨ Modalità PC', pcHelp: 'WASD / Frecce per volare · Maiusc / clic destro per scattare · E per EMP<br>Mouse per mirare · clic sinistro o Spazio per sparare',
+          language: 'Lingua', pilotName: 'Nome pilota', pcMode: '⌨ Modalità PC', pcHelp: 'WASD / Frecce per volare · Maiusc / clic destro per scattare · E per abilità<br>Mouse per mirare · clic sinistro o Spazio per sparare',
           phoneMode: '◉ Modalità telefono', phoneHelp: 'Joystick sinistro per muoverti e mirare<br>Tieni FUOCO per sparare · tocca SCATTO per schivare',
           sandboxMode: 'Modalità sandbox', sandboxPhoneMode: '◉ Sandbox telefono', sandboxControlsLabel: 'Comandi sandbox', sandboxHelp: 'Allenati liberamente: scegli un’ondata, genera nemici o boss e ripara la nave. Progressi e punteggi non vengono salvati.',
           sandboxWaveLabel: 'Ondata', sandboxSetWave: 'Imposta ondata', sandboxEnemyLabel: 'Nemico', sandboxScout: 'Ricognitore', sandboxZig: 'Zigzag', sandboxSniper: 'Cecchino', sandboxBrute: 'Bruto',
@@ -2112,9 +2112,9 @@
           challengeNames: ['Scout Hunter', 'Ace Pilot', 'Void Hunter', 'Sector Veteran', 'Galaxy Legend', 'Score Seeker', 'Millionaire', 'Boss Breaker', 'Dreadnought Fleet', 'Combo Cadet', 'Combo Master', 'EMP Specialist', 'Dash Ace', 'Collector', 'Full Arsenal', 'Shield Bearer', 'Overdrive Elite', 'Survivor', 'Perfect Run', 'Campaign Victor'],
           upgradeNames: ['Ion Surge', 'Titan Hull', 'Nova Core', 'Phase Dash', 'Plasma Edge', 'EMP Echo', 'Shield Matrix', 'Critical Lens', 'Gravity Well', 'Vortex Drive', 'Apex Barrel', 'Time Warp', 'Rift Magnet', 'Bounty Scan', 'Stasis Round', 'Solar Armor', 'Phoenix Wing', 'Combo Amplifier', 'Quantum Shot', 'Omega Reactor'],
           upgradeEffects: ['Faster blaster cooldown', 'Extra starting armor', 'Larger blast radius', 'Shorter dash recharge', 'Homing plasma bolts', 'Faster EMP recharge', 'Auto shield recovery', 'Higher critical chance', 'Pickup attraction range', 'Boosted movement speed', 'Expanded projectile spread', 'Longer overdrive', 'More score from pickups', 'More points per enemy', 'Enemy slow on impact', 'Reduced hull damage', 'One emergency revive', 'Slower combo decay', 'Chance to ricochet', 'Stronger elite rewards'],
-          classNames: ['Nova Vanguard', 'Solar Wraith', 'Aegis Titan', 'Void Hunter', 'Dreadnought Slayer', 'Combo Ronin', 'Rift Stalker', 'Aegis Anchor', 'EMP Oracle', 'Comet Cadet'],
-          classDescriptions: ['+10% shield · balanced weapons', '+25% damage · 1 less life', '+2 lives · -12% movement', 'Fast firing · -20% shield', '+35% boss damage · slower EMP', 'Combo bonus · less starting shield', '+18% speed · +10% damage · -1 life', '+35% shield · -15% speed', 'Faster EMP recharge · +10% damage', '+6% speed · +5% damage'],
-          classUnlocks: ['Available', 'Available', 'Available', 'Complete 100 kills', 'Defeat 5 bosses', 'Reach combo x25', 'Complete 250 kills', 'Defeat 8 bosses', 'Use EMP 10 times', 'Complete 5 kills'],
+          classNames: ['Nova Vanguard', 'Solar Wraith', 'Aegis Titan', 'Void Hunter', 'Dreadnought Slayer', 'Combo Ronin', 'Rift Stalker', 'Aegis Anchor', 'Chrono Oracle', 'Comet Cadet'],
+          classDescriptions: ['+10% shield · balanced weapons · Pulse Wave', '+25% damage · 1 less life · Overcharge', '+2 lives · -12% movement · Fortress', 'Fast firing · -20% shield · Void Mark', '+35% boss damage · Siege Beam', 'Combo bonus · less starting shield · Combo Surge', '+18% speed · +10% damage · -1 life · Rift Blink', '+35% shield · -15% speed · Aegis Restore', 'Faster ability cooldown · +10% damage · Chrono Nova', '+6% speed · +5% damage · Comet Repair'],
+          classUnlocks: ['Available', 'Available', 'Available', 'Complete 100 kills', 'Defeat 5 bosses', 'Reach combo x25', 'Complete 250 kills', 'Defeat 8 bosses', 'Use an ability 10 times', 'Complete 5 kills'],
           boostNames: ['Assault Core', 'Rapid Fire', 'Afterburner', 'Aegis Shield', 'Extra Life'],
           boostEffects: ['+20% damage for the entire run', '+25% faster firing for the entire run', '+20% movement speed for the entire run', '+35% maximum shield for the entire run', '+1 starting life for the entire run'],
           finalBossDialogue: ['You made it this far, pilot. How persistent.', 'The stars are already fading. Your courage changes nothing.', 'Witness the end of everything.'],
@@ -2129,9 +2129,9 @@
           challengeNames: ['Cacciatore di ricognitori', 'Pilota asso', 'Cacciatore del Vuoto', 'Veterano del settore', 'Leggenda galattica', 'A caccia di punti', 'Milionario', 'Spezza-boss', 'Flotta Dreadnought', 'Cadetto combo', 'Maestro combo', 'Specialista EMP', 'Asso dello scatto', 'Collezionista', 'Arsenale completo', 'Guardiano dello scudo', 'Élite Overdrive', 'Sopravvissuto', 'Partita perfetta', 'Vincitore della campagna'],
           upgradeNames: ['Impulso ionico', 'Scafo Titano', 'Nucleo Nova', 'Scatto di fase', 'Lama al plasma', 'Eco EMP', 'Matrice scudo', 'Lente critica', 'Pozzo gravitazionale', 'Motore vortice', 'Canna Apex', 'Distorsione temporale', 'Magnete dimensionale', 'Scanner taglie', 'Proiettile stasi', 'Armatura solare', 'Ala della fenice', 'Amplificatore combo', 'Colpo quantico', 'Reattore Omega'],
           upgradeEffects: ['Ricarica più rapida del blaster', 'Armatura iniziale aggiuntiva', 'Raggio dell’esplosione maggiore', 'Ricarica dello scatto più breve', 'Proiettili al plasma guidati', 'Ricarica EMP più rapida', 'Recupero automatico dello scudo', 'Probabilità di critico maggiore', 'Raggio di attrazione dei bonus', 'Velocità di movimento aumentata', 'Raffica di proiettili più ampia', 'Overdrive più duraturo', 'Più punti dai bonus raccolti', 'Più punti per nemico', 'Rallenta i nemici all’impatto', 'Danni allo scafo ridotti', 'Una rianimazione d’emergenza', 'La combo si riduce più lentamente', 'Probabilità di rimbalzo', 'Ricompense élite più ricche'],
-          classNames: ['Avanguardia Nova', 'Spettro Solare', 'Titano Aegis', 'Cacciatore del Vuoto', 'Sterminatore Dreadnought', 'Ronin della combo', 'Predatore di Fenditure', 'Ancora Aegis', 'Oracolo EMP', 'Cadetto della Cometa'],
-          classDescriptions: ['+10% scudo · armi bilanciate', '+25% danni · 1 vita in meno', '+2 vite · -12% movimento', 'Fuoco rapido · -20% scudo', '+35% danni ai boss · EMP più lenta', 'Bonus combo · meno scudo iniziale', '+18% velocità · +10% danni · -1 vita', '+35% scudo · -15% velocità', 'EMP più rapida · +10% danni', '+6% velocità · +5% danni'],
-          classUnlocks: ['Disponibile', 'Disponibile', 'Disponibile', 'Elimina 100 nemici', 'Sconfiggi 5 boss', 'Raggiungi combo x25', 'Elimina 250 nemici', 'Sconfiggi 8 boss', 'Usa EMP 10 volte', 'Elimina 5 nemici'],
+          classNames: ['Avanguardia Nova', 'Spettro Solare', 'Titano Aegis', 'Cacciatore del Vuoto', 'Sterminatore Dreadnought', 'Ronin della combo', 'Predatore di Fenditure', 'Ancora Aegis', 'Oracolo Cronologico', 'Cadetto della Cometa'],
+          classDescriptions: ['+10% scudo · armi bilanciate · Onda Pulsante', '+25% danni · 1 vita in meno · Sovraccarico', '+2 vite · -12% movimento · Fortezza', 'Fuoco rapido · -20% scudo · Marchio del Vuoto', '+35% danni ai boss · Raggio d’assedio', 'Bonus combo · meno scudo iniziale · Impeto Combo', '+18% velocità · +10% danni · -1 vita · Teletrasporto', '+35% scudo · -15% velocità · Ripristino Aegis', 'Novità Crono · +10% danni', '+6% velocità · +5% danni · Riparazione Cometa'],
+          classUnlocks: ['Disponibile', 'Disponibile', 'Disponibile', 'Elimina 100 nemici', 'Sconfiggi 5 boss', 'Raggiungi combo x25', 'Elimina 250 nemici', 'Sconfiggi 8 boss', 'Usa un’abilità 10 volte', 'Elimina 5 nemici'],
           boostNames: ['Nucleo d’assalto', 'Fuoco rapido', 'Propulsori turbo', 'Scudo Aegis', 'Vita extra'],
           boostEffects: ['+20% danni per tutta la partita', '+25% velocità di fuoco per tutta la partita', '+20% velocità per tutta la partita', '+35% scudo massimo per tutta la partita', '+1 vita iniziale per tutta la partita'],
           finalBossDialogue: ['Sei arrivato fin qui, pilota. Notevole.', 'Le stelle si stanno spegnendo. Il tuo coraggio non cambierà nulla.', 'Assisti alla fine di ogni cosa.'],
@@ -2248,7 +2248,7 @@
         $('fireButton').textContent = t('fireButton');
         $('dashButton').setAttribute('aria-label', t('dashButton'));
         $('fireButton').setAttribute('aria-label', t('fireButton'));
-        $('empButton').setAttribute('aria-label', t('empButton'));
+        $('empButton').setAttribute('aria-label', getSelectedClass().abilityName);
         $('languageSelect').setAttribute('aria-label', t('language'));
         ui.playerName.setAttribute('aria-label', t('pilotName'));
         ui.signalText.setAttribute('aria-label', t('connectionText'));
@@ -2573,86 +2573,96 @@
         {
           id: 'balanced',
           name: 'Nova Vanguard',
-          description: '+10% shield · balanced weapons',
+          description: '+10% shield · balanced weapons · Pulse Wave',
+          abilityName: 'Pulse Wave',
           unlock: 'Available',
-          stat: { speed: 1, shield: 110, damage: 1, cooldown: 1, dash: 2.2, lives: 6 }
+          stat: { speed: 1, shield: 110, damage: 1, cooldown: 1, dash: 2.2, lives: 6, ability: 'pulse', abilityCooldown: 12 }
         },
         {
           id: 'glass',
           name: 'Solar Wraith',
-          description: '+25% damage · 1 less life',
+          description: '+25% damage · 1 less life · Overcharge',
+          abilityName: 'Overcharge',
           unlock: 'Available',
-          stat: { speed: 1.12, shield: 75, damage: 1.25, cooldown: 0.82, dash: 2.05, lives: 5 }
+          stat: { speed: 1.12, shield: 75, damage: 1.25, cooldown: 0.82, dash: 2.05, lives: 5, ability: 'overcharge', abilityCooldown: 14 }
         },
         {
           id: 'tank',
           name: 'Aegis Titan',
-          description: '+2 lives · -12% movement',
+          description: '+2 lives · -12% movement · Fortress',
+          abilityName: 'Fortress',
           unlock: 'Available',
-          stat: { speed: 0.88, shield: 130, damage: 0.9, cooldown: 1.12, dash: 2.4, lives: 8 }
+          stat: { speed: 0.88, shield: 130, damage: 0.9, cooldown: 1.12, dash: 2.4, lives: 8, ability: 'fortress', abilityCooldown: 16 }
         },
         {
           id: 'hunter',
           name: 'Void Hunter',
-          description: 'Fast firing · -20% shield',
+          description: 'Fast firing · -20% shield · Void Mark',
+          abilityName: 'Void Mark',
           unlock: 'Complete 100 kills',
           key: 'kills',
           target: 100,
-          stat: { speed: 1.05, shield: 80, damage: 1.1, cooldown: 0.72, dash: 1.95, lives: 6 }
+          stat: { speed: 1.05, shield: 80, damage: 1.1, cooldown: 0.72, dash: 1.95, lives: 6, ability: 'voidMark', abilityCooldown: 10 }
         },
         {
           id: 'boss',
           name: 'Dreadnought Slayer',
-          description: '+35% boss damage · EMP slower',
+          description: '+35% boss damage · Siege Beam',
+          abilityName: 'Siege Beam',
           unlock: 'Defeat 5 bosses',
           key: 'bosses',
           target: 5,
-          stat: { speed: 0.96, shield: 100, damage: 1.15, cooldown: 0.95, dash: 2.2, lives: 6, bossDamage: 1.35, empCooldown: 18 }
+          stat: { speed: 0.96, shield: 100, damage: 1.15, cooldown: 0.95, dash: 2.2, lives: 6, bossDamage: 1.35, ability: 'siege', abilityCooldown: 18 }
         },
         {
           id: 'combo',
           name: 'Combo Ronin',
-          description: 'Combo bonus · less starting shield',
+          description: 'Combo bonus · less starting shield · Combo Surge',
+          abilityName: 'Combo Surge',
           unlock: 'Reach combo x25',
           key: 'maxCombo',
           target: 25,
-          stat: { speed: 1.08, shield: 70, damage: 1.05, cooldown: 0.9, dash: 2.0, lives: 6, comboDuration: 6.2 }
+          stat: { speed: 1.08, shield: 70, damage: 1.05, cooldown: 0.9, dash: 2.0, lives: 6, comboDuration: 6.2, ability: 'comboSurge', abilityCooldown: 13 }
         },
         {
           id: 'rift',
           name: 'Rift Stalker',
-          description: '+18% speed · +10% damage · -1 life',
+          description: '+18% speed · +10% damage · -1 life · Rift Blink',
+          abilityName: 'Rift Blink',
           unlock: 'Complete 250 kills',
           key: 'kills',
           target: 250,
-          stat: { speed: 1.18, shield: 95, damage: 1.1, cooldown: 0.96, dash: 1.8, lives: 5 }
+          stat: { speed: 1.18, shield: 95, damage: 1.1, cooldown: 0.96, dash: 1.8, lives: 5, ability: 'riftBlink', abilityCooldown: 11 }
         },
         {
           id: 'bulwark',
           name: 'Aegis Anchor',
-          description: '+35% shield · -15% speed',
+          description: '+35% shield · -15% speed · Aegis Restore',
+          abilityName: 'Aegis Restore',
           unlock: 'Defeat 8 bosses',
           key: 'bosses',
           target: 8,
-          stat: { speed: 0.85, shield: 135, damage: 1, cooldown: 1.05, dash: 2.4, lives: 7 }
+          stat: { speed: 0.85, shield: 135, damage: 1, cooldown: 1.05, dash: 2.4, lives: 7, ability: 'aegisRestore', abilityCooldown: 17 }
         },
         {
           id: 'oracle',
-          name: 'EMP Oracle',
-          description: 'Faster EMP recharge · +10% damage',
-          unlock: 'Use EMP 10 times',
+          name: 'Chrono Oracle',
+          description: 'Ability cooldown faster · +10% damage · Chrono Nova',
+          abilityName: 'Chrono Nova',
+          unlock: 'Use an ability 10 times',
           key: 'emps',
           target: 10,
-          stat: { speed: 1.02, shield: 100, damage: 1.1, cooldown: 0.98, dash: 2, lives: 6, empCooldown: 9 }
+          stat: { speed: 1.02, shield: 100, damage: 1.1, cooldown: 0.98, dash: 2, lives: 6, ability: 'chronoNova', abilityCooldown: 9 }
         },
         {
           id: 'cadet',
           name: 'Comet Cadet',
-          description: '+6% speed · +5% damage',
+          description: '+6% speed · +5% damage · Comet Repair',
+          abilityName: 'Comet Repair',
           unlock: 'Complete 5 kills',
           key: 'kills',
           target: 5,
-          stat: { speed: 1.06, shield: 110, damage: 1.05, cooldown: 0.96, dash: 2.1, lives: 6 }
+          stat: { speed: 1.06, shield: 110, damage: 1.05, cooldown: 0.96, dash: 2.1, lives: 6, ability: 'cometRepair', abilityCooldown: 15 }
         }
       ];
 
@@ -2805,7 +2815,7 @@
       let overdriveTimer = 0;
       let shield = 100;
       let shieldRegenDelay = 0;
-      let empCooldown = 0;
+      let abilityCooldown = 0;
       let player = null;
       let remotePlayer = null;
       let runStartBest = 0;
@@ -2834,7 +2844,8 @@
         gold: '#ffd166',
         red: '#ff5574',
         green: '#7ef29a',
-        magenta: '#e879f9'
+        magenta: '#e879f9',
+        purple: '#a855f7'
       };
       renderClasses();
 
@@ -3055,7 +3066,7 @@
         overdriveTimer = 0;
         shield = Math.round(selectedClass.stat.shield * boostStat('shield', 1));
         shieldRegenDelay = 0;
-        empCooldown = 0;
+        abilityCooldown = 0;
         online.remoteInput = { x: 0, y: 0, angle: -Math.PI / 2, fire: false, dash: false, emp: false };
         spawnTimer = 0.45;
         bossMiniBossSpawnTimer = BOSS_MINI_BOSS_SPAWN_INTERVAL;
@@ -3117,8 +3128,8 @@
         ui.weapon.textContent = [t('blaster'), t('plasma'), t('nova'), t('vortex'), t('apex')][weapon - 1] + (overdriveTimer > 0 ? ' ⚡' : '');
         ui.shield.textContent = `${Math.round(shield)}%`;
         ui.shieldBar.style.width = `${clamp((shield / getMaxShield()) * 100, 0, 100)}%`;
-        ui.empBtn.textContent = empCooldown > 0 ? `${Math.ceil(empCooldown)}s` : t('empButton');
-        ui.empBtn.classList.toggle('cooldown', empCooldown > 0);
+        ui.empBtn.textContent = abilityCooldown > 0 ? `${Math.ceil(abilityCooldown)}s` : getSelectedClass().abilityName;
+        ui.empBtn.classList.toggle('cooldown', abilityCooldown > 0);
 
         if (player && player.dashCool <= 0) {
           ui.dash.textContent = t('ready');
@@ -3756,41 +3767,98 @@
         burst(ship.x + Math.cos(a) * 18, ship.y + Math.sin(a) * 18, colors.cyan, 3, 45);
       }
 
-      function triggerEmp(source = player) {
-        if (empCooldown > 0) {
-          announce(t('empRecharging', { seconds: empCooldown.toFixed(1) }));
+      function triggerAbility(source = player) {
+        if (abilityCooldown > 0) {
+          announce(`${getSelectedClass().abilityName} in ricarica · ${abilityCooldown.toFixed(1)}s`);
           return;
         }
-        Sound.emp();
         const selectedClass = getSelectedClass();
-        empCooldown = (selectedClass.stat.empCooldown || 15) * 0.8;
+        const ability = selectedClass.stat.ability || 'pulse';
+        abilityCooldown = (selectedClass.stat.abilityCooldown || 15) * 0.8;
         if (source === player) addChallenge('emps', 1);
         shake = 14;
-        addShockwave(source.x, source.y, Math.max(W, H) * 0.65, colors.magenta);
-        announce(t('empDeployed'));
+        Sound.emp();
 
-        // Vaporize enemy projectiles
-        for (let i = bullets.length - 1; i >= 0; i--) {
-          if (bullets[i].team === 'e') {
-            burst(bullets[i].x, bullets[i].y, colors.magenta, 4, 60);
-            bullets.splice(i, 1);
+        if (ability === 'overcharge') {
+          overdriveTimer = Math.max(overdriveTimer, 6);
+          source.invuln = Math.max(source.invuln || 0, 2);
+          announce('OVERCHARGE ATTIVO');
+        } else if (ability === 'fortress') {
+          shield = Math.min(getMaxShield(), shield + 55);
+          shieldRegenDelay = 4;
+          addShockwave(source.x, source.y, 170, colors.cyan);
+          announce('FORTRESS ATTIVATA');
+        } else if (ability === 'voidMark') {
+          for (let i = enemies.length - 1; i >= 0; i--) {
+            const e = enemies[i];
+            const dmg = e.type === 'boss' ? e.max * 0.22 : 28 * selectedClass.stat.damage;
+            e.health -= dmg;
+            e.flash = 0.18;
+            addFloatText(e.x, e.y - e.r, `-${Math.round(dmg)}`, colors.purple);
+            if (e.health <= 0) killEnemy(e);
           }
-        }
-
-        // Heavy damage to all active enemies
-        for (let i = enemies.length - 1; i >= 0; i--) {
-          const e = enemies[i];
-          if (e.type === 'boss' && e.entranceTimer > 0) continue;
-          const selectedClass = getSelectedClass();
-          const dmg = e.type === 'boss'
-            ? e.max * 0.27 * (selectedClass.stat.bossDamage || 1) * boostStat('damage', 1)
-            : 18 * selectedClass.stat.damage * boostStat('damage', 1);
-          e.health -= dmg;
-          e.flash = 0.16;
-          addFloatText(e.x, e.y - e.r, `-${Math.round(dmg)}`, colors.magenta);
-          if (e.health <= 0) {
-            killEnemy(e);
+          announce('VOID MARK');
+        } else if (ability === 'siege') {
+          for (let i = enemies.length - 1; i >= 0; i--) {
+            const e = enemies[i];
+            const dmg = e.type === 'boss' ? e.max * 0.48 : e.max * 0.3;
+            e.health -= dmg;
+            e.flash = 0.18;
+            addFloatText(e.x, e.y - e.r, `-${Math.round(dmg)}`, colors.gold);
+            if (e.health <= 0) killEnemy(e);
           }
+          announce('SIEGE BEAM');
+        } else if (ability === 'comboSurge') {
+          combo = 25;
+          comboTimer = COMBO_DURATION;
+          addShockwave(source.x, source.y, 220, colors.gold);
+          announce('COMBO SURGE · x25');
+        } else if (ability === 'riftBlink') {
+          source.x = 80 + Math.random() * (W - 160);
+          source.y = 80 + Math.random() * (H - 160);
+          source.invuln = Math.max(source.invuln || 0, 1);
+          for (let i = bullets.length - 1; i >= 0; i--) {
+            if (bullets[i].team === 'e' && Math.hypot(bullets[i].x - source.x, bullets[i].y - source.y) < 230) bullets.splice(i, 1);
+          }
+          burst(source.x, source.y, colors.purple, 30, 220);
+          announce('RIFT BLINK');
+        } else if (ability === 'aegisRestore') {
+          shield = getMaxShield();
+          source.invuln = Math.max(source.invuln || 0, 3);
+          shieldRegenDelay = 6;
+          addShockwave(source.x, source.y, 260, colors.green);
+          announce('AEGIS RESTORE');
+        } else if (ability === 'chronoNova') {
+          overdriveTimer = Math.max(overdriveTimer, 4);
+          for (let i = enemies.length - 1; i >= 0; i--) {
+            const e = enemies[i];
+            const dmg = e.type === 'boss' ? e.max * 0.32 : 32 * selectedClass.stat.damage;
+            e.health -= dmg;
+            e.flash = 0.18;
+            addFloatText(e.x, e.y - e.r, `-${Math.round(dmg)}`, colors.purple);
+            if (e.health <= 0) killEnemy(e);
+          }
+          announce('CHRONO NOVA');
+        } else if (ability === 'cometRepair') {
+          shield = Math.min(getMaxShield(), shield + 35);
+          source.lives = Math.min(selectedClass.stat.lives, source.lives + 1);
+          addShockwave(source.x, source.y, 180, colors.cyan);
+          announce('COMET REPAIR');
+        } else {
+          for (let i = bullets.length - 1; i >= 0; i--) {
+            if (bullets[i].team === 'e') bullets.splice(i, 1);
+          }
+          for (let i = enemies.length - 1; i >= 0; i--) {
+            const e = enemies[i];
+            if (e.type === 'boss' && e.entranceTimer > 0) continue;
+            const dmg = e.type === 'boss' ? e.max * 0.27 : 18 * selectedClass.stat.damage;
+            e.health -= dmg;
+            e.flash = 0.16;
+            addFloatText(e.x, e.y - e.r, `-${Math.round(dmg)}`, colors.magenta);
+            if (e.health <= 0) killEnemy(e);
+          }
+          addShockwave(source.x, source.y, Math.max(W, H) * 0.65, colors.magenta);
+          announce('PULSE WAVE');
         }
       }
 
@@ -3985,8 +4053,8 @@
           overdriveTimer = Math.max(0, overdriveTimer - dt);
         }
 
-        if (empCooldown > 0) {
-          empCooldown = Math.max(0, empCooldown - dt);
+        if (abilityCooldown > 0) {
+          abilityCooldown = Math.max(0, abilityCooldown - dt);
         }
 
         if (shieldRegenDelay > 0) {
@@ -4045,7 +4113,7 @@
             Sound.dash();
           }
           if (online.remoteInput.emp) {
-            triggerEmp(remotePlayer);
+            triggerAbility(remotePlayer);
             online.remoteInput.emp = false;
           }
           remotePlayer.angle = online.remoteInput.angle;
@@ -4478,7 +4546,7 @@
               announce(t('overdrive'));
             } else if (p.type === 'emp') {
               addChallenge('pickups', 1);
-              triggerEmp();
+              triggerAbility();
             }
 
             burst(p.x, p.y, colors.gold, 14, 110);
@@ -5142,7 +5210,7 @@
         }
         if (k === 'e') {
           if (online.role === 'guest' && online.connected) online.pendingEmp = true;
-          else triggerEmp();
+          else triggerAbility();
           return;
         }
         keys.add(k);
@@ -5253,7 +5321,7 @@
 
       ui.empBtn.addEventListener('pointerdown', (e) => {
         e.preventDefault();
-        triggerEmp();
+        triggerAbility();
       });
 
       // Menu & HUD Buttons
