@@ -293,6 +293,25 @@
 
     #statusBar.show {
       opacity: 1;
+      animation: statusPop 0.55s cubic-bezier(.2,.85,.25,1);
+    }
+
+    @keyframes statusPop {
+      0% { opacity: 0; transform: translateX(-50%) scale(.72) translateY(-10px); filter: blur(5px); }
+      55% { opacity: 1; transform: translateX(-50%) scale(1.08) translateY(0); filter: blur(0); }
+      100% { opacity: 1; transform: translateX(-50%) scale(1) translateY(0); filter: blur(0); }
+    }
+
+    #statusBar.difficulty-flash {
+      border-color: #ffd16688;
+      color: #fff2b8;
+      box-shadow: 0 0 28px #ffd16655;
+    }
+
+    @keyframes difficultyPulse {
+      0% { transform: translateX(-50%) scale(.45); opacity: 0; }
+      35% { transform: translateX(-50%) scale(1.12); opacity: 1; }
+      100% { transform: translateX(-50%) scale(1); opacity: 1; }
     }
 
     .overlay {
@@ -1147,6 +1166,7 @@
     .emp-btn {
       width: clamp(56px, 12vw, 68px);
       height: clamp(56px, 12vw, 68px);
+      position: relative;
       border-radius: 50%;
       border: 2px solid #e879f988;
       background: radial-gradient(circle at 35% 25%, #f5c7ff, #bd58df 65%, #65247f);
@@ -1162,6 +1182,7 @@
     .emp-btn.cooldown {
       opacity: 0.5;
       filter: grayscale(0.55);
+      background: conic-gradient(from -90deg, #8ef0ff 0 var(--ability-progress, 0deg), #4a274f var(--ability-progress, 0deg) 360deg);
     }
 
     .dash-btn {
@@ -1361,6 +1382,13 @@
           <option value="it">Italiano</option>
           <option value="fr">Français</option>
           <option value="de">Deutsch</option>
+        </select>
+        <label for="difficultySelect" id="difficultyLabel">Difficulty</label>
+        <select id="difficultySelect" aria-label="Difficulty">
+          <option value="easy">Easy</option>
+          <option value="normal">Normal</option>
+          <option value="hard">Hard</option>
+          <option value="nightmare">Nightmare</option>
         </select>
         <label for="playerName" data-i18n="pilotName">Pilot name</label>
         <input id="playerName" maxlength="18" value="Pilot" aria-label="Pilot name" />
@@ -1915,6 +1943,7 @@
       const CLASS_KEY = 'galaxy_siege_class_v1';
       const NAME_KEY = 'galaxy_siege_pilot_name_v1';
       const LANGUAGE_KEY = 'galaxy_siege_language_v1';
+      const DIFFICULTY_KEY = 'galaxy_siege_difficulty_v1';
       const TRANSLATIONS = {
         en: {
           tagline: 'Defend the Sector', gameTitle: 'Galaxy Siege', intro: 'Pilot an elite interceptor through a collapsing star sector. Chain kills, upgrade your arsenal, break enemy formations, and outfly the Dreadnought core.',
@@ -2190,6 +2219,30 @@
         }
       };
       let language = 'en';
+      const DIFFICULTIES = {
+        easy: { hp: 0.78, speed: 0.86, damage: 0.72, bossFire: 0.78, spawn: 1.18, score: 0.8 },
+        normal: { hp: 1, speed: 1, damage: 1, bossFire: 1, spawn: 1, score: 1 },
+        hard: { hp: 1.28, speed: 1.13, damage: 1.28, bossFire: 1.22, spawn: 0.82, score: 1.25 },
+        nightmare: { hp: 1.58, speed: 1.28, damage: 1.55, bossFire: 1.48, spawn: 0.68, score: 1.5 }
+      };
+      const DIFFICULTY_LABELS = {
+        en: { label: 'Difficulty', easy: 'Easy', normal: 'Normal', hard: 'Hard', nightmare: 'Nightmare' },
+        it: { label: 'Difficoltà', easy: 'Facile', normal: 'Normale', hard: 'Difficile', nightmare: 'Incubo' },
+        es: { label: 'Dificultad', easy: 'Fácil', normal: 'Normal', hard: 'Difícil', nightmare: 'Pesadilla' },
+        fr: { label: 'Difficulté', easy: 'Facile', normal: 'Normal', hard: 'Difficile', nightmare: 'Cauchemar' },
+        de: { label: 'Schwierigkeit', easy: 'Leicht', normal: 'Normal', hard: 'Schwer', nightmare: 'Albtraum' }
+      };
+      let difficultyId = 'normal';
+      try {
+        const savedDifficulty = localStorage.getItem(DIFFICULTY_KEY);
+        if (DIFFICULTIES[savedDifficulty]) difficultyId = savedDifficulty;
+      } catch (error) {
+        difficultyId = 'normal';
+      }
+
+      function getDifficulty() {
+        return DIFFICULTIES[difficultyId] || DIFFICULTIES.normal;
+      }
       function pageText(key, index) {
         const selected = PAGE_TRANSLATIONS[language] || PAGE_TRANSLATIONS.en;
         const value = selected[key];
@@ -2250,6 +2303,14 @@
         $('fireButton').setAttribute('aria-label', t('fireButton'));
         $('empButton').setAttribute('aria-label', getSelectedClass().abilityName);
         $('languageSelect').setAttribute('aria-label', t('language'));
+        const difficultyLabels = DIFFICULTY_LABELS[language] || DIFFICULTY_LABELS.en;
+        $('difficultyLabel').textContent = difficultyLabels.label;
+        $('difficultySelect').setAttribute('aria-label', difficultyLabels.label);
+        ['easy', 'normal', 'hard', 'nightmare'].forEach((id) => {
+          const option = $('difficultySelect').querySelector(`option[value="${id}"]`);
+          if (option) option.textContent = difficultyLabels[id];
+        });
+        $('difficultySelect').value = difficultyId;
         ui.playerName.setAttribute('aria-label', t('pilotName'));
         ui.signalText.setAttribute('aria-label', t('connectionText'));
         document.title = t('gameTitle');
@@ -2816,6 +2877,7 @@
       let shield = 100;
       let shieldRegenDelay = 0;
       let abilityCooldown = 0;
+      let abilityCooldownMax = 0;
       let player = null;
       let remotePlayer = null;
       let runStartBest = 0;
@@ -3067,6 +3129,7 @@
         shield = Math.round(selectedClass.stat.shield * boostStat('shield', 1));
         shieldRegenDelay = 0;
         abilityCooldown = 0;
+        abilityCooldownMax = 0;
         online.remoteInput = { x: 0, y: 0, angle: -Math.PI / 2, fire: false, dash: false, emp: false };
         spawnTimer = 0.45;
         bossMiniBossSpawnTimer = BOSS_MINI_BOSS_SPAWN_INTERVAL;
@@ -3128,8 +3191,21 @@
         ui.weapon.textContent = [t('blaster'), t('plasma'), t('nova'), t('vortex'), t('apex')][weapon - 1] + (overdriveTimer > 0 ? ' ⚡' : '');
         ui.shield.textContent = `${Math.round(shield)}%`;
         ui.shieldBar.style.width = `${clamp((shield / getMaxShield()) * 100, 0, 100)}%`;
-        ui.empBtn.textContent = abilityCooldown > 0 ? `${Math.ceil(abilityCooldown)}s` : getSelectedClass().abilityName;
+        const abilityName = getSelectedClass().abilityName;
+        ui.empBtn.textContent = abilityCooldown > 0 ? `${Math.ceil(abilityCooldown)}s` : abilityName;
+        ui.empBtn.title = abilityCooldown > 0
+          ? t('empRecharging', { seconds: abilityCooldown.toFixed(1) })
+          : abilityName;
+        ui.empBtn.setAttribute('aria-label', abilityCooldown > 0
+          ? `${abilityName}: ${t('empRecharging', { seconds: abilityCooldown.toFixed(1) })}`
+          : abilityName);
         ui.empBtn.classList.toggle('cooldown', abilityCooldown > 0);
+        if (abilityCooldownMax > 0) {
+          const abilityProgress = abilityCooldown > 0
+            ? clamp((abilityCooldownMax - abilityCooldown) / abilityCooldownMax, 0, 1)
+            : 1;
+          ui.empBtn.style.setProperty('--ability-progress', `${abilityProgress * 360}deg`);
+        }
 
         if (player && player.dashCool <= 0) {
           ui.dash.textContent = t('ready');
@@ -3151,6 +3227,10 @@
       function announce(text) {
         ui.status.textContent = text;
         ui.status.classList.add('show');
+        ui.status.classList.remove('difficulty-flash');
+        void ui.status.offsetWidth;
+        ui.status.classList.add('difficulty-flash');
+        window.setTimeout(() => ui.status.classList.remove('difficulty-flash'), 650);
         toastTimer = 1.7;
       }
 
@@ -3638,6 +3718,7 @@
       }
 
       function spawnEnemy(kind = 'scout') {
+        const difficulty = getDifficulty();
         const side = Math.floor(Math.random() * 4);
         const pad = 42;
         let x = 0;
@@ -3668,8 +3749,8 @@
         const bossRadius = bossArchetype ? bossArchetype.radius : r;
         const bossColor = bossArchetype ? bossArchetype.color : color;
         const hp = bossArchetype
-          ? Math.round(baseHp * bossArchetype.health * (1 + (wave - 4) * 0.08) * BOSS_HEALTH_MULTIPLIER * (isWaveFourBoss ? WAVE_FOUR_BOSS_HEALTH_MULTIPLIER : 1))
-          : Math.round(baseHp * (1 + (wave - 1) * 0.12) * (kind === 'miniBoss' ? MINI_BOSS_HEALTH_MULTIPLIER : 1) * 10) / 10;
+          ? Math.round(baseHp * bossArchetype.health * (1 + (wave - 4) * 0.08) * BOSS_HEALTH_MULTIPLIER * difficulty.hp * (isWaveFourBoss ? WAVE_FOUR_BOSS_HEALTH_MULTIPLIER : 1))
+          : Math.round(baseHp * (1 + (wave - 1) * 0.12) * difficulty.hp * (kind === 'miniBoss' ? MINI_BOSS_HEALTH_MULTIPLIER : 1) * 10) / 10;
 
         if (kind === 'boss') {
           clearFinalBossDialogue();
@@ -3687,7 +3768,7 @@
           health: hp,
           max: hp,
           color: bossColor,
-          speed: speed * scale,
+          speed: speed * scale * difficulty.speed,
           type: kind,
           bossIndex,
           phase: Math.random() * Math.PI * 2,
@@ -3768,13 +3849,15 @@
       }
 
       function triggerAbility(source = player) {
+        if (state !== 'playing' || !source) return;
         if (abilityCooldown > 0) {
-          announce(`${getSelectedClass().abilityName} in ricarica · ${abilityCooldown.toFixed(1)}s`);
+          announce(t('empRecharging', { seconds: abilityCooldown.toFixed(1) }));
           return;
         }
         const selectedClass = getSelectedClass();
         const ability = selectedClass.stat.ability || 'pulse';
-        abilityCooldown = (selectedClass.stat.abilityCooldown || 15) * 0.8;
+        abilityCooldownMax = (selectedClass.stat.abilityCooldown || 15) * 0.8;
+        abilityCooldown = abilityCooldownMax;
         if (source === player) addChallenge('emps', 1);
         shake = 14;
         Sound.emp();
@@ -3872,7 +3955,7 @@
         updateChallenge('kills', kills);
 
         const basePts = enemyRef.type === 'boss' ? 800 : enemyRef.type === 'miniBoss' ? 320 : enemyRef.type === 'brute' ? 140 : enemyRef.type === 'sniper' ? 110 : 60;
-        const gained = basePts * combo;
+        const gained = Math.round(basePts * combo * getDifficulty().score);
         score += gained;
 
         combo = Math.min(25, combo + 1);
@@ -3942,6 +4025,9 @@
         if (sandboxMode) return;
         if (target.invuln > 0 || state !== 'playing') return;
         if (target === player) runChallenges.damageTaken = true;
+        const difficultyDamage = getDifficulty().damage;
+        shieldDamage = Math.max(1, Math.round(shieldDamage * difficultyDamage));
+        hullDamage = hullDamage * (hullDamage < 1 ? 1 : difficultyDamage);
 
         shieldRegenDelay = 3.2;
 
@@ -4083,7 +4169,7 @@
           spawnTimer -= dt;
 
           if (spawnTimer <= 0 && enemies.length < Math.min(14, 5 + Math.ceil(wave / 2))) {
-            spawnTimer = Math.max(0.75, 1.65 - wave * 0.025) + Math.random() * 0.55;
+            spawnTimer = (Math.max(0.75, 1.65 - wave * 0.025) + Math.random() * 0.55) * getDifficulty().spawn;
 
             if (hasBoss || hasMiniBoss) {
               spawnRegularEnemy();
@@ -4273,7 +4359,7 @@
             const enraged = e.health < e.max * 0.45;
             const isWaveFourBoss = e.bossIndex === 0 && wave === 4;
             if (e.entranceTimer <= 0 && e.fire <= 0) {
-              const difficulty = (1 + (wave - 4) * 0.008) * (isWaveFourBoss ? WAVE_FOUR_BOSS_ATTACK_MULTIPLIER : 1);
+              const difficulty = (1 + (wave - 4) * 0.008) * getDifficulty().bossFire * (isWaveFourBoss ? WAVE_FOUR_BOSS_ATTACK_MULTIPLIER : 1);
               const spokes = archetype.spokes + (enraged ? 4 : 0);
               for (let n = 0; n < spokes; n++) {
                 const q = e.phase * archetype.rotation + (n * Math.PI * 2) / spokes;
@@ -4294,7 +4380,7 @@
                   r: 5, team: 'e', color: archetype.color
                 });
               }
-              e.fire = Math.max(0.45, (enraged ? 1.15 : 1.55) / ((1 + (wave - 4) * 0.015) * (isWaveFourBoss ? WAVE_FOUR_BOSS_FIRE_RATE_MULTIPLIER : 1)));
+              e.fire = Math.max(0.45, (enraged ? 1.15 : 1.55) / ((1 + (wave - 4) * 0.015) * getDifficulty().bossFire * (isWaveFourBoss ? WAVE_FOUR_BOSS_FIRE_RATE_MULTIPLIER : 1)));
             }
 
             if (e.abilityPull > 0) {
@@ -4534,8 +4620,9 @@
                 addFloatText(p.x, p.y, t('weaponUpText'), colors.gold);
                 announce(t('weaponUpgraded', { name: [t('blaster'), t('plasma'), t('nova'), t('vortex'), t('apex')][weapon - 1] }));
               } else {
-                score += 500 * combo;
-                addFloatText(p.x, p.y, t('maxBonusText', { amount: 500 * combo }), colors.gold);
+                const bonusScore = Math.round(500 * combo * getDifficulty().score);
+                score += bonusScore;
+                addFloatText(p.x, p.y, t('maxBonusText', { amount: bonusScore }), colors.gold);
                 announce(t('maxWeaponBonus'));
               }
             } else if (p.type === 'overdrive') {
@@ -5418,6 +5505,18 @@
         }
       });
       ui.language.addEventListener('change', () => applyLanguage(ui.language.value));
+      $('difficultySelect').addEventListener('change', (event) => {
+        if (!DIFFICULTIES[event.target.value]) return;
+        difficultyId = event.target.value;
+        try {
+          localStorage.setItem(DIFFICULTY_KEY, difficultyId);
+        } catch (error) {
+          console.warn('Could not save difficulty preference:', error);
+        }
+        const labels = DIFFICULTY_LABELS[language] || DIFFICULTY_LABELS.en;
+        announce(`${labels.label}: ${labels[difficultyId]}`);
+        if (state === 'playing') refreshHud();
+      });
       ui.playerName.addEventListener('change', () => {
         const name = pilotName();
         ui.playerName.value = name;
