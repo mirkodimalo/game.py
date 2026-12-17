@@ -556,9 +556,9 @@
 
     .menu-tabs {
       display: grid;
-      grid-template-columns: repeat(4, minmax(0, 1fr));
+      grid-template-columns: repeat(5, minmax(0, 1fr));
       gap: 7px;
-      max-width: 640px;
+      max-width: 820px;
       margin: 14px auto 0;
     }
 
@@ -895,6 +895,72 @@
       color: var(--cyan);
       font-size: 13px;
       margin-bottom: 2px;
+    }
+
+    .weapon-upgrade-summary {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 8px;
+    }
+
+    .weapon-upgrade-summary h2 {
+      margin: 0;
+      font-size: 15px;
+      letter-spacing: .06em;
+    }
+
+    #weaponCreditsBalance {
+      color: var(--gold);
+      font-weight: 800;
+      font-size: 12px;
+      text-align: right;
+    }
+
+    #weaponUpgradeGrid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+      gap: 9px;
+    }
+
+    .weapon-upgrade-card {
+      min-height: 150px;
+      border: 1px solid rgba(142, 240, 255, 0.2);
+      border-radius: 12px;
+      background: rgba(7, 19, 31, 0.78);
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      text-align: left;
+    }
+
+    .weapon-upgrade-card h3 {
+      margin: 0;
+      color: var(--cyan);
+      font-size: 14px;
+    }
+
+    .weapon-upgrade-card p {
+      margin: 0;
+      color: #bfeaff;
+      font-size: 12px;
+      line-height: 1.4;
+    }
+
+    .weapon-upgrade-card .weapon-upgrade-level {
+      color: var(--gold);
+      font-weight: 800;
+    }
+
+    .weapon-upgrade-card button {
+      margin-top: auto;
+    }
+
+    .weapon-upgrade-card button:disabled {
+      cursor: not-allowed;
+      opacity: .58;
     }
 
     .classes-panel {
@@ -1399,6 +1465,7 @@
         <button id="classesTab" class="menu-tab" type="button" role="tab" aria-controls="classesPage" aria-selected="false">Interceptor Classes</button>
         <button id="missionsTab" class="menu-tab" type="button" role="tab" aria-controls="missionsPage" aria-selected="false">Missions</button>
         <button id="battlePassTab" class="menu-tab" type="button" role="tab" aria-controls="passPage" aria-selected="false">Battle Pass</button>
+        <button id="weaponLabTab" class="menu-tab" type="button" role="tab" aria-controls="weaponLabPage" aria-selected="false">Weapon Lab</button>
       </nav>
 
       <div class="online-panel" hidden>
@@ -1493,6 +1560,18 @@
             <span id="battlePassXp"></span>
           </div>
           <div id="battlePassGrid"></div>
+        </div>
+      </section>
+
+      <section id="weaponLabPage" class="menu-page" data-menu-page="weapons" role="tabpanel" aria-labelledby="weaponLabTab" hidden>
+        <div class="arsenal-panel">
+          <div class="weapon-upgrade-summary">
+            <h2 id="weaponLabHeading">Weapon Lab</h2>
+            <strong id="weaponCreditsBalance">Weapon credits: 0</strong>
+          </div>
+          <p id="weaponLabHelp">Earn credits from completed runs. Upgrades are permanent.</p>
+          <div id="weaponUpgradeGrid"></div>
+          <p id="weaponUpgradeStatus" class="online-status" aria-live="polite"></p>
         </div>
       </section>
     </section>
@@ -1604,6 +1683,9 @@
         signalAction: $('signalActionBtn'),
         onlineStatus: $('onlineStatus'),
         arsenalGrid: $('arsenalGrid'),
+        weaponCreditsBalance: $('weaponCreditsBalance'),
+        weaponUpgradeGrid: $('weaponUpgradeGrid'),
+        weaponUpgradeStatus: $('weaponUpgradeStatus'),
         challengeGrid: $('challengeGrid'),
         battlePassGrid: $('battlePassGrid'),
         battlePassLevel: $('battlePassLevel'),
@@ -1944,6 +2026,53 @@
       const NAME_KEY = 'galaxy_siege_pilot_name_v1';
       const LANGUAGE_KEY = 'galaxy_siege_language_v1';
       const DIFFICULTY_KEY = 'galaxy_siege_difficulty_v1';
+      const WEAPON_PROGRESS_KEY = 'galaxy_siege_weapon_progress_v1';
+      const WEAPON_UPGRADE_MAX_LEVEL = 5;
+      const WEAPON_UPGRADE_DEFINITIONS = [
+        { id: 'damage', baseCost: 40, costStep: 30, perLevel: 0.05 },
+        { id: 'fireRate', baseCost: 50, costStep: 35, perLevel: 0.04 },
+        { id: 'projectileSpeed', baseCost: 45, costStep: 30, perLevel: 0.05 }
+      ];
+
+      function readWeaponProgress() {
+        try {
+          const saved = JSON.parse(localStorage.getItem(WEAPON_PROGRESS_KEY) || '{}') || {};
+          const savedUpgrades = saved.upgrades && typeof saved.upgrades === 'object' ? saved.upgrades : {};
+          const upgrades = {};
+          WEAPON_UPGRADE_DEFINITIONS.forEach(({ id }) => {
+            const level = Math.floor(Number(savedUpgrades[id]) || 0);
+            upgrades[id] = Math.max(0, Math.min(WEAPON_UPGRADE_MAX_LEVEL, level));
+          });
+          return {
+            credits: Math.max(0, Math.floor(Number(saved.credits) || 0)),
+            upgrades
+          };
+        } catch (error) {
+          console.warn('Could not load weapon progress:', error);
+          return {
+            credits: 0,
+            upgrades: Object.fromEntries(WEAPON_UPGRADE_DEFINITIONS.map(({ id }) => [id, 0]))
+          };
+        }
+      }
+
+      function saveWeaponProgress(credits, upgrades) {
+        try {
+          localStorage.setItem(WEAPON_PROGRESS_KEY, JSON.stringify({ credits, upgrades }));
+          return true;
+        } catch (error) {
+          console.warn('Could not save weapon progress:', error);
+          const status = $('weaponUpgradeStatus');
+          if (status) status.textContent = pageText('weaponSaveError');
+          return false;
+        }
+      }
+
+      const initialWeaponProgress = readWeaponProgress();
+      let weaponCredits = initialWeaponProgress.credits;
+      let weaponUpgradeLevels = initialWeaponProgress.upgrades;
+      let weaponCreditsAwardedThisRun = false;
+
       const TRANSLATIONS = {
         en: {
           tagline: 'Defend the Sector', gameTitle: 'Galaxy Siege', intro: 'Pilot an elite interceptor through a collapsing star sector. Chain kills, upgrade your arsenal, break enemy formations, and outfly the Dreadnought core.',
@@ -1980,7 +2109,7 @@
           empButton: 'EMP', dashReady: 'READY', waveName: 'Wave {wave}', applyAnswer: 'Apply answer',
           leaderboardSaveError: 'Could not save leaderboard on this device.', answerReady: 'Answer ready', dashButton: 'DASH', fireButton: 'FIRE', shieldHitLabel: 'SHIELD -{amount}%', hullHitLabel: 'HULL HIT!',
           lifeShieldPickup: '+1 LIFE & SHIELD', weaponUpText: 'WEAPON UP!', maxBonusText: '+{amount} MAX BONUS', overdriveWord: 'OVERDRIVE!',
-          sector: 'SECTOR', blaster: 'Blaster', plasma: 'Plasma', nova: 'Nova', vortex: 'Vortex', apex: 'Apex'
+          sector: 'SECTOR', blaster: 'Blaster', plasma: 'Plasma', nova: 'Nova', vortex: 'Vortex', apex: 'Apex', singularity: 'Singularity Breaker'
         },
         it: {
           tagline: 'Difendi il settore', gameTitle: 'Galaxy Siege', intro: 'Pilota un intercettore d’élite in un settore stellare in collasso. Combina eliminazioni, potenzia l’arsenale e sconfiggi il nucleo Dreadnought.',
@@ -2017,7 +2146,7 @@
           empButton: 'EMP', dashReady: 'PRONTO', waveName: 'Ondata {wave}', applyAnswer: 'Applica risposta',
           leaderboardSaveError: 'Impossibile salvare la classifica su questo dispositivo.', answerReady: 'Risposta pronta', dashButton: 'SCATTO', fireButton: 'FUOCO', shieldHitLabel: 'SCUDO -{amount}%', hullHitLabel: 'SCAFO COLPITO!',
           lifeShieldPickup: '+1 VITA E SCUDO', weaponUpText: 'ARMA POTENZIATA!', maxBonusText: '+{amount} BONUS MASSIMO', overdriveWord: 'OVERDRIVE!',
-          sector: 'SETTORE', blaster: 'Blaster', plasma: 'Plasma', nova: 'Nova', vortex: 'Vortice', apex: 'Apice'
+          sector: 'SETTORE', blaster: 'Blaster', plasma: 'Plasma', nova: 'Nova', vortex: 'Vortice', apex: 'Apice', singularity: 'Spezzasingolarità'
         },
         es: {
           tagline: 'Defiende el sector', gameTitle: 'Galaxy Siege', intro: 'Pilota un interceptor de élite por un sector estelar en colapso. Encadena bajas, mejora tu arsenal y derrota al núcleo Dreadnought.',
@@ -2054,7 +2183,7 @@
           empButton: 'EMP', dashReady: 'LISTO', waveName: 'Oleada {wave}', applyAnswer: 'Aplicar respuesta',
           leaderboardSaveError: 'No se pudo guardar la clasificación en este dispositivo.', answerReady: 'Respuesta lista', dashButton: 'IMPULSO', fireButton: 'FUEGO', shieldHitLabel: 'ESCUDO -{amount}%', hullHitLabel: '¡CASCO DAÑADO!',
           lifeShieldPickup: '+1 VIDA Y ESCUDO', weaponUpText: '¡ARMA MEJORADA!', maxBonusText: '+{amount} BONIFICACIÓN MÁX.', overdriveWord: '¡SOBRECARGA!',
-          sector: 'SECTOR', blaster: 'Bláster', plasma: 'Plasma', nova: 'Nova', vortex: 'Vórtice', apex: 'Ápice'
+          sector: 'SECTOR', blaster: 'Bláster', plasma: 'Plasma', nova: 'Nova', vortex: 'Vórtice', apex: 'Ápice', singularity: 'Rompesingularidades'
         },
         fr: {
           tagline: 'Défendez le secteur', gameTitle: 'Galaxy Siege', intro: 'Pilotez un intercepteur d’élite dans un secteur stellaire en effondrement. Enchaînez les éliminations, améliorez votre arsenal et détruisez le cœur Dreadnought.',
@@ -2091,7 +2220,7 @@
           empButton: 'EMP', dashReady: 'PRÊT', waveName: 'Vague {wave}', applyAnswer: 'Appliquer la réponse',
           leaderboardSaveError: 'Impossible d’enregistrer le classement sur cet appareil.', answerReady: 'Réponse prête', dashButton: 'CHARGE', fireButton: 'TIR', shieldHitLabel: 'BOUCLIER -{amount}%', hullHitLabel: 'COQUE TOUCHÉE !',
           lifeShieldPickup: '+1 VIE ET BOUCLIER', weaponUpText: 'ARME AMÉLIORÉE !', maxBonusText: '+{amount} BONUS MAX.', overdriveWord: 'SURCHARGE !',
-          sector: 'SECTEUR', blaster: 'Blaster', plasma: 'Plasma', nova: 'Nova', vortex: 'Vortex', apex: 'Apex'
+          sector: 'SECTEUR', blaster: 'Blaster', plasma: 'Plasma', nova: 'Nova', vortex: 'Vortex', apex: 'Apex', singularity: 'Brise-singularité'
         },
         de: {
           tagline: 'Verteidige den Sektor', gameTitle: 'Galaxy Siege', intro: 'Steuere einen Elite-Abfangjäger durch einen kollabierenden Sternensektor. Kombiniere Abschüsse, verbessere dein Arsenal und besiege den Dreadnought-Kern.',
@@ -2128,7 +2257,7 @@
           empButton: 'EMP', dashReady: 'BEREIT', waveName: 'Welle {wave}', applyAnswer: 'Antwort übernehmen',
           leaderboardSaveError: 'Bestenliste konnte auf diesem Gerät nicht gespeichert werden.', answerReady: 'Antwort bereit', dashButton: 'SCHUB', fireButton: 'FEUER', shieldHitLabel: 'SCHILD -{amount}%', hullHitLabel: 'HÜLLE GETROFFEN!',
           lifeShieldPickup: '+1 LEBEN UND SCHILD', weaponUpText: 'WAFFE VERBESSERT!', maxBonusText: '+{amount} MAX.-BONUS', overdriveWord: 'ÜBERTAKTUNG!',
-          sector: 'SEKTOR', blaster: 'Blaster', plasma: 'Plasma', nova: 'Nova', vortex: 'Vortex', apex: 'Apex'
+          sector: 'SEKTOR', blaster: 'Blaster', plasma: 'Plasma', nova: 'Nova', vortex: 'Vortex', apex: 'Apex', singularity: 'Singularitätsbrecher'
         }
       };
       const PAGE_TRANSLATIONS = {
@@ -2147,6 +2276,13 @@
           boostNames: ['Assault Core', 'Rapid Fire', 'Afterburner', 'Aegis Shield', 'Extra Life'],
           boostEffects: ['+20% damage for the entire run', '+25% faster firing for the entire run', '+20% movement speed for the entire run', '+35% maximum shield for the entire run', '+1 starting life for the entire run'],
           finalBossDialogue: ['You made it this far, pilot. How persistent.', 'The stars are already fading. Your courage changes nothing.', 'Witness the end of everything.'],
+          nightmareBossDialogue: ['You have reached the last nightmare. This is where your flight ends.', 'Your new weapon may wound me. It cannot save you.', 'The abyss will swallow you and every star you tried to save.'],
+          weaponLabTitle: 'Weapon Lab', weaponLabHelp: 'Earn 1 credit per 500 score and 10 per defeated boss. Upgrades are permanent.',
+          weaponCreditsLabel: 'Weapon credits', weaponUpgradeNames: ['Weapon Core', 'Rapid Chamber', 'Ion Accelerator'],
+          weaponUpgradeEffects: ['+5% damage per level', '-4% firing cooldown per level', '+5% projectile speed per level'],
+          weaponUpgradeLevel: 'Level {level}/{max}', weaponUpgradeBuy: 'Upgrade · {cost} credits', weaponUpgradeMaxed: 'MAX LEVEL',
+          weaponUpgradeInsufficient: 'Not enough weapon credits.', weaponUpgradePurchased: '{name} upgraded to level {level}.',
+          weaponCreditsEarned: 'Earned {amount} weapon credits.', weaponSaveError: 'Could not save weapon upgrades on this device.',
           bossNames: ['DREADNOUGHT', 'VOID REAPER', 'IRON LEVIATHAN', 'STORM EMPRESS', 'NOVA COLOSSUS', 'PHANTOM WARDEN', 'RIFT DEVOURER', 'CRIMSON WYRM', 'STAR EATER', 'OMEGA SOVEREIGN', 'OBLIVION PRIME', 'RIFT PHANTOM', 'EMBER TYRANT', 'CRIMSON SINGULARITY']
         },
         it: {
@@ -2164,6 +2300,13 @@
           boostNames: ['Nucleo d’assalto', 'Fuoco rapido', 'Propulsori turbo', 'Scudo Aegis', 'Vita extra'],
           boostEffects: ['+20% danni per tutta la partita', '+25% velocità di fuoco per tutta la partita', '+20% velocità per tutta la partita', '+35% scudo massimo per tutta la partita', '+1 vita iniziale per tutta la partita'],
           finalBossDialogue: ['Sei arrivato fin qui, pilota. Notevole.', 'Le stelle si stanno spegnendo. Il tuo coraggio non cambierà nulla.', 'Assisti alla fine di ogni cosa.'],
+          nightmareBossDialogue: ['Sei arrivato all’ultimo incubo. Qui finisce la tua corsa.', 'La tua nuova arma può ferirmi. Non può salvarti.', 'L’abisso ti inghiottirà insieme alle stelle che volevi salvare.'],
+          weaponLabTitle: 'Armeria', weaponLabHelp: 'Ottieni 1 credito ogni 500 punti e 10 per ogni boss sconfitto. I potenziamenti sono permanenti.',
+          weaponCreditsLabel: 'Crediti arma', weaponUpgradeNames: ['Nucleo d’arma', 'Camera rapida', 'Acceleratore ionico'],
+          weaponUpgradeEffects: ['+5% danni per livello', '-4% cooldown di fuoco per livello', '+5% velocità proiettili per livello'],
+          weaponUpgradeLevel: 'Livello {level}/{max}', weaponUpgradeBuy: 'Potenziamento · {cost} crediti', weaponUpgradeMaxed: 'LIVELLO MASSIMO',
+          weaponUpgradeInsufficient: 'Crediti arma insufficienti.', weaponUpgradePurchased: '{name} migliorato al livello {level}.',
+          weaponCreditsEarned: 'Hai ottenuto {amount} crediti armi.', weaponSaveError: 'Impossibile salvare i potenziamenti arma su questo dispositivo.',
           bossNames: ['CORAZZATA', 'Mietitore del Vuoto', 'Leviatano d’Acciaio', 'Imperatrice della Tempesta', 'Colosso Nova', 'Custode Fantasma', 'Divoratore di Fenditure', 'Drago Cremisi', 'Divoratore di Stelle', 'Sovrano Omega', 'Oblio Primo', 'Fantasma della Fenditura', 'Tiranno di Brace', 'Singolarità Cremisi']
         },
         es: {
@@ -2181,6 +2324,13 @@
           boostNames: ['Núcleo de asalto', 'Fuego rápido', 'Postcombustión', 'Escudo Aegis', 'Vida extra'],
           boostEffects: ['+20% de daño durante toda la partida', '+25% de velocidad de disparo durante toda la partida', '+20% de velocidad durante toda la partida', '+35% de escudo máximo durante toda la partida', '+1 vida inicial durante toda la partida'],
           finalBossDialogue: ['Has llegado hasta aquí, piloto. Qué persistente.', 'Las estrellas ya se apagan. Tu valor no cambiará nada.', 'Contempla el fin de todas las cosas.'],
+          nightmareBossDialogue: ['Has llegado a la última pesadilla. Aquí termina tu viaje.', 'Tu nueva arma puede herirme. No puede salvarte.', 'El abismo te tragará junto con las estrellas que intentaste salvar.'],
+          weaponLabTitle: 'Armería', weaponLabHelp: 'Gana 1 crédito cada 500 puntos y 10 por cada jefe derrotado. Las mejoras son permanentes.',
+          weaponCreditsLabel: 'Créditos de arma', weaponUpgradeNames: ['Núcleo de arma', 'Cámara rápida', 'Acelerador iónico'],
+          weaponUpgradeEffects: ['+5% de daño por nivel', '-4% de enfriamiento de disparo por nivel', '+5% de velocidad de proyectil por nivel'],
+          weaponUpgradeLevel: 'Nivel {level}/{max}', weaponUpgradeBuy: 'Mejora · {cost} créditos', weaponUpgradeMaxed: 'NIVEL MÁXIMO',
+          weaponUpgradeInsufficient: 'No tienes suficientes créditos de arma.', weaponUpgradePurchased: '{name} mejorado al nivel {level}.',
+          weaponCreditsEarned: 'Has ganado {amount} créditos de arma.', weaponSaveError: 'No se pudieron guardar las mejoras de arma en este dispositivo.',
           bossNames: ['ACORAZADO', 'Segador del Vacío', 'Leviatán de Hierro', 'Emperatriz de la Tormenta', 'Coloso Nova', 'Guardián Fantasma', 'Devorador de Grietas', 'Wyrm Carmesí', 'Devorador de Estrellas', 'Soberano Omega', 'Oblivion Prime', 'Espectro de la Grieta', 'Tirano de Brasas', 'Singularidad Carmesí']
         },
         fr: {
@@ -2198,6 +2348,13 @@
           boostNames: ['Noyau d’assaut', 'Tir rapide', 'Postcombustion', 'Bouclier Aegis', 'Vie supplémentaire'],
           boostEffects: ['+20 % de dégâts pendant toute la partie', '+25 % de cadence de tir pendant toute la partie', '+20 % de vitesse pendant toute la partie', '+35 % de bouclier maximal pendant toute la partie', '+1 vie au départ pendant toute la partie'],
           finalBossDialogue: ['Tu es arrivé jusqu’ici, pilote. Quelle persévérance.', 'Les étoiles s’éteignent déjà. Ton courage n’y changera rien.', 'Contemple la fin de toute chose.'],
+          nightmareBossDialogue: ['Tu as atteint le dernier cauchemar. C’est ici que ton voyage s’achève.', 'Ta nouvelle arme peut me blesser. Elle ne peut pas te sauver.', 'L’abîme t’engloutira avec toutes les étoiles que tu voulais sauver.'],
+          weaponLabTitle: 'Armurerie', weaponLabHelp: 'Gagnez 1 crédit par tranche de 500 points et 10 par boss vaincu. Les améliorations sont permanentes.',
+          weaponCreditsLabel: 'Crédits d’armes', weaponUpgradeNames: ['Noyau d’arme', 'Chambre rapide', 'Accélérateur ionique'],
+          weaponUpgradeEffects: ['+5 % de dégâts par niveau', '-4 % de délai de tir par niveau', '+5 % de vitesse des projectiles par niveau'],
+          weaponUpgradeLevel: 'Niveau {level}/{max}', weaponUpgradeBuy: 'Améliorer · {cost} crédits', weaponUpgradeMaxed: 'NIVEAU MAXIMAL',
+          weaponUpgradeInsufficient: 'Crédits d’armes insuffisants.', weaponUpgradePurchased: '{name} amélioré au niveau {level}.',
+          weaponCreditsEarned: 'Vous avez gagné {amount} crédits d’armes.', weaponSaveError: 'Impossible d’enregistrer les améliorations d’armes sur cet appareil.',
           bossNames: ['DREADNOUGHT', 'Faucheur du Vide', 'Léviathan de fer', 'Impératrice de la tempête', 'Colosse Nova', 'Gardien fantôme', 'Dévoreur de failles', 'Wyrm cramoisi', 'Dévoreur d’étoiles', 'Souverain Omega', 'Oblivion Prime', 'Spectre de faille', 'Tyran des braises', 'Singularité écarlate']
         },
         de: {
@@ -2215,6 +2372,13 @@
           boostNames: ['Angriffskern', 'Schnellfeuer', 'Nachbrenner', 'Aegis-Schild', 'Zusatzleben'],
           boostEffects: ['+20 % Schaden für die gesamte Partie', '+25 % höhere Feuerrate für die gesamte Partie', '+20 % Bewegungstempo für die gesamte Partie', '+35 % maximales Schild für die gesamte Partie', '+1 Startleben für die gesamte Partie'],
           finalBossDialogue: ['Du bist so weit gekommen, Pilot. Wie hartnäckig.', 'Die Sterne verblassen bereits. Dein Mut ändert nichts daran.', 'Erlebe das Ende von allem.'],
+          nightmareBossDialogue: ['Du hast den letzten Albtraum erreicht. Hier endet dein Flug.', 'Deine neue Waffe kann mich verletzen. Sie kann dich nicht retten.', 'Der Abgrund verschlingt dich und alle Sterne, die du retten wolltest.'],
+          weaponLabTitle: 'Waffenwerkstatt', weaponLabHelp: 'Verdiene 1 Kredit pro 500 Punkte und 10 pro besiegtem Boss. Verbesserungen bleiben dauerhaft.',
+          weaponCreditsLabel: 'Waffenkredite', weaponUpgradeNames: ['Waffenkern', 'Schnellfeuerkammer', 'Ionenbeschleuniger'],
+          weaponUpgradeEffects: ['+5 % Schaden pro Stufe', '-4 % Schuss-Abklingzeit pro Stufe', '+5 % Projektiltempo pro Stufe'],
+          weaponUpgradeLevel: 'Stufe {level}/{max}', weaponUpgradeBuy: 'Verbessern · {cost} Kredite', weaponUpgradeMaxed: 'MAXIMALE STUFE',
+          weaponUpgradeInsufficient: 'Nicht genügend Waffenkredite.', weaponUpgradePurchased: '{name} auf Stufe {level} verbessert.',
+          weaponCreditsEarned: '{amount} Waffenkredite verdient.', weaponSaveError: 'Waffenverbesserungen konnten auf diesem Gerät nicht gespeichert werden.',
           bossNames: ['DREADNOUGHT', 'Leeren-Schnitter', 'Eisen-Leviathan', 'Sturmkaiserin', 'Nova-Koloss', 'Phantomwächter', 'Rissverschlinger', 'Purpurwyrm', 'Sternenfresser', 'Omega-Souverän', 'Oblivion Prime', 'Rissphantom', 'Aschentyrann', 'Karminrote Singularität']
         }
       };
@@ -2266,13 +2430,21 @@
         return Array.isArray(value) ? (value[index] || PAGE_TRANSLATIONS.en[key][index]) : (value || PAGE_TRANSLATIONS.en[key] || key);
       }
 
+      function formatPageText(key, values = {}) {
+        let text = pageText(key);
+        for (const [name, value] of Object.entries(values)) {
+          text = text.replaceAll(`{${name}}`, String(value));
+        }
+        return text;
+      }
+
       function speakFinalBossLine(text) {
         if (!window.speechSynthesis || typeof window.SpeechSynthesisUtterance !== 'function') return;
         const utterance = new window.SpeechSynthesisUtterance(text);
         utterance.lang = { en: 'en-US', it: 'it-IT', es: 'es-ES', fr: 'fr-FR', de: 'de-DE' }[language] || 'en-US';
         utterance.rate = 0.88;
         utterance.pitch = 0.72;
-        utterance.volume = 0.85;
+        utterance.volume = 0.95;
         window.speechSynthesis.cancel();
         window.speechSynthesis.speak(utterance);
       }
@@ -2280,7 +2452,7 @@
       function showFinalBossDialogue(lineIndex) {
         const finalBoss = enemies.find((enemy) => enemy.bossIndex === FINAL_BOSS_INDEX);
         ui.bossDialogueName.textContent = finalBoss ? getBossName(finalBoss) : pageText('bossNames', FINAL_BOSS_INDEX);
-        ui.bossDialogueText.textContent = pageText('finalBossDialogue', lineIndex);
+        ui.bossDialogueText.textContent = pageText(finalBoss && finalBoss.nightmareBoss ? 'nightmareBossDialogue' : 'finalBossDialogue', lineIndex);
         ui.bossDialogue.classList.add('show');
         speakFinalBossLine(ui.bossDialogueText.textContent);
       }
@@ -2336,6 +2508,9 @@
         $('classesTitle').textContent = pageText('classesTitle');
         $('challengesTitle').textContent = pageText('challengesTitle');
         $('battlePassTitle').textContent = pageText('battlePassTitle');
+        $('weaponLabHeading').textContent = pageText('weaponLabTitle');
+        $('weaponLabTab').textContent = pageText('weaponLabTitle');
+        $('weaponLabHelp').textContent = pageText('weaponLabHelp');
         $('classesTab').textContent = pageText('classesTitle');
         $('missionsTab').textContent = pageText('challengesTitle');
         $('battlePassTab').textContent = pageText('battlePassTitle');
@@ -2351,7 +2526,7 @@
           : pageText('bossCore');
         if (activeBoss && activeBoss.bossIndex === FINAL_BOSS_INDEX && activeBoss.dialogueLine >= 0) {
           ui.bossDialogueName.textContent = getBossName(activeBoss);
-          ui.bossDialogueText.textContent = pageText('finalBossDialogue', activeBoss.dialogueLine);
+          ui.bossDialogueText.textContent = pageText(activeBoss.nightmareBoss ? 'nightmareBossDialogue' : 'finalBossDialogue', activeBoss.dialogueLine);
         }
         if (online.signalStep === 'host-answer') ui.signalAction.textContent = t('applyAnswer');
         else if (online.signalStep === 'join-offer') ui.signalAction.textContent = t('joinGame');
@@ -2362,6 +2537,7 @@
         renderChallenges();
         renderBattlePass();
         renderGalaxyArsenal();
+        renderWeaponUpgrades();
         renderClasses();
         refreshHud();
         try {
@@ -2646,7 +2822,84 @@
           ui.arsenalGrid.appendChild(chip);
         }
       }
+
+      function weaponUpgradeCost(upgrade, level = weaponUpgradeLevels[upgrade.id]) {
+        return upgrade.baseCost + upgrade.costStep * level;
+      }
+
+      function renderWeaponUpgrades() {
+        if (!ui.weaponUpgradeGrid) return;
+        ui.weaponCreditsBalance.textContent = `${pageText('weaponCreditsLabel')}: ${weaponCredits.toLocaleString()}`;
+        ui.weaponUpgradeGrid.replaceChildren();
+
+        WEAPON_UPGRADE_DEFINITIONS.forEach((upgrade, index) => {
+          const level = weaponUpgradeLevels[upgrade.id];
+          const maxed = level >= WEAPON_UPGRADE_MAX_LEVEL;
+          const cost = weaponUpgradeCost(upgrade, level);
+          const card = document.createElement('article');
+          card.className = 'weapon-upgrade-card';
+
+          const title = document.createElement('h3');
+          title.textContent = pageText('weaponUpgradeNames', index);
+          const effect = document.createElement('p');
+          effect.textContent = pageText('weaponUpgradeEffects', index);
+          const levelLabel = document.createElement('p');
+          levelLabel.className = 'weapon-upgrade-level';
+          levelLabel.textContent = formatPageText('weaponUpgradeLevel', { level, max: WEAPON_UPGRADE_MAX_LEVEL });
+          const button = document.createElement('button');
+          button.type = 'button';
+          button.className = 'action';
+          button.disabled = maxed || weaponCredits < cost;
+          button.textContent = maxed
+            ? pageText('weaponUpgradeMaxed')
+            : formatPageText('weaponUpgradeBuy', { cost: cost.toLocaleString() });
+          if (!maxed && weaponCredits < cost) button.title = pageText('weaponUpgradeInsufficient');
+          button.addEventListener('click', () => purchaseWeaponUpgrade(upgrade.id));
+
+          card.append(title, effect, levelLabel, button);
+          ui.weaponUpgradeGrid.appendChild(card);
+        });
+      }
+
+      function purchaseWeaponUpgrade(id) {
+        const upgrade = WEAPON_UPGRADE_DEFINITIONS.find((item) => item.id === id);
+        if (!upgrade) return;
+        const level = weaponUpgradeLevels[id];
+        if (level >= WEAPON_UPGRADE_MAX_LEVEL) return;
+        const cost = weaponUpgradeCost(upgrade, level);
+        if (weaponCredits < cost) {
+          ui.weaponUpgradeStatus.textContent = pageText('weaponUpgradeInsufficient');
+          return;
+        }
+
+        const nextLevels = { ...weaponUpgradeLevels, [id]: level + 1 };
+        const nextCredits = weaponCredits - cost;
+        if (!saveWeaponProgress(nextCredits, nextLevels)) return;
+        weaponCredits = nextCredits;
+        weaponUpgradeLevels = nextLevels;
+        renderWeaponUpgrades();
+        ui.weaponUpgradeStatus.textContent = formatPageText('weaponUpgradePurchased', {
+          name: pageText('weaponUpgradeNames', WEAPON_UPGRADE_DEFINITIONS.indexOf(upgrade)),
+          level: level + 1
+        });
+      }
+
+      function awardWeaponCredits() {
+        if (sandboxMode || weaponCreditsAwardedThisRun) return;
+        weaponCreditsAwardedThisRun = true;
+        const earned = Math.floor(Math.max(0, score) / 500) + Math.max(0, runChallenges.bosses || 0) * 10;
+        if (earned <= 0) return;
+        const nextCredits = weaponCredits + earned;
+        if (!saveWeaponProgress(nextCredits, weaponUpgradeLevels)) return;
+        weaponCredits = nextCredits;
+        renderWeaponUpgrades();
+        const message = formatPageText('weaponCreditsEarned', { amount: earned.toLocaleString() });
+        ui.weaponUpgradeStatus.textContent = message;
+        announce(message);
+      }
+
       renderGalaxyArsenal();
+      renderWeaponUpgrades();
 
       const interceptorClasses = [
         {
@@ -2779,7 +3032,16 @@
 
       function getMaxShield() {
         const multiplier = boostStat('shield', 1);
-        return multiplier === 1 ? 100 : Math.round(Math.max(100, getSelectedClass().stat.shield) * multiplier);
+        const baseMax = difficultyId === 'nightmare' ? 200 : 100;
+        return multiplier === 1 ? baseMax : Math.round(Math.max(baseMax, getSelectedClass().stat.shield) * multiplier);
+      }
+
+      function getMaxLives() {
+        return difficultyId === 'nightmare' ? 10 + boostStat('lives', 0) : 8;
+      }
+
+      function getStartingLives(classLives) {
+        return (difficultyId === 'nightmare' ? 10 : classLives) + boostStat('lives', 0);
       }
 
       const CLASS_VISUALS = {
@@ -3130,9 +3392,12 @@
 
       function reset() {
         clearFinalBossDialogue();
+        weaponCreditsAwardedThisRun = false;
         runStartBest = bestScore;
-        runChallenges = { kills: 0, bosses: 0, emps: 0, dashes: 0, pickups: 0, overdrives: 0, maxCombo: 1, maxWeapon: 1, shield: 100, lives: 5, damageTaken: false };
         const selectedClass = getSelectedClass();
+        const startingLives = getStartingLives(selectedClass.stat.lives);
+        const startingShield = Math.round((difficultyId === 'nightmare' ? 200 : selectedClass.stat.shield) * boostStat('shield', 1));
+        runChallenges = { kills: 0, bosses: 0, emps: 0, dashes: 0, pickups: 0, overdrives: 0, maxCombo: 1, maxWeapon: 1, shield: startingShield, lives: startingLives, damageTaken: false };
         COMBO_DURATION = selectedClass.stat.comboDuration || 4.2;
         BossTrack.stop();
         score = 0;
@@ -3144,7 +3409,7 @@
         comboTimer = 0;
         weapon = 1;
         overdriveTimer = 0;
-        shield = Math.round(selectedClass.stat.shield * boostStat('shield', 1));
+        shield = startingShield;
         shieldRegenDelay = 0;
         abilityCooldown = 0;
         abilityCooldownMax = 0;
@@ -3166,7 +3431,7 @@
           y: H * 0.72,
           r: 15,
           speed: 315 * selectedClass.stat.speed * boostStat('speed', 1),
-          lives: selectedClass.stat.lives + boostStat('lives', 0),
+          lives: startingLives,
           invuln: 0,
           cool: 0,
           dashCool: 0,
@@ -3181,7 +3446,7 @@
               y: H * 0.84,
               r: 14,
               speed: 315 * selectedClass.stat.speed * boostStat('speed', 1),
-              lives: selectedClass.stat.lives + boostStat('lives', 0),
+              lives: startingLives,
               invuln: 0,
               cool: 0,
               dashCool: 0,
@@ -3206,7 +3471,7 @@
         updateChallenge('lives', player ? player.lives : 0);
         updateChallenge('shield', shield);
         updateChallenge('maxWeapon', weapon);
-        ui.weapon.textContent = [t('blaster'), t('plasma'), t('nova'), t('vortex'), t('apex')][weapon - 1] + (overdriveTimer > 0 ? ' ⚡' : '');
+        ui.weapon.textContent = [t('blaster'), t('plasma'), t('nova'), t('vortex'), t('apex'), t('singularity')][weapon - 1] + (overdriveTimer > 0 ? ' ⚡' : '');
         ui.shield.textContent = `${Math.round(shield)}%`;
         ui.shieldBar.style.width = `${clamp((shield / getMaxShield()) * 100, 0, 100)}%`;
         const abilityName = getSelectedClass().abilityName;
@@ -3500,6 +3765,7 @@
         ui.sandboxControls.classList.toggle('hidden', state !== 'playing');
         refreshHud();
         if (state === 'over' && previousState !== 'over') {
+          awardWeaponCredits();
           const finalScore = Math.floor(score);
           $('finalScore').textContent = finalScore.toLocaleString();
           $('finalWave').textContent = wave;
@@ -3654,7 +3920,8 @@
         ['homeTab', 'home'],
         ['classesTab', 'classes'],
         ['missionsTab', 'missions'],
-        ['battlePassTab', 'pass']
+        ['battlePassTab', 'pass'],
+        ['weaponLabTab', 'weapons']
       ];
 
       function showMenuPage(activePage) {
@@ -3771,7 +4038,7 @@
         const bossRadius = bossArchetype ? bossArchetype.radius : r;
         const bossColor = isNightmareBoss ? '#ff2bd6' : bossArchetype ? bossArchetype.color : color;
         const hp = bossArchetype
-          ? Math.round(baseHp * bossArchetype.health * (1 + (wave - 4) * 0.08) * BOSS_HEALTH_MULTIPLIER * difficulty.hp * (isNightmareBoss ? 3 : 1) * (isWaveFourBoss ? WAVE_FOUR_BOSS_HEALTH_MULTIPLIER : 1))
+          ? Math.round(baseHp * bossArchetype.health * (1 + (wave - 4) * 0.08) * BOSS_HEALTH_MULTIPLIER * difficulty.hp * (isNightmareBoss ? 3 : 1) * (bossIndex === FINAL_BOSS_INDEX ? 2 : 1) * (isWaveFourBoss ? WAVE_FOUR_BOSS_HEALTH_MULTIPLIER : 1))
           : Math.round(baseHp * (1 + (wave - 1) * 0.12) * difficulty.hp * (kind === 'miniBoss' ? MINI_BOSS_HEALTH_MULTIPLIER : 1) * 10) / 10;
 
         if (isBoss) {
@@ -3820,6 +4087,16 @@
           laserAngle: 0,
           laserBeam: 0
         });
+        if (isBoss && bossIndex === FINAL_BOSS_INDEX && player) {
+          pickups.push({
+            x: player.x,
+            y: player.y - 40,
+            type: 'weapon',
+            finalBossWeapon: true,
+            phase: 0,
+            life: 30
+          });
+        }
       }
 
       function burst(x, y, color, n = 12, speed = 130) {
@@ -3852,7 +4129,7 @@
         ship.angle = a;
         const selectedClass = getSelectedClass();
         const count = Math.min(5, weapon);
-        const speed = overdriveTimer > 0 ? 780 : 680;
+        const speed = (overdriveTimer > 0 ? 780 : 680) * (1 + weaponUpgradeLevels.projectileSpeed * 0.05);
         const spread = count === 1 ? 0 : 0.095;
 
         for (let i = 0; i < count; i++) {
@@ -3863,17 +4140,20 @@
             y: ship.y + Math.sin(ang) * 20,
             vx: Math.cos(ang) * speed,
             vy: Math.sin(ang) * speed,
-            r: weapon >= 4 ? 4.5 : 3.8,
+            r: weapon >= 6 ? 6 : weapon >= 4 ? 4.5 : 3.8,
             team: 'p',
             owner,
-            homing: weapon >= 5 && (i === 0 || i === count - 1),
-            damage: (1 + (weapon - 1) * 0.42) * selectedClass.stat.damage * boostStat('damage', 1),
-            color: overdriveTimer > 0 ? colors.gold : (weapon >= 4 ? colors.green : colors.cyan)
+            homing: weapon >= 6 || (weapon >= 5 && (i === 0 || i === count - 1)),
+            finalBossSeeking: weapon >= 6,
+            singularityWeapon: weapon >= 6,
+            damage: (1 + (weapon - 1) * 0.42) * selectedClass.stat.damage * boostStat('damage', 1) * (1 + weaponUpgradeLevels.damage * 0.05),
+            color: overdriveTimer > 0 ? colors.gold : weapon >= 6 ? colors.magenta : (weapon >= 4 ? colors.green : colors.cyan)
           });
         }
 
         const baseCool = Math.max(0.085, (0.21 - (weapon - 1) * 0.022) * selectedClass.stat.cooldown * boostStat('cooldown', 1));
-        ship.cool = overdriveTimer > 0 ? baseCool * 0.62 : baseCool;
+        const upgradedCool = baseCool * (1 - weaponUpgradeLevels.fireRate * 0.04);
+        ship.cool = overdriveTimer > 0 ? upgradedCool * 0.62 : upgradedCool;
         Sound.shoot(weapon);
         burst(ship.x + Math.cos(a) * 18, ship.y + Math.sin(a) * 18, colors.cyan, 3, 45);
       }
@@ -3954,7 +4234,7 @@
           announce('CHRONO NOVA');
         } else if (ability === 'cometRepair') {
           shield = Math.min(getMaxShield(), shield + 35);
-          source.lives = Math.min(selectedClass.stat.lives, source.lives + 1);
+          source.lives = Math.min(getMaxLives(), source.lives + 1);
           addShockwave(source.x, source.y, 180, colors.cyan);
           announce('COMET REPAIR');
         } else {
@@ -4001,7 +4281,7 @@
         addFloatText(enemyRef.x, enemyRef.y - 8, `+${gained}`, isBoss ? colors.gold : '#ffffff');
 
         // Drop pickups
-        const dropChance = isBoss ? 1.0 : 0.21;
+        const dropChance = isBoss ? 1.0 : difficultyId === 'nightmare' ? 0.42 : 0.21;
         if (Math.random() < dropChance) {
           const roll = Math.random();
           let pType = 'heal';
@@ -4087,6 +4367,7 @@
 
         if (player.lives <= 0) {
           state = 'over';
+          awardWeaponCredits();
           clearFinalBossDialogue();
           if (!runChallenges.damageTaken) addChallenge('perfectRuns', 1);
           if (online.connected) addChallenge('coopRuns', 1);
@@ -4113,6 +4394,7 @@
         if (state !== 'playing') return;
         addChallenge('wins', 1);
         state = 'victory';
+        awardWeaponCredits();
         clearFinalBossDialogue();
         BossTrack.stop();
         Music.stop();
@@ -4285,13 +4567,20 @@
         for (let i = bullets.length - 1; i >= 0; i--) {
           const b = bullets[i];
 
-          // Gentle homing for Apex outer bolts
+          // Apex bolts home in on nearby enemies; the Singularity Breaker prioritizes the final boss.
           if (b.team === 'p' && b.homing && enemies.length > 0) {
-            let target = enemies[0];
+            const finalBossTarget = b.finalBossSeeking
+              ? enemies.find((e) => e.type === 'boss' && e.bossIndex === FINAL_BOSS_INDEX)
+              : null;
+            let target = finalBossTarget || enemies[0];
             let bestD = Infinity;
-            for (const e of enemies) {
-              const d = Math.hypot(e.x - b.x, e.y - b.y);
-              if (d < bestD) { bestD = d; target = e; }
+            if (finalBossTarget) {
+              bestD = Math.hypot(finalBossTarget.x - b.x, finalBossTarget.y - b.y);
+            } else {
+              for (const e of enemies) {
+                const d = Math.hypot(e.x - b.x, e.y - b.y);
+                if (d < bestD) { bestD = d; target = e; }
+              }
             }
             if (target && bestD < 360) {
               const desired = Math.atan2(target.y - b.y, target.x - b.x);
@@ -4322,9 +4611,21 @@
                   hit = true;
                   break;
                 }
-                e.health -= b.damage;
+                const singularityWeapon = b.singularityWeapon;
+                e.health -= b.damage * (singularityWeapon ? (e.bossIndex === FINAL_BOSS_INDEX ? 10 : 5) : 1);
                 e.flash = 0.08;
                 burst(b.x, b.y, e.color, 3, 55);
+
+                if (singularityWeapon) {
+                  for (let j = enemies.length - 1; j >= 0; j--) {
+                    const nearby = enemies[j];
+                    if (nearby === e || Math.hypot(nearby.x - e.x, nearby.y - e.y) > 85) continue;
+                    nearby.health -= b.damage * 2;
+                    nearby.flash = 0.08;
+                    burst(nearby.x, nearby.y, colors.magenta, 2, 45);
+                    if (nearby.health <= 0) killEnemy(nearby);
+                  }
+                }
 
                 if (e.health <= 0) {
                   killEnemy(e);
@@ -4681,17 +4982,25 @@
           if (d < pickupTarget.r + 16) {
             Sound.pickup();
             if (p.type === 'heal') {
-              player.lives = Math.min(8, player.lives + 1);
+              player.lives = Math.min(getMaxLives(), player.lives + 1);
               shield = Math.min(getMaxShield(), shield + 35);
               addChallenge('pickups', 1);
               addFloatText(p.x, p.y, t('lifeShieldPickup'), colors.green);
               announce(t('hullRestored'));
             } else if (p.type === 'weapon') {
               addChallenge('pickups', 1);
-              if (weapon < 5) {
+              const previousWeapon = weapon;
+              if (p.finalBossWeapon && weapon < 6) {
+                weapon = 6;
+              } else if (weapon < 6) {
                 weapon += 1;
-                addFloatText(p.x, p.y, t('weaponUpText'), colors.gold);
-                announce(t('weaponUpgraded', { name: [t('blaster'), t('plasma'), t('nova'), t('vortex'), t('apex')][weapon - 1] }));
+              }
+              if (weapon > previousWeapon) {
+                const specialWeapon = weapon === 6;
+                addFloatText(p.x, p.y, t('weaponUpText'), specialWeapon ? colors.magenta : colors.gold);
+                announce(t('weaponUpgraded', {
+                  name: [t('blaster'), t('plasma'), t('nova'), t('vortex'), t('apex'), t('singularity')][weapon - 1]
+                }));
               } else {
                 const bonusScore = Math.round(500 * combo * getDifficulty().score);
                 score += bonusScore;
@@ -5217,11 +5526,11 @@
         for (const p of pickups) {
           const pulse = 1 + Math.sin(p.phase) * 0.14;
           const pColor = p.type === 'heal' ? colors.green
-            : p.type === 'weapon' ? colors.gold
+            : p.type === 'weapon' ? p.finalBossWeapon ? colors.magenta : colors.gold
             : p.type === 'overdrive' ? colors.cyan
             : colors.magenta;
           const symbol = p.type === 'heal' ? '+'
-            : p.type === 'weapon' ? '✦'
+            : p.type === 'weapon' ? p.finalBossWeapon ? 'Ω' : '✦'
             : p.type === 'overdrive' ? '⚡'
             : '✹';
 
@@ -5462,7 +5771,7 @@
               player.y,
               player.angle,
               player.r,
-              weapon >= 4 ? colors.gold : colors.cyan
+              weapon >= 6 ? colors.magenta : weapon >= 4 ? colors.gold : colors.cyan
             );
           }
         }
@@ -5691,7 +6000,7 @@
       });
       $('sandboxHealBtn').addEventListener('click', () => {
         if (!sandboxMode || state !== 'playing' || !player) return;
-        player.lives = getSelectedClass().stat.lives;
+        player.lives = getStartingLives(getSelectedClass().stat.lives);
         player.invuln = 1;
         shield = getSelectedClass().stat.shield;
         announce(t('sandboxRestored'));
