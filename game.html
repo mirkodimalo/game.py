@@ -66,6 +66,53 @@
       cursor: crosshair;
     }
 
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      z-index: 1;
+      pointer-events: none;
+      background:
+        radial-gradient(circle at 18% 22%, rgba(64, 201, 255, 0.12), transparent 16%),
+        radial-gradient(circle at 82% 68%, rgba(232, 121, 249, 0.10), transparent 18%),
+        linear-gradient(115deg, transparent 0 42%, rgba(142, 240, 255, 0.035) 42.2%, transparent 42.7%);
+      background-size: 140% 140%, 130% 130%, 100% 100%;
+      mix-blend-mode: screen;
+      opacity: 0.85;
+      animation: nebulaDrift 18s ease-in-out infinite alternate;
+    }
+
+    #gameCanvas {
+      filter: saturate(1.12) contrast(1.04);
+      will-change: transform, filter;
+      isolation: isolate;
+      image-rendering: auto;
+    }
+
+    .brand,
+    .stat,
+    .sandbox-controls,
+    .pause-card,
+    .menu-card {
+      backdrop-filter: blur(12px) saturate(1.18);
+      box-shadow: 0 10px 34px rgba(0, 5, 18, 0.34), inset 0 1px rgba(255, 255, 255, 0.035);
+    }
+
+    .brand {
+      border-radius: 16px;
+      text-shadow: 0 0 22px rgba(142, 240, 255, 0.38);
+      transition: filter 180ms ease;
+    }
+
+    @keyframes nebulaDrift {
+      0% {
+        background-position: 0% 0%, 100% 100%, 0% 0%;
+      }
+      100% {
+        background-position: 18% 12%, 82% 88%, 100% 0%;
+      }
+    }
+
     #hud {
       position: fixed;
       inset: 0;
@@ -2384,10 +2431,10 @@
       };
       let language = 'en';
       const DIFFICULTIES = {
-        easy: { hp: 0.78, speed: 0.86, damage: 0.72, bossFire: 0.78, spawn: 1.18, score: 0.8 },
-        normal: { hp: 1, speed: 1, damage: 1, bossFire: 1, spawn: 1, score: 1 },
-        hard: { hp: 1.28, speed: 1.13, damage: 1.28, bossFire: 1.22, spawn: 0.82, score: 1.25 },
-        nightmare: { hp: 1.58, speed: 1.28, damage: 1.55, bossFire: 1.48, spawn: 0.68, score: 1.5 }
+        easy: { hp: 0.82, speed: 0.92, damage: 0.72, bossFire: 0.82, spawn: 0.78, score: 0.8 },
+        normal: { hp: 1.08, speed: 1.08, damage: 1.08, bossFire: 1.08, spawn: 0.72, score: 1 },
+        hard: { hp: 1.38, speed: 1.22, damage: 1.38, bossFire: 1.32, spawn: 0.60, score: 1.25 },
+        nightmare: { hp: 1.72, speed: 1.38, damage: 1.68, bossFire: 1.58, spawn: 0.48, score: 1.5 }
       };
       const DIFFICULTY_LABELS = {
         en: { label: 'Difficulty', easy: 'Easy', normal: 'Normal', hard: 'Hard', nightmare: 'Nightmare' },
@@ -3215,10 +3262,10 @@
       const WAVE_FOUR_BOSS_ATTACK_MULTIPLIER = 1.1;
       const WAVE_FOUR_BOSS_FIRE_RATE_MULTIPLIER = 1.15;
       const MINI_BOSS_HEALTH_MULTIPLIER = 0.25;
-      const BOSS_MINI_BOSS_SPAWN_INTERVAL = 1;
-      const BOSS_MINI_BOSS_SPAWN_CHANCE = 0.1;
-      const MINI_BOSS_LASER_INTERVAL = 10;
-      const MINI_BOSS_LASER_CHARGE = 2.5;
+      const BOSS_MINI_BOSS_SPAWN_INTERVAL = 0.55;
+      const BOSS_MINI_BOSS_SPAWN_CHANCE = 0.35;
+      const MINI_BOSS_LASER_INTERVAL = 7;
+      const MINI_BOSS_LASER_CHARGE = 1.8;
       function isBossWave(value) {
         return value % 4 === 0 || value === 14 || value === 22;
       }
@@ -3226,7 +3273,7 @@
         return value >= 3 && value % 4 === 3;
       }
       function waveKillTarget(value) {
-        return 10 + value * 2;
+        return 8 + value * 1.5;
       }
       function advanceToNextWave() {
         if (wave >= MAX_WAVE) return;
@@ -4014,7 +4061,7 @@
         else if (side === 2) { x = Math.random() * W; y = H + pad; }
         else { x = -pad; y = Math.random() * H; }
 
-        const scale = 1 + (wave - 1) * 0.025;
+        const scale = 1 + (wave - 1) * 0.035;
         const isNightmareBoss = kind === 'nightmareBoss' && difficultyId === 'nightmare';
         const isBoss = kind === 'boss' || isNightmareBoss;
         const bossIndex = isBoss ? bossIndexForWave(wave) : -1;
@@ -4039,7 +4086,7 @@
         const bossColor = isNightmareBoss ? '#ff2bd6' : bossArchetype ? bossArchetype.color : color;
         const hp = bossArchetype
           ? Math.round(baseHp * bossArchetype.health * (1 + (wave - 4) * 0.08) * BOSS_HEALTH_MULTIPLIER * difficulty.hp * (isNightmareBoss ? 3 : 1) * (bossIndex === FINAL_BOSS_INDEX ? 2 : 1) * (isWaveFourBoss ? WAVE_FOUR_BOSS_HEALTH_MULTIPLIER : 1))
-          : Math.round(baseHp * (1 + (wave - 1) * 0.12) * difficulty.hp * (kind === 'miniBoss' ? MINI_BOSS_HEALTH_MULTIPLIER : 1) * 10) / 10;
+          : Math.round(baseHp * (1 + (wave - 1) * 0.14) * difficulty.hp * (kind === 'miniBoss' ? MINI_BOSS_HEALTH_MULTIPLIER : 1) * 10) / 10;
 
         if (isBoss) {
           clearFinalBossDialogue();
@@ -4468,7 +4515,7 @@
           bossMiniBossSpawnTimer -= dt;
           if (bossMiniBossSpawnTimer <= 0) {
             bossMiniBossSpawnTimer += BOSS_MINI_BOSS_SPAWN_INTERVAL;
-            const enemyLimit = Math.min(14, 5 + Math.ceil(wave / 2));
+            const enemyLimit = Math.min(18, 7 + Math.ceil(wave * 0.65));
             if (!hasMiniBoss && enemies.length < enemyLimit && Math.random() < BOSS_MINI_BOSS_SPAWN_CHANCE) {
               spawnEnemy('miniBoss');
             }
@@ -4479,8 +4526,8 @@
         if (!hasFinalBoss) {
           spawnTimer -= dt;
 
-          if (spawnTimer <= 0 && enemies.length < Math.min(14, 5 + Math.ceil(wave / 2))) {
-            spawnTimer = (Math.max(0.75, 1.65 - wave * 0.025) + Math.random() * 0.55) * getDifficulty().spawn;
+          if (spawnTimer <= 0 && enemies.length < Math.min(18, 7 + Math.ceil(wave * 0.65))) {
+            spawnTimer = (Math.max(0.42, 1.25 - wave * 0.028) + Math.random() * 0.38) * getDifficulty().spawn;
 
             if (hasBoss || hasMiniBoss) {
               spawnRegularEnemy();
@@ -4878,6 +4925,7 @@
             if (e.type === 'miniBoss') {
               e.laserBeam = Math.max(0, e.laserBeam - dt);
               if (e.laserCharge > 0) {
+                e.laserAngle = toPlayer;
                 e.laserCharge = Math.max(0, e.laserCharge - dt);
                 if (e.laserCharge === 0) {
                   const laserReach = Math.hypot(W, H) * 1.5;
@@ -4919,7 +4967,7 @@
                   vy: Math.sin(e.aimAngle) * 520,
                   r: 4.5, team: 'e', color: '#38bdf8'
                 });
-                e.fire = 2.6;
+                e.fire = 1.9;
                 e.charging = 0;
               }
             }
@@ -4937,7 +4985,7 @@
                   r: 4.8, team: 'e', color: '#fb923c'
                 });
               }
-              e.fire = 2.2;
+              e.fire = 1.6;
             }
           } else {
             const weave = e.type === 'zig' ? 75 : 14;
@@ -5506,6 +5554,27 @@
         }
         ctx.globalAlpha = 1;
 
+        // Aurora ribbons add a soft cosmic layer behind the action
+        ctx.save();
+        ctx.globalCompositeOperation = 'screen';
+        ctx.lineCap = 'round';
+        const ribbonColors = ['rgba(56, 189, 248, 0.10)', 'rgba(232, 121, 249, 0.08)', 'rgba(126, 242, 154, 0.07)'];
+        for (let i = 0; i < ribbonColors.length; i++) {
+          ctx.beginPath();
+          ctx.strokeStyle = ribbonColors[i];
+          ctx.lineWidth = 28 + i * 12;
+          const yBase = sceneH * (0.22 + i * 0.22);
+          const offset = Math.sin(elapsed * (0.16 + i * 0.035) + i) * sceneH * 0.07;
+          ctx.moveTo(-sceneW * 0.12, yBase + offset);
+          ctx.bezierCurveTo(
+            sceneW * 0.28, yBase - sceneH * 0.18 + offset,
+            sceneW * 0.68, yBase + sceneH * 0.22 + offset,
+            sceneW * 1.12, yBase - sceneH * 0.04 + offset
+          );
+          ctx.stroke();
+        }
+        ctx.restore();
+
         ctx.save();
         if (shake > 0) {
           ctx.translate((Math.random() - 0.5) * shake, (Math.random() - 0.5) * shake);
@@ -5764,6 +5833,19 @@
               ctx.beginPath();
               ctx.arc(player.x, player.y, player.r + 15, elapsed * 4, elapsed * 4 + Math.PI * 1.4);
               ctx.stroke();
+            }
+
+            if (weapon >= 4) {
+              ctx.save();
+              ctx.translate(player.x, player.y);
+              ctx.rotate(elapsed * (weapon >= 6 ? 1.8 : 1.1));
+              ctx.strokeStyle = weapon >= 6 ? 'rgba(232, 121, 249, 0.52)' : 'rgba(255, 209, 102, 0.42)';
+              ctx.lineWidth = 1.2;
+              ctx.setLineDash([3, 8]);
+              ctx.beginPath();
+              ctx.arc(0, 0, player.r + 18 + Math.sin(elapsed * 3) * 2, 0, Math.PI * 2);
+              ctx.stroke();
+              ctx.restore();
             }
 
             drawShip(
